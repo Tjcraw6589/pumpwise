@@ -93,6 +93,7 @@ test.describe('Pumpwise smoke', () => {
   test('legal and about pages open from settings', async ({ page }) => {
     await page.goto('/');
     await page.getByTestId('onboarding-skip').click();
+    await page.getByTestId('onboarding-allow').click();
     await page.getByRole('tab', { name: 'Settings' }).click();
     await page.getByTestId('settings-privacy').click();
     await expect(page.getByTestId('legal-screen')).toBeVisible();
@@ -112,8 +113,10 @@ test.describe('elsewhere', () => {
   test('outside the covered regions: look around Perth', async ({ page }) => {
     await page.goto('/');
     await page.getByTestId('onboarding-skip').click();
+    await page.getByTestId('onboarding-allow').click();
     // The browser already allows location here, so the app goes straight to the search.
     await expect(page.getByTestId('nearby-screen').getByTestId('state-not-covered')).toBeVisible();
+    // Reverse geocoding is native only. The web build cannot resolve a country name.
     await expect(page.getByText('No official fuel prices here yet')).toBeVisible();
     await expect(page.getByTestId('nearby-screen').getByTestId('try-mx')).toBeVisible();
     await page.getByTestId('nearby-screen').getByTestId('try-city').click();
@@ -127,6 +130,7 @@ test.describe('without location', () => {
   test('location blocked: pick a city instead', async ({ page }) => {
     await page.goto('/');
     await page.getByTestId('onboarding-skip').click();
+    await page.getByTestId('onboarding-allow').click();
     const nearby = page.getByTestId('nearby-screen');
     await expect(nearby.getByTestId('allow-location').or(nearby.getByTestId('state-denied'))).toBeVisible();
     await nearby.getByTestId('choose-place').click();
