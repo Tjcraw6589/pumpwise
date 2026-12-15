@@ -183,7 +183,7 @@ test('home page: search first, real prices only, every region and the App Store 
   assert.match(html, /<a class="brand" href="[^"]*\/" aria-current="page">/);
   // The search box comes before anything else in the main content, so it is on a phone's first screen.
   assert.ok(html.indexOf('id="q"') < html.indexOf('id="app"'));
-  assert.match(html, /apps\.apple\.com\/au\/app\/pumpwise/);
+  assert.match(html, /apps\.apple\.com\/app\/id6828174153/);
   assert.match(html, /href="mailto:/);
   for (const r of ['wa', 'es']) assert.ok(html.includes(`/prices/${REGIONS[r].slug}/`), `links to ${r}`);
   assert.ok(!/185\.9|199\.9/.test(html), 'no made up prices');
@@ -214,7 +214,7 @@ test('fallback home page: no prices at all, but the App Store link and every reg
   const html = fallbackRoot();
   const text = html.replace(/<style>[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>|<[^>]+>/g, ' ');
   assert.ok(!/\d+\.\d/.test(text), 'no prices');
-  assert.match(html, /apps\.apple\.com\/au\/app\/pumpwise/);
+  assert.match(html, /apps\.apple\.com\/app\/id6828174153/);
   for (const cfg of Object.values(REGIONS)) assert.ok(html.includes(`/prices/${cfg.slug}/`), `links to ${cfg.slug}`);
   assert.match(html, /google-adsense-account/);
 });
@@ -222,6 +222,33 @@ test('fallback home page: no prices at all, but the App Store link and every reg
 test('site.js is valid script', () => {
   // eslint-disable-next-line no-new-func
   assert.doesNotThrow(() => new Function(siteJs()));
+});
+
+test('download links follow the live iPhone release and use the local storefront', () => {
+  const live = Object.keys(REGIONS).filter(id => REGIONS[id].app).sort();
+  assert.deepEqual(live, ['dk', 'es', 'fr', 'hr', 'is', 'mx', 'nsw', 'pt', 'si', 'tas', 'wa']);
+  const fr = Array.from({ length: 5 }, (_, i) => st('fr', 'Lyon', 45.76 + i / 1000, 4.84, { regular: 1.6 + i / 100 }));
+  const uk = Array.from({ length: 5 }, (_, i) => st('uk', 'Coventry', 52.39 + i / 1000, -1.48, { regular: 156 + i }));
+  const { files, rootFiles } = buildSite(meta(['fr', 'uk']), { fr, uk });
+  for (const key of ['france/lyon/index.html', 'france/index.html', 'index.html']) {
+    assert.ok(files.get(key).includes('https://apps.apple.com/app/id6828174153'), key);
+  }
+  assert.doesNotMatch(files.get('united-kingdom/coventry/index.html'), /apps\.apple\.com/);
+  assert.doesNotMatch(rootFiles.get('index.html'), /data-k="appBoardNote"|no adverts|Australian App Store/);
+  assert.doesNotMatch(files.get('index.html'), /data-k="outage"/);
+});
+
+test('a missing feed shows an outage notice while other prices stay available', () => {
+  const m = meta(['es', 'wa']);
+  m.regions.es.status = 'error';
+  const wa = Array.from({ length: 5 }, (_, i) => st('wa', 'Perth', -31.95 + i / 1000, 115.86, { regular: 180 + i }));
+  const { files, rootFiles } = buildSite(m, { wa, es: [] });
+  for (const page of [files.get('index.html'), rootFiles.get('index.html')]) {
+    assert.match(page, /temporarily unavailable in Spain/);
+    assert.match(page, /western-australia/);
+  }
+  assert.ok(!files.has('spain/index.html'));
+  assert.match(say('es', 'outage', { r: { k: 'rn_es' } }), /España/);
 });
 
 test('Croatia and Slovenia: capped prices, shared lowest price, no report times, local fuel names', () => {

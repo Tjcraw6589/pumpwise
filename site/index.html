@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pumpwise: cheapest fuel near you, from official prices</title>
-<meta name="description" content="Today's cheapest petrol and diesel near you, from official government prices in 9 countries and states. Free, no sign up. Plus the Pumpwise iPhone app.">
+<title>Pumpwise | Compare petrol and diesel prices near you</title>
+<meta name="description" content="Today's cheapest petrol and diesel near you, from official and fuel company prices in 16 countries and states. Free, no sign up. Plus the Pumpwise iPhone app.">
 <link rel="canonical" href="https://pumpwiseapp.com/">
-<meta property="og:title" content="Pumpwise: cheapest fuel near you, from official prices">
-<meta property="og:description" content="Today's cheapest petrol and diesel near you, from official government prices in 9 countries and states. Free, no sign up. Plus the Pumpwise iPhone app.">
+<meta property="og:title" content="Pumpwise | Compare petrol and diesel prices near you">
+<meta property="og:description" content="Today's cheapest petrol and diesel near you, from official and fuel company prices in 16 countries and states. Free, no sign up. Plus the Pumpwise iPhone app.">
 <meta property="og:url" content="https://pumpwiseapp.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pumpwise">
@@ -28,7 +28,7 @@ main:focus{outline:none}
 .langwrap{display:inline-flex;align-items:center}
 select.lang{min-height:44px;padding:0 28px 0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:#101820 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23F3F0E8' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") right 8px center/14px no-repeat;color:#F3F0E8;font:inherit;font-size:15px;font-weight:600;-webkit-appearance:none;appearance:none;cursor:pointer}
 select.lang:hover{background-color:#1A2430}
-@media (max-width:380px){.brand span{display:none}}
+@media (max-width:389px){.brand span{display:none}}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 a{color:var(--link)}
@@ -43,7 +43,7 @@ main{padding-top:4px;padding-bottom:48px}
 .menu a:hover{background:rgba(255,255,255,.08)}
 .menu .findlink{background:var(--amber);color:#101820}
 .menu .findlink:hover{background:#FFC54D}
-@media (max-width:560px){.menu a:not(.findlink){display:none}.menu .findlink span{display:none}.menu .findlink{width:44px;justify-content:center;padding:0}}
+@media (max-width:560px){.menu a:not(.findlink):not(.statlink){display:none}.menu .statlink{padding:0 8px;font-size:14px}.menu .findlink span{display:none}.menu .findlink{width:44px;justify-content:center;padding:0}}
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--muted);margin:2px 0 0}
 .crumbs a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 2px;font-weight:600;text-decoration:none}
 .crumbs a:hover{text-decoration:underline}
@@ -55,6 +55,12 @@ h3{font-size:15px;margin:20px 0 8px;color:var(--muted);letter-spacing:.5px}
 .lead{font-size:18px;line-height:1.5;margin:8px 0}
 .meta,.note,small{color:var(--muted);font-size:14px}
 .meta{margin:2px 0 0;line-height:1.4}
+.cov{display:inline-block;margin-top:6px;padding:2px 10px 2px 8px;border-radius:999px;font-size:.85em;line-height:1.5;border:1px solid var(--border);background:var(--card);color:var(--fg)}
+.cov::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--cheap)}
+.cov.part{font-weight:600;border-color:var(--amber)}
+.cov.src::before{display:none}
+.cov.src{padding-left:10px}
+.cov.part::before{background:var(--amber)}
 .head{margin:2px 0 12px}
 .tag{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap;vertical-align:2px}
 .tag.warn{color:var(--link);border-color:currentColor}
@@ -71,12 +77,16 @@ h3{font-size:15px;margin:20px 0 8px;color:var(--muted);letter-spacing:.5px}
 .btn.ghost:hover{background:var(--card)}
 /* Station lists: a fixed price column; the cheapest row carries a labelled Directions button */
 .fuel h2{margin:16px 0 8px}
-.list{list-style:none;margin:0;padding:0;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
-.st{display:grid;grid-template-columns:26px minmax(0,1fr) 5.6em auto;gap:4px 10px;align-items:center;padding:10px 8px 10px 12px;border-bottom:1px solid var(--border)}
-.st:last-child{border-bottom:0}
-.st .rk{width:26px;height:26px;border-radius:50%;background:var(--card2);color:var(--muted);font-size:13px;font-weight:700;display:grid;place-items:center}
+/* The rank numbers stand in the margin to the left of the card; the flag takes the first column of each row */
+.list{list-style:none;margin:0 0 0 30px;padding:0;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow)}
+.st{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr) 5.6em auto;gap:4px 10px;align-items:center;padding:10px 8px 10px 12px;border-bottom:1px solid var(--border)}
+.st:first-child{border-radius:13px 13px 0 0}
+.st:last-child{border-bottom:0;border-radius:0 0 13px 13px}
+.st:only-child{border-radius:13px}
+.st .rk{position:absolute;left:-31px;top:50%;transform:translateY(-50%);width:28px;text-align:center;color:var(--muted);font-size:13px;font-weight:800}
+.st .fl{font-size:22px;line-height:1;text-align:center}
 .st.first{background:var(--cheapbg)}
-.st.first .rk{background:var(--cheap);color:var(--card)}
+.st.first .rk{color:var(--cheap)}
 .who{min-width:0;color:inherit;text-decoration:none}
 a.who{display:block;min-height:44px}
 a.who strong{color:var(--link);text-decoration:underline;text-underline-offset:2px}
@@ -87,6 +97,14 @@ a.who strong{color:var(--link);text-decoration:underline;text-underline-offset:2
 .st.first .pp{color:var(--cheap);font-size:19px}
 .dir{min-width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;color:var(--link);border:1px solid var(--border);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
 .dir:hover{background:var(--card2)}
+#maps-pick{position:fixed;inset:0;z-index:50;background:rgba(8,14,22,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+#maps-pick .card{width:100%;max-width:420px;background:var(--card);color:var(--fg);border:1px solid var(--border);border-radius:16px;padding:16px;display:grid;gap:8px}
+#maps-pick .h{margin:0 0 4px;font-weight:800;font-size:17px}
+#maps-pick .opt{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--fg);font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer}
+#maps-pick .opt.on{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
+#maps-pick .n{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.4}
+#maps-pick .x{min-height:44px;border:0;background:none;color:var(--link);font:inherit;font-weight:600;cursor:pointer}
+@media (min-width:600px){#maps-pick{align-items:center}}
 .st.first .dir{background:var(--amber);color:#101820;border-color:transparent}
 @media (max-width:399px){.dir{padding:0}.dir .dw{display:none}.st.first .dir{grid-column:2/-1;justify-self:start;padding:0 14px}.st.first .dir .dw{display:inline}}
 .i-pin{flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5c-3.9 0-7 3-7 6.9 0 5 6 10.1 6.3 10.4.4.3.9.3 1.3 0 .3-.3 6.4-5.4 6.4-10.4 0-3.9-3.1-6.9-7-6.9z' fill='none' stroke='%23000' stroke-width='2'/%3E%3Ccircle cx='12' cy='9.5' r='2.4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5c-3.9 0-7 3-7 6.9 0 5 6 10.1 6.3 10.4.4.3.9.3 1.3 0 .3-.3 6.4-5.4 6.4-10.4 0-3.9-3.1-6.9-7-6.9z' fill='none' stroke='%23000' stroke-width='2'/%3E%3Ccircle cx='12' cy='9.5' r='2.4'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -131,6 +149,7 @@ a.who strong{color:var(--link);text-decoration:underline;text-underline-offset:2
 .radius{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:12px 0 0}
 .radius .seg{margin:0}
 .rlabel{font-size:14px;font-weight:700;letter-spacing:.02em}
+.fuelsel{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--fg);font:inherit;font-size:15px;font-weight:600}
 .rseg button{padding:0 12px}
 .morewrap{margin:12px 0 0}
 .nearmore{border:0;font:inherit;font-weight:700;cursor:pointer}
@@ -160,6 +179,7 @@ a.who strong{color:var(--link);text-decoration:underline;text-underline-offset:2
 .region{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"code name go" "board board board";gap:10px 12px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;text-decoration:none;color:var(--fg);box-shadow:var(--shadow);transition:transform .12s,border-color .12s}
 .region:hover{transform:translateY(-2px);border-color:var(--amber)}
 .region .code{grid-area:code;min-width:44px;height:44px;padding:0 8px;border-radius:12px;background:var(--amber);color:#101820;font-weight:800;font-size:15px;display:grid;place-items:center}
+.region .code.flag{background:none;padding:0;font-size:36px;line-height:1}
 .region .rname{grid-area:name;font-weight:800;font-size:18px;line-height:1.2}
 .region .rname small{display:block;font-weight:500;margin-top:2px}
 .region .go{grid-area:go;color:var(--muted)}
@@ -174,6 +194,8 @@ a.who strong{color:var(--link);text-decoration:underline;text-underline-offset:2
 .rank{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
 .rank a{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;background:var(--card);border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--fg)}
 .rank a:hover,.rows a:hover{border-color:var(--amber)}
+@font-face{font-family:"Pumpwise Flags";src:url("https://pumpwiseapp.com/flags.woff2") format("woff2");unicode-range:U+1F1E6-1F1FF;font-display:swap}
+.flag{font-family:"Apple Color Emoji","Pumpwise Flags","Noto Color Emoji",sans-serif;font-weight:400}
 .rank .rk{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sign);color:var(--green);font-weight:800;font-size:14px;display:grid;place-items:center}
 .nm{flex:1;min-width:0;font-weight:700;line-height:1.25}
 .nm small{display:block;font-weight:500;font-size:13px}
@@ -268,24 +290,24 @@ a:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible{
 <a class="skip" href="#main" data-k="skip">Skip to content</a>
 <header class="top"><div class="bar">
 <a class="brand" href="https://pumpwiseapp.com/" aria-current="page"><svg class="mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#101820"/><path d="M16 4.5c-5.2 0-9.3 4-9.3 9.1 0 6.7 7.9 13.3 8.4 13.7.5.4 1.3.4 1.8 0 .5-.4 8.4-7 8.4-13.7 0-5.1-4.1-9.1-9.3-9.1z" fill="#FFB000"/><path d="M16 8.4c-.2 0-.4.1-.5.3-1.2 1.6-3.6 5-3.6 6.9a4.1 4.1 0 0 0 8.2 0c0-1.9-2.4-5.3-3.6-6.9-.1-.2-.3-.3-.5-.3z" fill="#101820"/><path d="M14.3 15.3l1.3 1.3 2.2-2.4" fill="none" stroke="#FFB000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pumpwise</span></a>
-<nav class="menu"><a class="home" href="https://pumpwiseapp.com/prices/"><span data-k="home">Fuel prices</span></a></nav>
+<nav class="menu"><a class="home" href="https://pumpwiseapp.com/prices/"><span data-k="home">Fuel prices</span></a><a class="statlink" href="https://pumpwiseapp.com/prices/stats/"><span data-k="statsNav">Stats</span></a></nav>
 </div></header>
 <main id="main" tabindex="-1">
 <section class="hero">
 <h1 data-k="rootH1">Find the cheapest fuel near you</h1>
-<p class="lead">Official prices from tens of thousands of stations in 9 countries and states, updated through the day.</p>
+<p class="lead">Prices from tens of thousands of stations in 16 countries and states, from governments and the fuel companies themselves, updated through the day.</p>
 <p><a class="btn" href="https://pumpwiseapp.com/prices/">See fuel prices by town<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 <p class="poplabel" data-k="regions">Countries and states</p>
-<nav class="chips" aria-label="Countries and states"><a class="chip" href="https://pumpwiseapp.com/prices/western-australia/"><span data-k="rn_wa">Western Australia</span></a><a class="chip" href="https://pumpwiseapp.com/prices/new-south-wales/"><span data-k="rn_nsw">New South Wales and the ACT</span></a><a class="chip" href="https://pumpwiseapp.com/prices/tasmania/"><span data-k="rn_tas">Tasmania</span></a><a class="chip" href="https://pumpwiseapp.com/prices/spain/"><span data-k="rn_es">Spain</span></a><a class="chip" href="https://pumpwiseapp.com/prices/france/"><span data-k="rn_fr">France</span></a><a class="chip" href="https://pumpwiseapp.com/prices/mexico/"><span data-k="rn_mx">Mexico</span></a><a class="chip" href="https://pumpwiseapp.com/prices/portugal/"><span data-k="rn_pt">Portugal</span></a><a class="chip" href="https://pumpwiseapp.com/prices/slovenia/"><span data-k="rn_si">Slovenia</span></a><a class="chip" href="https://pumpwiseapp.com/prices/croatia/"><span data-k="rn_hr">Croatia</span></a></nav>
+<nav class="chips" aria-label="Countries and states"><a class="chip" href="https://pumpwiseapp.com/prices/western-australia/"><span data-k="rn_wa">Western Australia</span></a><a class="chip" href="https://pumpwiseapp.com/prices/new-south-wales/"><span data-k="rn_nsw">New South Wales and the ACT</span></a><a class="chip" href="https://pumpwiseapp.com/prices/tasmania/"><span data-k="rn_tas">Tasmania</span></a><a class="chip" href="https://pumpwiseapp.com/prices/spain/"><span data-k="rn_es">Spain</span></a><a class="chip" href="https://pumpwiseapp.com/prices/france/"><span data-k="rn_fr">France</span></a><a class="chip" href="https://pumpwiseapp.com/prices/mexico/"><span data-k="rn_mx">Mexico</span></a><a class="chip" href="https://pumpwiseapp.com/prices/portugal/"><span data-k="rn_pt">Portugal</span></a><a class="chip" href="https://pumpwiseapp.com/prices/slovenia/"><span data-k="rn_si">Slovenia</span></a><a class="chip" href="https://pumpwiseapp.com/prices/croatia/"><span data-k="rn_hr">Croatia</span></a><a class="chip" href="https://pumpwiseapp.com/prices/united-kingdom/"><span data-k="rn_uk">United Kingdom</span></a><a class="chip" href="https://pumpwiseapp.com/prices/denmark/"><span data-k="rn_dk">Denmark</span></a><a class="chip" href="https://pumpwiseapp.com/prices/quebec/"><span data-k="rn_qc">Quebec</span></a><a class="chip" href="https://pumpwiseapp.com/prices/italy/"><span data-k="rn_it">Italy</span></a><a class="chip" href="https://pumpwiseapp.com/prices/lithuania/"><span data-k="rn_lt">Lithuania</span></a><a class="chip" href="https://pumpwiseapp.com/prices/taiwan/"><span data-k="rn_tw">Taiwan</span></a><a class="chip" href="https://pumpwiseapp.com/prices/iceland/"><span data-k="rn_is">Iceland</span></a></nav>
 </section>
-<ul class="trust"><li data-k="trust1">Official government prices</li><li data-k="trust2">Updated through the day</li><li data-k="trust3">Free to use, no sign up</li></ul>
+<ul class="trust"><li data-k="trust1">Official and company published prices</li><li data-k="trust2">Updated through the day</li><li data-k="trust3">Free to use, no sign up</li></ul>
 <section class="appcard" id="app" aria-labelledby="app-h">
 <div class="apptext">
 <h2 id="app-h" data-k="appH">Pumpwise for iPhone</h2>
 <p class="lead" data-k="appLead">Open the app and see the nearest station and the cheapest one around you. Directions take one tap.</p>
-<ul class="ticks"><li data-k="appB1">Tomorrow's prices from 2:30pm, so you know whether to fill up today or wait.</li><li data-k="appB2">Shows if a cheaper station is worth the drive, counting the fuel you use to get there.</li><li data-k="appB3">Free. The app has no account and no adverts.</li></ul>
-<a class="btn" href="https://apps.apple.com/au/app/pumpwise-fuel-prices-near-me/id6828174153"><span data-k="appLink">Get Pumpwise on the App Store</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<p class="note" data-k="appWhere" data-v="{&quot;a&quot;:{&quot;k&quot;:&quot;appList&quot;},&quot;k&quot;:9}">The app covers Western Australia for now. This website covers all 9 countries and states.</p>
+<ul class="ticks"><li data-k="appB1">In Western Australia, check tomorrow’s prices from 2:30 pm Perth time.</li><li data-k="appB2">Shows if a cheaper station is worth the drive, counting the fuel you use to get there.</li><li data-k="appB3">Free with a small banner ad. No account required.</li></ul>
+<a class="btn" href="https://apps.apple.com/app/id6828174153"><span data-k="appLink">Get Pumpwise on the App Store</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<p class="note" data-k="appWhere" data-v="{&quot;a&quot;:{&quot;k&quot;:&quot;appList&quot;},&quot;k&quot;:16}">The app covers Western Australia, New South Wales and the ACT, Tasmania, Spain, France, Mexico, Portugal, Slovenia, Croatia, Denmark and Iceland for now. This website covers all 16 countries and states.</p>
 </div>
 </section>
 <section class="support" id="support" aria-labelledby="support-h">
@@ -297,9 +319,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible{
 </div>
 <div class="faq">
 <h3 data-k="faqH">Common questions</h3>
-<details open><summary><span data-k="faq1q">Where does Pumpwise work?</span></summary><p data-k="faq1a" data-v="{&quot;r&quot;:{&quot;k&quot;:&quot;regionList&quot;},&quot;a&quot;:{&quot;k&quot;:&quot;appList&quot;}}">The website covers Western Australia, New South Wales and the ACT, Tasmania, Spain, France, Mexico, Portugal, Slovenia and Croatia. The iPhone app covers Western Australia for now.</p></details>
-<details><summary><span data-k="faq2q">A price looks wrong. What can I do?</span></summary><p data-k="faq2a">Prices are the ones stations report to each official service, so always check the price at the pump. If a station in Western Australia is not selling at its published price, FuelWatch can help.</p><p><a href="https://www.fuelwatch.wa.gov.au/contact"><span data-k="faq2link">Contact FuelWatch</span></a></p></details>
-<details><summary><span data-k="faq3q">Does Pumpwise track me?</span></summary><p data-k="faq3a">Pumpwise has no accounts, and your location stays on your phone or in your browser. The website shows Google adverts, which may use cookies; visitors in Europe and the UK are asked first. The app has no adverts.</p><p><a href="https://pumpwiseapp.com/privacy.html"><span data-k="faq3link">Read the privacy policy</span></a></p></details>
+<details open><summary><span data-k="faq1q">Where does Pumpwise work?</span></summary><p data-k="faq1a" data-v="{&quot;r&quot;:{&quot;k&quot;:&quot;regionList&quot;},&quot;a&quot;:{&quot;k&quot;:&quot;appList&quot;}}">The website covers Western Australia, New South Wales and the ACT, Tasmania, Spain, France, Mexico, Portugal, Slovenia, Croatia, United Kingdom, Denmark, Quebec, Italy, Lithuania, Taiwan and Iceland. The iPhone app covers Western Australia, New South Wales and the ACT, Tasmania, Spain, France, Mexico, Portugal, Slovenia, Croatia, Denmark and Iceland for now.</p></details>
+<details><summary><span data-k="faq2q">A price looks wrong. What can I do?</span></summary><p data-k="faq2a">Check the price at the pump before filling up. Each page lists its data source. If a station in Western Australia charges a different price, contact FuelWatch.</p><p><a href="https://www.fuelwatch.wa.gov.au/contact"><span data-k="faq2link">Contact FuelWatch</span></a></p></details>
+<details><summary><span data-k="faq3q">Does Pumpwise track me?</span></summary><p data-k="faq3a">No account is required. Pumpwise uses your location on your device to find nearby stations. The app has a small banner ad. Google ads on the website may use cookies.</p><p><a href="https://pumpwiseapp.com/privacy.html"><span data-k="faq3link">Read the privacy policy</span></a></p></details>
 <details><summary><span data-k="faq4q">Why is my country or state missing?</span></summary><p data-k="faq4a">Pumpwise adds a place when its government publishes station prices that anyone may use for free. If you know of one, send an email.</p></details>
 </div>
 </section>

@@ -273,6 +273,9 @@ async function main(): Promise<void> {
         stations.push(...kept);
         for (const id of source.regions) if (previous?.meta.regions[id]) regions[id] = previous.meta.regions[id];
       } else {
+        if (process.env.GITHUB_ACTIONS === 'true') {
+          console.warn(`::warning title=Missing fuel prices::${source.id} has no usable prices. Check the source before advertising coverage.`);
+        }
         for (const id of source.regions) regions[id] = { status: 'error', updatedAt: now.toISOString(), stationCount: 0, tomorrow: false };
       }
     }

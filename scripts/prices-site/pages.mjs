@@ -24,7 +24,7 @@ const NO_ADS = new Set(['tas']);
 export const BASE = `${SITE_BASE}/prices`;
 // The support address shown on the home page and in its structured data. Change it here only.
 const SUPPORT_EMAIL = 'pumpwiseapp@gmail.com';
-const APP_STORE = 'https://apps.apple.com/au/app/pumpwise-fuel-prices-near-me/id6828174153';
+const APP_STORE = 'https://apps.apple.com/app/id6828174153';
 const STALE_DAYS = 10;
 const MIN_STATIONS = 3;
 const TOP = 10;
@@ -38,7 +38,7 @@ const AU_FUELS = {
 
 /**
  * What each region needs to be written properly. `app` is true only where the Pumpwise version in the
- * App Store today covers the region (1.0: Western Australia); add the others when 1.2 is released.
+ * App Store covers the region. Keep the public 1.3 list until 1.4 goes live.
  * `pc` is how many leading postcode digits tell two towns of the same name apart.
  */
 export const REGIONS = {
@@ -52,7 +52,7 @@ export const REGIONS = {
     ],
   },
   nsw: {
-    slug: 'new-south-wales', name: 'New South Wales and the ACT', lang: 'en', locale: 'en-AU', tz: 'Australia/Sydney', zone: 'sydney', money: 'cents', app: false,
+    slug: 'new-south-wales', name: 'New South Wales and the ACT', lang: 'en', locale: 'en-AU', tz: 'Australia/Sydney', zone: 'sydney', money: 'cents', app: true,
     fuels: ['regular', 'e10', 'diesel', 'premium', 'super', 'premium-diesel', 'lpg'], labels: AU_FUELS,
     cities: [
       ['Sydney', -33.8688, 151.2093, 30], ['Parramatta', -33.815, 151.0011, 8], ['Newcastle', -32.9283, 151.7817, 15],
@@ -60,24 +60,24 @@ export const REGIONS = {
     ],
   },
   tas: {
-    slug: 'tasmania', name: 'Tasmania', lang: 'en', locale: 'en-AU', tz: 'Australia/Hobart', zone: 'hobart', money: 'cents', app: false,
+    slug: 'tasmania', name: 'Tasmania', lang: 'en', locale: 'en-AU', tz: 'Australia/Hobart', zone: 'hobart', money: 'cents', app: true,
     fuels: ['regular', 'diesel', 'premium', 'super', 'premium-diesel', 'e10'], labels: AU_FUELS,
     cities: [['Hobart', -42.8821, 147.3272, 15], ['Launceston', -41.4332, 147.1441, 12]],
   },
   es: {
-    slug: 'spain', name: 'España', lang: 'es', locale: 'es-ES', tz: 'Europe/Madrid', zone: 'madrid', money: 'euro', app: false, pc: 2,
+    slug: 'spain', name: 'España', lang: 'es', locale: 'es-ES', tz: 'Europe/Madrid', zone: 'madrid', money: 'euro', app: true, pc: 2,
     fuels: ['regular', 'diesel', 'super', 'premium-diesel', 'lpg'],
     labels: { regular: 'Gasolina 95', e10: 'Gasolina 95 E10', premium: 'Gasolina 95 Premium', super: 'Gasolina 98', diesel: 'Gasóleo A (diésel)', 'premium-diesel': 'Gasóleo Premium', lpg: 'GLP', e85: 'E85', hvo: 'Diésel renovable (HVO)' },
     cities: [],
   },
   fr: {
-    slug: 'france', name: 'France', lang: 'fr', locale: 'fr-FR', tz: 'Europe/Paris', zone: 'paris', money: 'euro', app: false, pc: 2,
+    slug: 'france', name: 'France', lang: 'fr', locale: 'fr-FR', tz: 'Europe/Paris', zone: 'paris', money: 'euro', app: true, pc: 2,
     fuels: ['regular', 'diesel', 'super', 'e85', 'premium', 'lpg'],
     labels: { regular: 'SP95 E10', premium: 'SP95', super: 'SP98', diesel: 'Gazole', e85: 'E85', lpg: 'GPL' },
     cities: [],
   },
   mx: {
-    slug: 'mexico', name: 'México', lang: 'es', locale: 'es-MX', tz: 'America/Mexico_City', zone: 'mexico', money: 'peso', app: false, current: true,
+    slug: 'mexico', name: 'México', lang: 'es', locale: 'es-MX', tz: 'America/Mexico_City', zone: 'mexico', money: 'peso', app: true, current: true,
     fuels: ['regular', 'premium', 'diesel'],
     labels: { regular: 'Gasolina regular (Magna)', premium: 'Gasolina Premium', diesel: 'Diésel' },
     cities: [
@@ -99,19 +99,19 @@ export const REGIONS = {
     ],
   },
   pt: {
-    slug: 'portugal', name: 'Portugal', lang: 'pt', locale: 'pt-PT', tz: 'Europe/Lisbon', zone: 'lisbon', money: 'euro', app: false, pc: 1,
+    slug: 'portugal', name: 'Portugal', lang: 'pt', locale: 'pt-PT', tz: 'Europe/Lisbon', zone: 'lisbon', money: 'euro', app: true, pc: 1,
     fuels: ['regular', 'diesel', 'premium-diesel', 'super', 'premium', 'lpg'],
     labels: { regular: 'Gasolina simples 95', premium: 'Gasolina especial 95', super: 'Gasolina 98', diesel: 'Gasóleo simples', 'premium-diesel': 'Gasóleo especial', lpg: 'GPL Auto' },
     cities: [],
   },
   si: {
-    slug: 'slovenia', name: 'Slovenia', lang: 'en', locale: 'en-GB', country: 'SI', tz: 'Europe/Ljubljana', zone: 'ljubljana', money: 'euro', app: false, current: true, capped: true,
+    slug: 'slovenia', name: 'Slovenia', lang: 'en', locale: 'en-GB', country: 'SI', tz: 'Europe/Ljubljana', zone: 'ljubljana', money: 'euro', app: true, current: true, capped: true,
     fuels: ['regular', 'diesel', 'super', 'premium-diesel', 'lpg', 'hvo'],
     labels: { regular: 'Bencin 95', super: 'Bencin 100', diesel: 'Dizel', 'premium-diesel': 'Dizel premium', lpg: 'Avtoplin (LPG)', hvo: 'HVO' },
     cities: [],
   },
   hr: {
-    slug: 'croatia', name: 'Croatia', lang: 'en', locale: 'en-GB', country: 'HR', plain: true, tz: 'Europe/Zagreb', zone: 'zagreb', money: 'euro', app: false, current: true, capped: true,
+    slug: 'croatia', name: 'Croatia', lang: 'en', locale: 'en-GB', country: 'HR', plain: true, tz: 'Europe/Zagreb', zone: 'zagreb', money: 'euro', app: true, current: true, capped: true,
     fuels: ['regular', 'diesel', 'premium', 'super', 'premium-diesel', 'lpg'],
     labels: { regular: 'Eurosuper 95', premium: 'Eurosuper 95 premium', super: 'Eurosuper 100', diesel: 'Eurodizel', 'premium-diesel': 'Eurodizel premium', lpg: 'Autoplin (LPG)' },
     cities: [],
@@ -124,7 +124,7 @@ export const REGIONS = {
     cities: [],
   },
   dk: {
-    slug: 'denmark', name: 'Denmark', lang: 'en', locale: 'en-GB', country: 'DK', company: true, tz: 'Europe/Copenhagen', zone: 'copenhagen', money: 'dkk', app: false, pc: 1,
+    slug: 'denmark', name: 'Denmark', lang: 'en', locale: 'en-GB', country: 'DK', company: true, tz: 'Europe/Copenhagen', zone: 'copenhagen', money: 'dkk', app: true, pc: 1,
     fuels: ['regular', 'diesel', 'super', 'premium-diesel', 'premium', 'hvo'],
     labels: { regular: 'Blyfri 95 (E10)', premium: 'Blyfri 95 E5', super: 'Oktan 98/100', diesel: 'Diesel', 'premium-diesel': 'Diesel premium', hvo: 'HVO100' },
     cities: [],
@@ -154,7 +154,7 @@ export const REGIONS = {
     cities: [],
   },
   is: {
-    slug: 'iceland', name: 'Iceland', lang: 'en', locale: 'en-GB', country: 'IS', company: true, tz: 'Atlantic/Reykjavik', zone: 'reykjavik', money: 'isk', app: false, current: true,
+    slug: 'iceland', name: 'Iceland', lang: 'en', locale: 'en-GB', country: 'IS', company: true, tz: 'Atlantic/Reykjavik', zone: 'reykjavik', money: 'isk', app: true, current: true,
     fuels: ['regular', 'diesel'],
     labels: { regular: 'Bensín 95', diesel: 'Dísil' },
     cities: [],
@@ -168,9 +168,9 @@ const T = {
     desc: (f, price, p, s, n) => `${f} from ${price} today in ${p} (${s}). Compare ${n} stations with official prices, updated through the day.`,
     regionTitle: (r) => `Fuel prices in ${r} today by town and city | Pumpwise`,
     regionDesc: (r, n, k) => `Official fuel prices from ${n} stations in ${r}: today's cheapest petrol and diesel in ${k} towns and cities.`,
-    indexTitle: 'Fuel prices today by town and city: official prices | Pumpwise',
+    indexTitle: 'Petrol and diesel prices today by town and city | Pumpwise',
     indexDesc: (n) => `Today's cheapest petrol and diesel from ${n} stations, using official and fuel company prices. Pick a country and a town.`,
-    rootTitle: 'Pumpwise: cheapest fuel near you, from official prices',
+    rootTitle: 'Pumpwise | Compare petrol and diesel prices near you',
     tmrTitle: (city, r) => `Fuel prices tomorrow in ${city} and ${r}: cheapest stations | Pumpwise`,
     tmrDesc: (city, r, n) => `Tomorrow's fixed fuel prices for ${n} stations in ${r}, from FuelWatch at 2:30pm: the cheapest unleaded and diesel in ${city} and every suburb.`,
     rootDesc: (k) => `Today's cheapest petrol and diesel near you, from official and fuel company prices in ${k} countries and states. Free, no sign up. Plus the Pumpwise iPhone app.`,
@@ -239,9 +239,10 @@ export const U = {
     reuse: 'The price tables on this page may be reused under the same licence.',
     regionH1: 'Fuel prices in {r} today', regionLead: '{n} stations, {k} towns and cities. Pick a place to see its cheapest stations.',
     cheapPlaces: 'Cheapest places today', from: 'from', legend: 'Each place shows its number of stations, then its cheapest price.',
-    indexH1: 'Find the cheapest fuel today', indexLead: 'Prices from {n} stations in {k} countries and states, updated through the day. Official government prices, except in Denmark and Iceland, where the fuel companies publish them.',
+    indexH1: 'Find the cheapest fuel today', indexLead: "Compare prices from {n} stations in {k} regions. Prices come from public agencies and fuel companies. Check each local page for its source and update time.",
+    outage: "Prices are temporarily unavailable in {r}. We will show them again when the source resumes.",
     app: 'Pumpwise for iPhone shows the cheapest station near you and whether it is worth the drive.', appLink: 'Get Pumpwise on the App Store',
-    appHome: 'Pumpwise for iPhone is in the Australian App Store now. More countries are coming.', appHomeLink: 'See Pumpwise on the App Store',
+    appHome: "Find nearby stations and compare the cost of a detour on your iPhone.", appHomeLink: 'See Pumpwise on the App Store',
     companyNote: 'These are the prices the fuel companies publish themselves, not government data.', ukOnly: 'Only retailers that still publish their own prices are shown (Asda, Esso, SGN, JET and a few others), so not every station appears.', ltNote: 'Data source: Lithuanian Energy Agency (LEA), https://degalukainos.ena.lt/. The original fuel price data is provided by fuel station operators, who report by 10:00 each working day. Pumpwise is independent and is not an LEA service.', itNote: 'Source: Ministero delle Imprese e del Made in Italy, Osservaprezzi carburanti (open data, IODL 2.0). The Ministry publishes the prices once a day, as in force at 8:00. Where a station has a self service price, that is the one shown.', qcSrc: 'Source: Régie essence Québec, Régie de l’énergie', ltSrc: 'Data source: Lithuanian Energy Agency (LEA)', qcNote: 'Source: Régie essence Québec, Régie de l’énergie. Prices are shown as stations reported them, unchanged. Pumpwise is independent and has no mandate from the Régie.', twOnly: 'Only stations that CPC runs itself are shown, each at CPC’s list price, which usually changes on Mondays. Franchised CPC stations and other companies are not shown.', dkOnly: 'OK, Shell, Circle K, INGO, Q8 and F24 stations are shown; other brands are not yet.', disclaimerCompany: 'Prices are the ones each fuel company publishes for its stations. The price at the pump is what you pay.', capNote: 'Most stations here charge the same for standard petrol and diesel, because the government sets the highest price each week. Premium fuels and motorway stations set their own prices.',
     fixed: 'In Western Australia every station fixes its price for 24 hours from 6am.',
     tomorrowH: 'Tomorrow in {p}',
@@ -270,9 +271,9 @@ export const U = {
     bestNowNote: "Lowest price per litre in each city. Tap one to see every station.",
     appH: "Pumpwise for iPhone",
     appLead: "Open the app and see the nearest station and the cheapest one around you. Directions take one tap.",
-    appB1: "Tomorrow's prices from 2:30pm, so you know whether to fill up today or wait.",
+    appB1: "In Western Australia, check tomorrow’s prices from 2:30 pm Perth time.",
     appB2: "Shows if a cheaper station is worth the drive, counting the fuel you use to get there.",
-    appB3: "Free. The app has no account and no adverts.",
+    appB3: "Free with a small banner ad. No account required.",
     appWhere: "The app covers {a} for now. This website covers all {k} countries and states.",
     appBoardH: "Cheapest {f} in {p}",
     today: "Today",
@@ -287,10 +288,10 @@ export const U = {
     faq1q: "Where does Pumpwise work?",
     faq1a: "The website covers {r}. The iPhone app covers {a} for now.",
     faq2q: "A price looks wrong. What can I do?",
-    faq2a: "Prices are the ones stations report to each official service, so always check the price at the pump. If a station in Western Australia is not selling at its published price, FuelWatch can help.",
+    faq2a: "Check the price at the pump before filling up. Each page lists its data source. If a station in Western Australia charges a different price, contact FuelWatch.",
     faq2link: "Contact FuelWatch",
     faq3q: "Does Pumpwise track me?",
-    faq3a: "Pumpwise has no accounts, and your location stays on your phone or in your browser. The website shows Google adverts, which may use cookies; visitors in Europe and the UK are asked first. The app has no adverts.",
+    faq3a: "No account is required. Pumpwise uses your location on your device to find nearby stations. The app has a small banner ad. Google ads on the website may use cookies.",
     faq3link: "Read the privacy policy",
     faq4q: "Why is my country or state missing?",
     faq4a: "Pumpwise adds a place when its government publishes station prices that anyone may use for free. If you know of one, send an email.",
@@ -321,9 +322,10 @@ export const U = {
     reuse: 'Las tablas de precios de esta página pueden reutilizarse con la misma licencia.',
     regionH1: 'Precio de la gasolina y el diésel hoy en {r}', regionLead: '{n} gasolineras, {k} municipios y ciudades. Elige un lugar para ver sus gasolineras más baratas.',
     cheapPlaces: 'Lugares más baratos hoy', from: 'desde', legend: 'Cada lugar muestra su número de gasolineras y su precio más bajo.',
-    indexH1: 'Encuentra el combustible más barato hoy', indexLead: 'Precios de {n} gasolineras en {k} países y estados, actualizados durante el día. Precios oficiales de los gobiernos, salvo en Dinamarca e Islandia, donde los publican las compañías de carburantes.',
+    indexH1: 'Encuentra el combustible más barato hoy', indexLead: "Compara los precios de {n} gasolineras en {k} regiones. Los datos proceden de organismos públicos y compañías de carburantes. Consulta la fuente y la hora de actualización en cada página local.",
+    outage: "Los precios de {r} no están disponibles temporalmente. Volverán a aparecer cuando se recupere la fuente.",
     app: 'Pumpwise para iPhone muestra la gasolinera más barata cerca de ti y si merece la pena el viaje.', appLink: 'Descarga Pumpwise en el App Store',
-    appHome: 'Pumpwise para iPhone ya está en el App Store de Australia. Pronto llegará a más países.', appHomeLink: 'Ver Pumpwise en el App Store',
+    appHome: "Busca gasolineras cercanas y calcula si el desvío merece la pena en tu iPhone.", appHomeLink: 'Ver Pumpwise en el App Store',
     companyNote: 'Son los precios que publican las propias compañías de carburantes, no datos del Gobierno.', ukOnly: 'Solo aparecen las cadenas que siguen publicando sus propios precios (Asda, Esso, SGN, JET y algunas más), así que no están todas las gasolineras.', ltNote: 'Fuente de los datos: Lithuanian Energy Agency (LEA), https://degalukainos.ena.lt/. Los precios originales los facilitan los operadores de las gasolineras, que los comunican antes de las 10:00 de cada día laborable. Pumpwise es independiente y no es un servicio de la LEA.', itNote: 'Fuente: Ministero delle Imprese e del Made in Italy, Osservaprezzi carburanti (datos abiertos, IODL 2.0). El Ministerio publica los precios una vez al día, vigentes a las 8:00. Cuando una gasolinera tiene precio de autoservicio, se muestra ese.', qcSrc: 'Fuente: Régie essence Québec, Régie de l’énergie', ltSrc: 'Fuente de los datos: Lithuanian Energy Agency (LEA)', qcNote: 'Fuente: Régie essence Québec, Régie de l’énergie. Los precios se muestran tal como los comunican las gasolineras, sin cambios. Pumpwise es independiente y no tiene ningún mandato de la Régie.', twOnly: 'Solo aparecen las gasolineras que gestiona la propia CPC, cada una con el precio de lista de CPC, que suele cambiar los lunes. No aparecen las franquiciadas de CPC ni las de otras compañías.', dkOnly: 'Aparecen las gasolineras de OK, Shell, Circle K, INGO, Q8 y F24; otras marcas todavía no.', disclaimerCompany: 'Los precios son los que cada compañía publica para sus estaciones. El precio válido es el del surtidor.', capNote: 'Aquí la mayoría de las gasolineras cobran lo mismo por la gasolina y el diésel normales, porque el gobierno fija el precio máximo cada semana. Los carburantes premium y las estaciones de autopista fijan sus propios precios.',
     fixed: 'En Australia Occidental cada gasolinera fija su precio durante 24 horas desde las 6 de la mañana.',
     tomorrowH: 'Mañana en {p}',
@@ -352,9 +354,9 @@ export const U = {
     bestNowNote: "Precio más bajo por litro en cada ciudad. Toca una para ver todas sus gasolineras.",
     appH: "Pumpwise para iPhone",
     appLead: "Abre la app y verás la gasolinera más cercana y la más barata a tu alrededor. Cómo llegar, con un toque.",
-    appB1: "Los precios de mañana desde las 14:30, para saber si repostar hoy o esperar.",
+    appB1: "En Australia Occidental, consulta los precios de mañana desde las 14:30, hora de Perth.",
     appB2: "Te dice si merece la pena ir a una gasolinera más barata, contando el combustible del trayecto.",
-    appB3: "Gratis. La app no pide cuenta ni tiene anuncios.",
+    appB3: "Gratis con un pequeño anuncio. No necesitas cuenta.",
     appWhere: "Por ahora la app cubre {a}. Esta web cubre los {k} países y estados.",
     appBoardH: "Precio más bajo de {f} en {p}",
     today: "Hoy",
@@ -369,10 +371,10 @@ export const U = {
     faq1q: "¿Dónde funciona Pumpwise?",
     faq1a: "La web cubre {r}. Por ahora, la app para iPhone cubre {a}.",
     faq2q: "Un precio parece incorrecto. ¿Qué hago?",
-    faq2a: "Los precios son los que cada gasolinera comunica al servicio oficial, así que comprueba siempre el precio en el surtidor. Si una gasolinera de Australia Occidental no vende al precio publicado, FuelWatch puede ayudarte.",
+    faq2a: "Comprueba el precio en el surtidor antes de repostar. Cada página indica su fuente. Si una gasolinera de Australia Occidental cobra un precio distinto, contacta con FuelWatch.",
     faq2link: "Contactar con FuelWatch",
     faq3q: "¿Pumpwise me rastrea?",
-    faq3a: "Pumpwise no tiene cuentas y tu ubicación se queda en tu teléfono o en tu navegador. La web muestra anuncios de Google, que pueden usar cookies; en Europa y el Reino Unido se te pide permiso antes. La app no tiene anuncios.",
+    faq3a: "No necesitas cuenta. Pumpwise usa tu ubicación en tu dispositivo para buscar gasolineras cercanas. La app muestra un pequeño anuncio. Los anuncios de Google en la web pueden usar cookies.",
     faq3link: "Leer la política de privacidad",
     faq4q: "¿Por qué no está mi país o estado?",
     faq4a: "Pumpwise añade un lugar cuando su gobierno publica los precios de las gasolineras para que cualquiera los use gratis. Si conoces alguno, escribe un correo.",
@@ -403,9 +405,10 @@ export const U = {
     reuse: 'Les tableaux de prix de cette page peuvent être réutilisés sous la même licence.',
     regionH1: "Prix des carburants aujourd'hui : {r}", regionLead: '{n} stations, {k} communes. Choisissez une commune pour voir ses stations les moins chères.',
     cheapPlaces: "Communes les moins chères aujourd'hui", from: 'dès', legend: 'Chaque commune affiche son nombre de stations, puis son prix le plus bas.',
-    indexH1: "Trouvez le carburant le moins cher aujourd'hui", indexLead: 'Prix de {n} stations dans {k} pays et États, mis à jour toute la journée. Prix officiels des gouvernements, sauf au Danemark et en Islande, où les compagnies pétrolières les publient.',
+    indexH1: "Trouvez le carburant le moins cher aujourd'hui", indexLead: "Comparez les prix de {n} stations dans {k} régions. Les données proviennent des organismes publics et des distributeurs. Chaque page locale indique la source et la date de mise à jour.",
+    outage: "Les prix pour la région {r} sont temporairement indisponibles. Ils reviendront dès que la source sera rétablie.",
     app: 'Pumpwise pour iPhone montre la station la moins chère près de vous et si le détour en vaut la peine.', appLink: 'Télécharger Pumpwise sur l’App Store',
-    appHome: 'Pumpwise pour iPhone est disponible sur l’App Store australien. D’autres pays arrivent bientôt.', appHomeLink: 'Voir Pumpwise sur l’App Store',
+    appHome: "Sur iPhone, comparez les stations à proximité et le coût du détour.", appHomeLink: 'Voir Pumpwise sur l’App Store',
     companyNote: 'Ce sont les prix publiés par les compagnies pétrolières elles-mêmes, pas des données de l’État.', ukOnly: 'Seules les enseignes qui publient encore leurs propres prix sont affichées (Asda, Esso, SGN, JET et quelques autres) ; toutes les stations n’y figurent donc pas.', ltNote: 'Source des données : Lithuanian Energy Agency (LEA), https://degalukainos.ena.lt/. Les prix d’origine sont fournis par les exploitants des stations, qui les déclarent avant 10 h chaque jour ouvré. Pumpwise est indépendant et n’est pas un service de la LEA.', itNote: 'Source : Ministero delle Imprese e del Made in Italy, Osservaprezzi carburanti (données ouvertes, IODL 2.0). Le ministère publie les prix une fois par jour, tels qu’en vigueur à 8 h. Quand une station a un prix en libre service, c’est celui qui est affiché.', qcSrc: 'Source : Régie essence Québec, Régie de l’énergie', ltSrc: 'Source des données : Lithuanian Energy Agency (LEA)', qcNote: 'Source : Régie essence Québec, Régie de l’énergie. Les prix sont affichés tels que les stations les ont déclarés, sans modification. Pumpwise est indépendant et n’a aucun mandat de la Régie.', twOnly: 'Seules les stations exploitées par CPC elle-même sont affichées, chacune au prix de liste de CPC, qui change en général le lundi. Les stations franchisées de CPC et les autres compagnies ne sont pas affichées.', dkOnly: 'Les stations OK, Shell, Circle K, INGO, Q8 et F24 sont affichées ; les autres marques pas encore.', disclaimerCompany: 'Les prix sont ceux que chaque compagnie publie pour ses stations. Le prix affiché à la pompe fait foi.', capNote: 'Ici, la plupart des stations affichent le même prix pour l’essence et le gazole standard, car le gouvernement fixe le prix maximal chaque semaine. Les carburants premium et les stations d’autoroute fixent leurs propres prix.',
     fixed: 'Dans l’État d’Australie occidentale, chaque station fixe son prix pour 24 heures à partir de 6 heures.',
     tomorrowH: 'Demain à {p}',
@@ -434,9 +437,9 @@ export const U = {
     bestNowNote: "Prix le plus bas au litre dans chaque ville. Touchez une ville pour voir toutes ses stations.",
     appH: "Pumpwise pour iPhone",
     appLead: "Ouvrez l’app : la station la plus proche et la moins chère autour de vous s’affichent. L’itinéraire en un geste.",
-    appB1: "Les prix de demain dès 14 h 30, pour savoir s’il vaut mieux faire le plein aujourd’hui ou attendre.",
+    appB1: "En Australie occidentale, consultez les prix du lendemain dès 14 h 30, heure de Perth.",
     appB2: "Indique si une station moins chère vaut le détour, en comptant le carburant du trajet.",
-    appB3: "Gratuit. L’app ne demande aucun compte et n’a pas de publicité.",
+    appB3: "Gratuit avec une petite bannière publicitaire. Aucun compte requis.",
     appWhere: "Pour l’instant, l’app couvre {a}. Ce site couvre les {k} pays et États.",
     appBoardH: "Prix le plus bas à {p} : {f}",
     today: "Aujourd’hui",
@@ -451,10 +454,10 @@ export const U = {
     faq1q: "Où fonctionne Pumpwise ?",
     faq1a: "Le site couvre {r}. Pour l’instant, l’app iPhone couvre {a}.",
     faq2q: "Un prix semble faux. Que faire ?",
-    faq2a: "Les prix sont ceux que les stations déclarent au service officiel : vérifiez toujours le prix à la pompe. Si une station d’Australie-Occidentale ne vend pas au prix publié, FuelWatch peut vous aider.",
+    faq2a: "Vérifiez le prix à la pompe avant de faire le plein. Chaque page indique la source des prix. En Australie occidentale, signalez tout écart à FuelWatch.",
     faq2link: "Contacter FuelWatch",
     faq3q: "Pumpwise me suit-il ?",
-    faq3a: "Pumpwise n’a pas de compte et votre position reste sur votre téléphone ou dans votre navigateur. Le site affiche des publicités Google, qui peuvent utiliser des cookies ; en Europe et au Royaume-Uni, votre accord est demandé avant. L’app n’a pas de publicité.",
+    faq3a: "Aucun compte requis. Pumpwise utilise votre position sur votre appareil pour trouver les stations à proximité. L’app affiche une petite bannière publicitaire. Les annonces Google du site peuvent utiliser des cookies.",
     faq3link: "Lire la politique de confidentialité",
     faq4q: "Pourquoi mon pays ou mon État n’y est pas ?",
     faq4a: "Pumpwise ajoute un lieu quand son gouvernement publie les prix des stations en accès libre et gratuit. Si vous en connaissez un, envoyez un courriel.",
@@ -485,9 +488,10 @@ export const U = {
     reuse: 'As tabelas de preços desta página podem ser reutilizadas com a mesma licença.',
     regionH1: 'Preços dos combustíveis hoje em {r}', regionLead: '{n} postos, {k} localidades. Escolha um local para ver os postos mais baratos.',
     cheapPlaces: 'Locais mais baratos hoje', from: 'desde', legend: 'Cada local mostra o número de postos e o preço mais baixo.',
-    indexH1: 'Encontre o combustível mais barato hoje', indexLead: 'Preços de {n} postos em {k} países e estados, atualizados ao longo do dia. Preços oficiais dos governos, exceto na Dinamarca e na Islândia, onde são publicados pelas empresas de combustíveis.',
+    indexH1: 'Encontre o combustível mais barato hoje', indexLead: "Compare os preços de {n} postos em {k} regiões. Os dados vêm de entidades públicas e empresas de combustíveis. Consulte a fonte e a hora da atualização em cada página local.",
+    outage: "Os preços em {r} estão temporariamente indisponíveis. Voltarão quando a fonte estiver disponível.",
     app: 'O Pumpwise para iPhone mostra o posto mais barato perto de si e se vale a pena a viagem.', appLink: 'Obter o Pumpwise na App Store',
-    appHome: 'O Pumpwise para iPhone já está na App Store da Austrália. Em breve chegará a mais países.', appHomeLink: 'Ver o Pumpwise na App Store',
+    appHome: "No iPhone, compare os postos próximos e o custo do desvio.", appHomeLink: 'Ver o Pumpwise na App Store',
     companyNote: 'São os preços publicados pelas próprias empresas de combustíveis, não dados do Governo.', ukOnly: 'Só aparecem as cadeias que continuam a publicar os seus próprios preços (Asda, Esso, SGN, JET e mais algumas), por isso nem todos os postos aparecem.', ltNote: 'Fonte dos dados: Lithuanian Energy Agency (LEA), https://degalukainos.ena.lt/. Os preços originais são fornecidos pelos operadores dos postos, que os comunicam até às 10h00 de cada dia útil. O Pumpwise é independente e não é um serviço da LEA.', itNote: 'Fonte: Ministero delle Imprese e del Made in Italy, Osservaprezzi carburanti (dados abertos, IODL 2.0). O Ministério publica os preços uma vez por dia, em vigor às 8h00. Quando um posto tem preço de self-service, é esse o que se mostra.', qcSrc: 'Fonte: Régie essence Québec, Régie de l’énergie', ltSrc: 'Fonte dos dados: Lithuanian Energy Agency (LEA)', qcNote: 'Fonte: Régie essence Québec, Régie de l’énergie. Os preços são mostrados tal como os postos os comunicaram, sem alterações. O Pumpwise é independente e não tem qualquer mandato da Régie.', twOnly: 'Só aparecem os postos geridos pela própria CPC, cada um com o preço de tabela da CPC, que costuma mudar à segunda-feira. Não aparecem os postos franquiados da CPC nem os de outras empresas.', dkOnly: 'Aparecem os postos da OK, Shell, Circle K, INGO, Q8 e F24; outras marcas ainda não.', disclaimerCompany: 'Os preços são os que cada empresa publica para os seus postos. O preço válido é o da bomba.', capNote: 'Aqui a maioria dos postos cobra o mesmo pela gasolina e pelo gasóleo simples, porque o governo fixa o preço máximo todas as semanas. Os combustíveis premium e os postos de autoestrada fixam os seus próprios preços.',
     fixed: 'Na Austrália Ocidental cada posto fixa o preço durante 24 horas a partir das 6 da manhã.',
     tomorrowH: 'Amanhã em {p}',
@@ -516,9 +520,9 @@ export const U = {
     bestNowNote: "Preço mais baixo por litro em cada cidade. Toque numa para ver todos os postos.",
     appH: "Pumpwise para iPhone",
     appLead: "Abra a app e veja o posto mais próximo e o mais barato à sua volta. Direções com um toque.",
-    appB1: "Os preços de amanhã a partir das 14h30, para saber se abastece hoje ou espera.",
+    appB1: "Na Austrália Ocidental, consulte os preços de amanhã a partir das 14h30, hora de Perth.",
     appB2: "Mostra se um posto mais barato compensa a viagem, contando o combustível gasto até lá.",
-    appB3: "Grátis. A app não pede conta nem tem anúncios.",
+    appB3: "Grátis com um pequeno anúncio. Não precisa de conta.",
     appWhere: "Para já, a app cobre {a}. Este site cobre os {k} países e estados.",
     appBoardH: "Preço mais baixo de {f} em {p}",
     today: "Hoje",
@@ -533,10 +537,10 @@ export const U = {
     faq1q: "Onde funciona o Pumpwise?",
     faq1a: "O site cobre {r}. Para já, a app para iPhone cobre {a}.",
     faq2q: "Um preço parece errado. O que posso fazer?",
-    faq2a: "Os preços são os que os postos comunicam ao serviço oficial, por isso confirme sempre o preço na bomba. Se um posto da Austrália Ocidental não vender ao preço publicado, a FuelWatch pode ajudar.",
+    faq2a: "Confirme o preço na bomba antes de abastecer. Cada página indica a fonte dos preços. Se um posto na Austrália Ocidental cobrar um preço diferente, contacte o FuelWatch.",
     faq2link: "Contactar a FuelWatch",
     faq3q: "O Pumpwise segue-me?",
-    faq3a: "O Pumpwise não tem contas e a sua localização fica no seu telemóvel ou no seu navegador. O site mostra anúncios da Google, que podem usar cookies; na Europa e no Reino Unido o seu consentimento é pedido antes. A app não tem anúncios.",
+    faq3a: "Não precisa de conta. O Pumpwise usa a sua localização no dispositivo para encontrar postos próximos. A app mostra um pequeno anúncio. Os anúncios da Google no site podem usar cookies.",
     faq3link: "Ler a política de privacidade",
     faq4q: "Porque é que o meu país ou estado não aparece?",
     faq4a: "O Pumpwise acrescenta um local quando o seu governo publica os preços dos postos para uso livre e gratuito. Se conhecer algum, envie um email.",
@@ -2168,6 +2172,7 @@ ${cfg.fixedDaily ? `<p><a class="btn ghost" href="tomorrow/">${w(L, 'tmrLink', {
 </div>
 ${searchBox(L, id)}
 ${nearBox(L, dataBase)}
+${cfg.app ? `<p class="app">${w(L, 'app')} <a href="${APP_STORE}">${w(L, 'appLink')}</a>.</p>` : ''}
 ${cheapHtml}
 <section class="all"><h2>${w(L, 'aToZ')} <span class="unit">${fuelLabel(mainFuel)}</span></h2>
 ${w(L, 'legend', null, 'p', ' class="note"')}
@@ -2200,7 +2205,11 @@ function popularChips(cards) {
     .map((p) => `<a class="chip" href="${p.url}">${esc(p.name)}</a>`).join('');
 }
 
-function homePage(cards, total, now, dataBase) {
+function missingPrices(ids, language) {
+  return ids.map(id => w(language, 'outage', { r: { k: 'rn_' + id } }, 'p', ' class="note" role="status"')).join('');
+}
+
+function homePage(cards, total, now, dataBase, outages) {
   const L = 'en';
   const t = T.en;
   const popular = popularChips(cards);
@@ -2209,6 +2218,7 @@ ${w(L, 'indexH1', null, 'h1')}
 ${w(L, 'indexLead', { n: total, k: cards.length }, 'p', ' class="lead"')}
 ${searchBox(L, '')}
 ${nearBox(L, dataBase)}
+${missingPrices(outages, L)}
 ${w(L, 'popular', null, 'p', ' class="poplabel"')}
 <nav class="chips">${popular}</nav>
 </section>
@@ -2229,7 +2239,7 @@ ${regionGrid(cards, L)}
  * averages, the iPhone app with Perth's real price today and tomorrow, and help and support (the app's App
  * Store Support URL points here, #support). site/index.html is only the fallback for a run without prices.
  */
-function rootPage(cards, total, now, dataBase, appPlace) {
+function rootPage(cards, total, now, dataBase, appPlace, outages) {
   const L = 'en';
   const t = T.en;
   const best = cards.filter((c) => c.top[0] && c.top[0].p > 0).map((c) => ({ c, p: c.top[0] }));
@@ -2264,6 +2274,7 @@ ${w(L, 'rootH1', null, 'h1')}
 ${w(L, 'indexLead', { n: total, k: cards.length }, 'p', ' class="lead"')}
 ${searchBox(L, '')}
 ${nearBox(L, dataBase)}
+${missingPrices(outages, L)}
 ${w(L, 'popular', null, 'p', ' class="poplabel"')}
 <nav class="chips" aria-label="${esc(say(L, 'popular'))}" data-kl="popular">${popularChips(cards)}</nav>
 </div>
@@ -2745,7 +2756,7 @@ export function buildSite(meta, byRegion, opts = {}) {
     }
     const big = places.slice().sort((a, b) => b.stations.length - a.stations.length);
     const top = big.slice(0, 2).map((p) => ({ name: p.name, slug: p.slug, stations: p.stations.length, kind: p.fuels[0].kind, label: p.fuels[0].label, p: p.fuels[0].min.p }));
-    if (cfg.app && !appPlace && big[0]) {
+    if (id === "wa" && !appPlace && big[0]) {
       // The app card's board: the app region's biggest city, today's cheapest main fuel and tomorrow's, as on its page.
       const f = big[0].fuels[0];
       const both = f.good.filter((r) => r.s.tomorrow && r.s.tomorrow[f.kind] > 0);
@@ -2760,7 +2771,8 @@ export function buildSite(meta, byRegion, opts = {}) {
   }
   if (!cards.length) throw new Error('No region produced any price page.');
   const total = stats.stations.toLocaleString('en-US');
-  files.set('index.html', homePage(cards, total, now, dataBase));
+  const outages = Object.keys(REGIONS).filter(id => meta.regions?.[id]?.status === 'error');
+  files.set('index.html', homePage(cards, total, now, dataBase, outages));
   urls.unshift(`${BASE}/`);
   // The Stats page: today's figures, drawn after the days recorded before (opts.history), in euros where
   // exchange rates are known (opts.fx). Today's line goes back to the caller, which keeps the history.
@@ -2783,7 +2795,7 @@ export function buildSite(meta, byRegion, opts = {}) {
   files.set('site.js', siteJs());
   // robots.txt works now that the site has its own domain: it points search engines at the sitemap.
   const robots = `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`;
-  const rootFiles = new Map([['index.html', rootPage(cards, total, now, dataBase, appPlace)], ['404.html', notFoundPage(cards, now)], ['robots.txt', robots]]);
+  const rootFiles = new Map([['index.html', rootPage(cards, total, now, dataBase, appPlace, outages)], ['404.html', notFoundPage(cards, now)], ['robots.txt', robots]]);
   // ads.txt names Google as the only seller of the site's ad space (AdSense asks for it).
   if (ADSENSE_CLIENT) rootFiles.set('ads.txt', `google.com, ${ADSENSE_CLIENT.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`);
   return { files, rootFiles, urls, stats: { ...stats, pages: urls.length }, day };
