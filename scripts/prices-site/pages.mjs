@@ -1,3 +1,4 @@
+import { markets } from './storefronts.mjs';
 // Fuel price pages for the Pumpwise website: one page per town and city ("Fuel prices in Perth today"),
 // one per region and an index, all made from the same official prices the app shows.
 //
@@ -38,7 +39,7 @@ const AU_FUELS = {
 
 /**
  * What each region needs to be written properly. `app` is true only where the Pumpwise version in the
- * App Store covers the region. Keep the public 1.3 list until 1.4 goes live.
+ * App Store covers the region. The default is 1.3. Only add verified storefronts.
  * `pc` is how many leading postcode digits tell two towns of the same name apart.
  */
 export const REGIONS = {
@@ -732,10 +733,20 @@ function when(iso, cfg, now) {
 /** Locales site.js and the pages use to write dates in each language. */
 const LOCALES = { en: 'en-AU', es: 'es-ES', fr: 'fr-FR', pt: 'pt-PT' };
 // "Western Australia, New South Wales and the ACT, Tasmania, ... and Portugal" in each language (home page).
-for (const l of Object.keys(U)) {
-  const list = (ids) => new Intl.ListFormat(LOCALES[l], { type: 'conjunction' }).format(ids.map((id) => U[l][`rn_${id}`] ?? U.en[`rn_${id}`]));
-  U[l].regionList = list(Object.keys(REGIONS));
-  U[l].appList = list(Object.keys(REGIONS).filter((id) => REGIONS[id].app));
+function updateRegionLists() {
+  for (const l of Object.keys(U)) {
+    const list = (ids) => new Intl.ListFormat(LOCALES[l], { type: 'conjunction' }).format(ids.map((id) => U[l][`rn_${id}`] ?? U.en[`rn_${id}`]));
+    U[l].regionList = list(Object.keys(REGIONS));
+    U[l].appList = list(Object.keys(REGIONS).filter((id) => REGIONS[id].app));
+  }
+}
+updateRegionLists();
+
+// Call once per full site build. Fallback pages use 1.3 by default.
+export function setReleasedMarkets(live) {
+  for (const id of Object.keys(markets)) REGIONS[id].app = live.has(id);
+  updateRegionLists();
+  assetMark = null;
 }
 
 /**

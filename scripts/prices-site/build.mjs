@@ -9,7 +9,8 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameS
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { buildSite } from './pages.mjs';
+import { releasedMarkets } from './storefronts.mjs';
+import { buildSite, setReleasedMarkets } from './pages.mjs';
 
 const site = resolve(process.argv[2] ?? 'out/site');
 const dataRoot = join(site, 'data');
@@ -85,6 +86,9 @@ if (!fx) {
   }
 }
 
+const live = await releasedMarkets();
+setReleasedMarkets(live);
+console.log('Pumpwise 1.4 verified storefronts: ' + ([...live].sort().join(', ') || 'none'));
 const { files, rootFiles, urls, stats, day } = buildSite(meta, byRegion, { history, fx, fxDate });
 if (keepHistory && day && Object.keys(day.r).length) {
   const days = [...history.filter((d) => d && d.d && d.d !== day.d), { ...day, ...(fxDate ? { fxd: fxDate } : {}) }].sort((x, y) => (x.d < y.d ? -1 : 1)).slice(-1500);

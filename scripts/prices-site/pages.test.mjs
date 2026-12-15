@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { aliasesFor, buildSite, countVars, fallbackRoot, FUEL_WORDS, markDoubts, median, placesFor, REGIONS, say, siteJs, stationAddress, stationName, tidyText, U } from './pages.mjs';
+import { releasedMarkets } from './storefronts.mjs';
+import { setReleasedMarkets, aliasesFor, buildSite, countVars, fallbackRoot, FUEL_WORDS, markDoubts, median, placesFor, REGIONS, say, siteJs, stationAddress, stationName, tidyText, U } from './pages.mjs';
 
 const NOW = '2026-11-12T21:51:32.263Z';
 let n = 0;
@@ -401,4 +402,35 @@ test('United Kingdom: pence, pounds saved, and the retailers credited rather tha
   assert.match(page, /data-k="ukOnly"/);
   assert.match(page, /not government data/);
   assert.match(page, /London time/);
+});
+
+test('only verified local releases add links, without changing Taiwan', async () => {
+  const reply = (version, trackId = 6828174153) => ({ ok: true, json: async () => ({ results: [{ wrapperType: 'software', trackId, version }] }) });
+  const lookup = async url => {
+    const country = new URL(url).searchParams.get('country');
+    if (country === 'gb') return reply('1.4');
+    if (country === 'it') return reply('1.10.0');
+    if (country === 'lt') return reply('1.3.9');
+    if (country === 'ca') return reply('2.0', 123);
+    throw new Error('Unavailable');
+  };
+  const live = await releasedMarkets(lookup);
+  assert.deepEqual([...live].sort(), ['it', 'uk']);
+  const uk = Array.from({ length: 5 }, (_, i) => st('uk', 'Coventry', 52.39 + i / 1000, -1.48, { regular: 156 + i }));
+  const original = siteJs();
+  try {
+    setReleasedMarkets(new Set([...live, 'tw']));
+    assert.equal(REGIONS.tw.app, false);
+    assert.equal(REGIONS.qc.app, false);
+    const { files } = buildSite(meta(['uk']), { uk });
+    assert.match(files.get('united-kingdom/coventry/index.html'), /apps\.apple\.com/);
+    assert.match(U.en.appList, /United Kingdom/);
+    assert.notEqual(siteJs(), original);
+  } finally {
+    setReleasedMarkets(new Set());
+  }
+  assert.equal(siteJs(), original);
+  for (const request of [async () => { throw Error('offline'); }, async () => reply('1.4 beta'), async () => ({ ok: false }), async () => reply('1.3')]) {
+    assert.equal((await releasedMarkets(request)).size, 0);
+  }
 });
