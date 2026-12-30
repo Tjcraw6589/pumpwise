@@ -125,8 +125,8 @@ export default function NearbyScreen() {
     <View>
       <View style={[styles.brandRow, { marginTop: spacing.sm }]}>
         <PumpMark size={30} />
-        <AppText variant="title" style={[styles.flex, { marginLeft: spacing.sm }]}>
-          Pumpwise
+        <AppText variant="title" style={[styles.flex, { marginLeft: spacing.sm, fontSize: 24, letterSpacing: -0.7 }]}>
+          Octane Almanac
         </AppText>
         <Pressable
           accessibilityRole="button"

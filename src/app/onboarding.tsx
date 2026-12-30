@@ -28,7 +28,7 @@ function samplePrices(region: RegionInfo): [number, number] {
   return [189.9, 204.5];
 }
 
-/** Three quick steps: what Pumpwise does, which fuel, and location. */
+/** Three quick steps: what Octane Almanac does, which fuel, and location. */
 export default function OnboardingScreen() {
   const { colors, spacing, radius } = useTheme();
   const [step, setStep] = useState(0);
@@ -91,7 +91,7 @@ export default function OnboardingScreen() {
         {step === 0 ? (
           <View style={styles.center}>
             <PumpMark size={compact ? 80 : 120} />
-            <AppText variant="title" align="center" style={{ fontSize: compact ? 38 : 44, lineHeight: compact ? 40 : 46, marginTop: gap }}>
+            <AppText variant="title" align="center" style={{ fontSize: compact ? 30 : 38, lineHeight: compact ? 35 : 44, marginTop: gap }}>
               {t('onboard.headline')}
             </AppText>
             <AppText variant="body" tone="muted" align="center" style={{ marginTop: spacing.md, maxWidth: 340 }}>

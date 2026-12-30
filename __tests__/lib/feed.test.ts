@@ -380,7 +380,7 @@ describe('NSW, ACT and Tasmania (NSW Fuel API)', () => {
     expect(first?.hours).toBeNull();
   });
 
-  test('the version 2 feed for Pumpwise 1.0 keeps only the regions it knows', () => {
+  test('the version 2 feed for Octane Almanac 1.0 keeps only the regions it knows', () => {
     const full = fixtureFeed(NOW);
     expect(full.meta.regions.nsw?.stationCount).toBe(37);
     expect(full.meta.regions.tas?.stationCount).toBe(8);

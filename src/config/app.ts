@@ -17,7 +17,7 @@ export const FEED_URL = (process.env.EXPO_PUBLIC_FEED_URL || extra.feedUrl || 'h
   '',
 );
 
-export const APP_NAME = Constants.expoConfig?.name ?? 'Pumpwise';
+export const APP_NAME = Constants.expoConfig?.name ?? 'Octane Almanac';
 export const APP_VERSION = Constants.expoConfig?.version ?? '1.0.0';
 export const SUPPORT_EMAIL = extra.support?.email ?? 'pumpwiseapp@gmail.com';
 export const SITE_URL = extra.support?.siteUrl ?? 'https://pumpwiseapp.com/';

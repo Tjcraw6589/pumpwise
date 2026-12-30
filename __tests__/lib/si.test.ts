@@ -92,7 +92,7 @@ describe('Slovenia (goriva.si)', () => {
     { pk: 4004, franchise: 1, name: 'PETROL BENETKE', address: 'X', lat: 45.44, lng: 12.33, prices: prices({ '95': 1.5 }), open_hours: '', zip_code: '1000' }, // Venice
     { pk: 4005, franchise: 1, name: 'PETROL BREZ', address: 'X', lat: null, lng: 14.5, prices: prices({ '95': 1.5 }), open_hours: '', zip_code: '1000' },
     {
-      // A company Pumpwise has no sign name for, a postcode with no post office and free text hours.
+      // A company Octane Almanac has no sign name for, a postcode with no post office and free text hours.
       pk: 2333,
       franchise: 21,
       name: '',

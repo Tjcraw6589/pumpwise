@@ -28,7 +28,7 @@ function at(latitude: number, longitude: number) {
   mockedLocation.getCurrentPositionAsync.mockResolvedValue(fix);
 }
 
-describe('Pumpwise end to end (router)', () => {
+describe('Octane Almanac end to end (router)', () => {
   beforeEach(() => {
     resetStores({ onboardingComplete: false });
     permission(true);

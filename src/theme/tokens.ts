@@ -36,19 +36,19 @@ export interface ThemeColors {
   mapCircleFill: string;
 }
 
-// Pumpwise palette: forecourt at night. Warm concrete and ink, signal amber, LED green for a bargain.
+// Octane Almanac palette: forecourt at night. Warm concrete and ink, signal amber, LED green for a bargain.
 export const lightColors: ThemeColors = {
-  background: '#F4F1EA',
+  background: '#F7F4EC',
   surface: '#FFFFFF',
   surfaceAlt: '#EBE6DA',
-  text: '#121B26',
+  text: '#142E42',
   textMuted: '#5A6372',
   // Hints and inactive tabs: still readable (4.5:1 or more on the background and on white).
   textFaint: '#646C7A',
   border: '#E0D9CB',
-  primary: '#121B26',
+  primary: '#142E42',
   onPrimary: '#FFFFFF',
-  accent: '#FFB000',
+  accent: '#FFBB68',
   accentText: '#9A5B00',
   accentSoft: '#FFF0CC',
   cheap: '#087A43',
@@ -61,9 +61,9 @@ export const lightColors: ThemeColors = {
   overlay: 'rgba(18, 27, 38, 0.5)',
   tabBar: '#FFFFFF',
   input: '#FFFFFF',
-  sign: '#101820',
+  sign: '#142E42',
   signBorder: '#26313D',
-  signDigits: '#FFB000',
+  signDigits: '#FFBB68',
   signCheap: '#3BE38C',
   signLabel: '#8C97A4',
   mapCircle: 'rgba(18, 27, 38, 0.55)',
@@ -71,16 +71,16 @@ export const lightColors: ThemeColors = {
 };
 
 export const darkColors: ThemeColors = {
-  background: '#0A0F15',
-  surface: '#131B24',
+  background: '#081A26',
+  surface: '#122636',
   surfaceAlt: '#1B2530',
   text: '#F3F0E8',
   textMuted: '#A4ACB7',
   textFaint: '#7C8591',
   border: '#24303C',
-  primary: '#FFB000',
-  onPrimary: '#0A0F15',
-  accent: '#FFB000',
+  primary: '#FFBB68',
+  onPrimary: '#081A26',
+  accent: '#FFBB68',
   accentText: '#FFC54D',
   accentSoft: '#33270A',
   cheap: '#3BE38C',
@@ -95,7 +95,7 @@ export const darkColors: ThemeColors = {
   input: '#17202A',
   sign: '#05090D',
   signBorder: '#1F2A35',
-  signDigits: '#FFB000',
+  signDigits: '#FFBB68',
   signCheap: '#3BE38C',
   signLabel: '#7E8996',
   mapCircle: 'rgba(255, 176, 0, 0.7)',
@@ -103,7 +103,7 @@ export const darkColors: ThemeColors = {
 };
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
-export const radius = { sm: 8, md: 12, lg: 18, xl: 26, pill: 999 } as const;
+export const radius = { sm: 4, md: 6, lg: 8, xl: 12, pill: 999 } as const;
 
 /** Barlow Condensed: road-sign lettering for prices, distances and headings. */
 export const fonts = {

@@ -81,7 +81,7 @@ export function useLiveController(): void {
     if (mode === 'place' && place) {
       useLive.getState().set({ areaName: place.name, areaCountry: null });
       namedFor.current = place;
-      // The country is still wanted, to name it if the chosen place is somewhere Pumpwise lacks.
+      // The country is still wanted, to name it if the chosen place is somewhere Octane Almanac lacks.
       void areaFor(place).then((area) => {
         if (namedFor.current === place) useLive.getState().set({ areaCountry: area });
       });
@@ -94,7 +94,7 @@ export function useLiveController(): void {
 
   const load = useCallback(async (target: LatLng, radius: number, force: boolean) => {
     const live = useLive.getState();
-    // Nothing to download outside the regions Pumpwise covers; the screen offers places that are.
+    // Nothing to download outside the regions Octane Almanac covers; the screen offers places that are.
     if (loading.current || !regionAt(target.lat, target.lng)) return;
     if (!force && !needsReload(live.loadedFor, live.loadedAt, target, radius, Date.now())) return;
     loading.current = true;

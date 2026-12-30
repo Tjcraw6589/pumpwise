@@ -112,7 +112,7 @@ export function PhaseState({ phase }: { phase: Exclude<NearbyPhase, 'ready'> }) 
   const coverage = useCoverage();
   const choosePlace = useStore((s) => s.choosePlace);
   const choose = () => router.push('/place');
-  // Name the place Pumpwise lacks: the country, or the state inside a country it partly covers
+  // Name the place Octane Almanac lacks: the country, or the state inside a country it partly covers
   // (Victoria, when New South Wales is covered). Unknown without the phone's map service.
   const area = useLive((s) => s.areaCountry);
   const coveredCountries = coverage.live.map((id) => REGION_COUNTRY[id] as string);

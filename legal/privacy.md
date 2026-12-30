@@ -1,16 +1,16 @@
-# Pumpwise Privacy Policy
+# Octane Almanac Privacy Policy
 
 Last updated: 13 November 2026
 
-Pumpwise shows official fuel prices near you. It is built to need as little of your information as possible. This policy explains what the app does and does not do with data, who is responsible, and what your rights are.
+Octane Almanac shows official fuel prices near you. It is built to need as little of your information as possible. This policy explains what the app does and does not do with data, who is responsible, and what your rights are.
 
 ## Who is responsible
 
-Pumpwise is made and published by an independent developer in the United States ("Pumpwise", "we"). For anything in this policy, write to pumpwiseapp@gmail.com. Under European data protection law Pumpwise is the "controller" for the little processing described here.
+Octane Almanac is made and published by an independent developer in the United States ("Octane Almanac", "we"). For anything in this policy, write to pumpwiseapp@gmail.com. Under European data protection law Octane Almanac is the "controller" for the little processing described here.
 
 ## The short version
 
-- The Pumpwise app has no accounts, no sign-in and no analytics. A small banner advert keeps the app free. The advert and the app's check for updates are the only times a third party receives information about your device.
+- The Octane Almanac app has no accounts, no sign-in and no analytics. A small banner advert keeps the app free. The advert and the app's check for updates are the only times a third party receives information about your device.
 - Your location is used on your iPhone to work out distances. It is never sent to us or stored by us.
 - Your settings (fuel, search area, fill-up size, fuel economy, recent places) stay on your iPhone.
 - The fuel price website has no accounts and no analytics. It shows adverts from Google, which may use cookies, with your consent first where the law requires it. Its "Show stations near me" button uses your location only inside your browser.
@@ -18,15 +18,15 @@ Pumpwise is made and published by an independent developer in the United States 
 
 ## Your location
 
-With your permission, Pumpwise reads your location while the app is open. It uses it on your device to work out which stations are near you and how far away they are, and to show the name of your area (looked up by Apple's own map service on your iPhone). You give that permission in the iPhone prompt and can withdraw it at any time in the iPhone Settings app; the app then works by searching around a town or postcode instead.
+With your permission, Octane Almanac reads your location while the app is open. It uses it on your device to work out which stations are near you and how far away they are, and to show the name of your area (looked up by Apple's own map service on your iPhone). You give that permission in the iPhone prompt and can withdraw it at any time in the iPhone Settings app; the app then works by searching around a town or postcode instead.
 
-To get prices, the app downloads public price files from the Pumpwise feed on GitHub Pages. Each file covers an area of roughly 50 by 50 kilometres, so the request shows only which broad area you are in, in the same way any web request reveals an approximate location from your internet address. GitHub may keep routine server logs as described in the GitHub Privacy Statement at https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement. Pumpwise does not receive, keep or see these logs. These downloads are necessary to provide the service you asked for.
+To get prices, the app downloads public price files from the Octane Almanac feed on GitHub Pages. Each file covers an area of roughly 50 by 50 kilometres, so the request shows only which broad area you are in, in the same way any web request reveals an approximate location from your internet address. GitHub may keep routine server logs as described in the GitHub Privacy Statement at https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement. Octane Almanac does not receive, keep or see these logs. These downloads are necessary to provide the service you asked for.
 
-Pumpwise never collects location in the background and never stores your location history.
+Octane Almanac never collects location in the background and never stores your location history.
 
 ## The fuel price website
 
-The fuel price pages at https://pumpwiseapp.com/prices/ have no accounts and no analytics, and Pumpwise itself sets no cookies.
+The fuel price pages at https://pumpwiseapp.com/prices/ have no accounts and no analytics, and Octane Almanac itself sets no cookies.
 
 If you tap "Show stations near me", your browser first asks whether the page may use your location. If you allow it, the location is used only inside your browser to work out which stations are closest and how far away they are. The page then downloads the same public price files the app uses, each covering roughly 50 by 50 kilometres, so the request shows only which broad area you are in. Your location is never sent to us or stored, and the page forgets it when you leave. You can say no and search for a town instead.
 
@@ -34,7 +34,7 @@ The search box downloads one public list of place names and searches it inside y
 
 ## Adverts on the website
 
-To keep the website free, its pages show adverts from Google AdSense (the Tasmania pages show none). Google and its partners may use cookies or similar technology to show adverts and to measure them, including adverts based on your visits to this and other websites. Visitors in the European Economic Area, the United Kingdom and Switzerland first see a consent message from Google and can change their choice at any time with the privacy settings button Google shows on the page. Anyone can turn off personalised adverts at https://adssettings.google.com. How Google uses information from sites that show its adverts is explained at https://policies.google.com/technologies/partner-sites. Pumpwise receives only totals from Google, such as how many adverts were shown and clicked and in which countries, never anything about you. The advert in the app is explained under "Advertising" below.
+To keep the website free, its pages show adverts from Google AdSense (the Tasmania pages show none). Google and its partners may use cookies or similar technology to show adverts and to measure them, including adverts based on your visits to this and other websites. Visitors in the European Economic Area, the United Kingdom and Switzerland first see a consent message from Google and can change their choice at any time with the privacy settings button Google shows on the page. Anyone can turn off personalised adverts at https://adssettings.google.com. How Google uses information from sites that show its adverts is explained at https://policies.google.com/technologies/partner-sites. Octane Almanac receives only totals from Google, such as how many adverts were shown and clicked and in which countries, never anything about you. The advert in the app is explained under "Advertising" below.
 
 ## Place search
 
@@ -44,7 +44,7 @@ On the website, a town or postcode you type is matched inside your browser and i
 
 ## Directions
 
-When you tap Directions, Pumpwise opens Apple Maps, Google Maps or Waze with the station's position. What happens next is covered by that app's own privacy policy.
+When you tap Directions, Octane Almanac opens Apple Maps, Google Maps or Waze with the station's position. What happens next is covered by that app's own privacy policy.
 
 ## Data you choose
 
@@ -52,7 +52,7 @@ Your fuel, search area, fill-up size, fuel economy, members-only choice, appeara
 
 ## Advertising
 
-Pumpwise shows a small banner advert using the Google Mobile Ads SDK (AdMob). To serve and measure adverts, Google may collect information such as your device's advertising identifier, IP address, approximate location derived from it, device model and operating system, and interactions with adverts. How Google uses this information is described in Google's Privacy Policy at https://policies.google.com/privacy and at https://policies.google.com/technologies/partner-sites.
+Octane Almanac shows a small banner advert using the Google Mobile Ads SDK (AdMob). To serve and measure adverts, Google may collect information such as your device's advertising identifier, IP address, approximate location derived from it, device model and operating system, and interactions with adverts. How Google uses this information is described in Google's Privacy Policy at https://policies.google.com/privacy and at https://policies.google.com/technologies/partner-sites.
 
 - On iOS, the App Tracking Transparency prompt lets you allow or refuse tracking. If you refuse, adverts are still shown but are not personalised using your identifier.
 - In the European Economic Area, the United Kingdom and Switzerland, Google's consent form is shown before personalised adverts are requested, and Settings offers "Ad privacy choices" to change your answer at any time. Personalised advertising there relies on your consent; without it you see non-personalised adverts.
@@ -62,7 +62,7 @@ Your precise location is never shared with the advertising SDK.
 
 ## App updates
 
-So that small fixes can reach you without a new App Store version, Pumpwise checks Expo's update service (EAS Update, run by Expo) when it opens and downloads any update for your version of the app. The check sends your iPhone's platform, the app version and update channel, and a random installation number that the service uses to count how many phones it serves. It does not include your location, your settings or anything you type. Like any web service, Expo also sees your internet address. This check is in our legitimate interest in keeping the app working and secure. Expo's privacy policy is at https://expo.dev/privacy.
+So that small fixes can reach you without a new App Store version, Octane Almanac checks Expo's update service (EAS Update, run by Expo) when it opens and downloads any update for your version of the app. The check sends your iPhone's platform, the app version and update channel, and a random installation number that the service uses to count how many phones it serves. It does not include your location, your settings or anything you type. Like any web service, Expo also sees your internet address. This check is in our legitimate interest in keeping the app working and secure. Expo's privacy policy is at https://expo.dev/privacy.
 
 ## Where information goes
 
@@ -80,11 +80,11 @@ You also have the right to complain to a data protection authority: in Spain the
 
 ## Notice for Mexico (aviso de privacidad)
 
-For people in Mexico, Pumpwise (contact: pumpwiseapp@gmail.com) is the party responsible for this app. Pumpwise collects no personal data from you. The only information that leaves your phone is the technical advertising and update data described above, received directly by Google and Expo for the purposes of showing adverts and keeping the app up to date. We make no transfers of personal data. You can exercise your rights of access, rectification, cancellation and opposition (ARCO rights), withdraw consent or limit the use of your data by writing to pumpwiseapp@gmail.com, and you can control advertising through your iPhone's privacy settings. Changes to this notice are published at the address below. The Spanish version of this policy is the one that applies in Mexico.
+For people in Mexico, Octane Almanac (contact: pumpwiseapp@gmail.com) is the party responsible for this app. Octane Almanac collects no personal data from you. The only information that leaves your phone is the technical advertising and update data described above, received directly by Google and Expo for the purposes of showing adverts and keeping the app up to date. We make no transfers of personal data. You can exercise your rights of access, rectification, cancellation and opposition (ARCO rights), withdraw consent or limit the use of your data by writing to pumpwiseapp@gmail.com, and you can control advertising through your iPhone's privacy settings. Changes to this notice are published at the address below. The Spanish version of this policy is the one that applies in Mexico.
 
 ## Children
 
-Pumpwise is not directed at children and collects no personal information from anyone.
+Octane Almanac is not directed at children and collects no personal information from anyone.
 
 ## Changes
 

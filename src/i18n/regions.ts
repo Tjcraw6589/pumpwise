@@ -30,7 +30,7 @@ const ES: Record<RegionId, RegionText> = {
   nsw: {
     name: 'Nueva Gales del Sur',
     about:
-      'En Nueva Gales del Sur y el Territorio de la Capital Australiana cada gasolinera debe comunicar sus precios a FuelCheck, y el precio en el surtidor debe coincidir. Un precio sigue vigente hasta que la gasolinera comunica otro. Pumpwise los recoge cada 45 minutos aproximadamente.',
+      'En Nueva Gales del Sur y el Territorio de la Capital Australiana cada gasolinera debe comunicar sus precios a FuelCheck, y el precio en el surtidor debe coincidir. Un precio sigue vigente hasta que la gasolinera comunica otro. Octane Almanac los recoge cada 45 minutos aproximadamente.',
     credit: 'Precios de FuelCheck, Gobierno de Nueva Gales del Sur (CC BY-SA 3.0 AU)',
     reportLabel: 'Avisar en FuelCheck',
     reportNote: 'En Nueva Gales del Sur las gasolineras deben vender al precio que comunican a FuelCheck.',
@@ -38,7 +38,7 @@ const ES: Record<RegionId, RegionText> = {
   tas: {
     name: 'Tasmania',
     about:
-      'Las gasolineras de Tasmania comunican sus precios a FuelCheck TAS. Un precio sigue vigente hasta que la gasolinera comunica otro. Pumpwise los recoge cada 45 minutos aproximadamente.',
+      'Las gasolineras de Tasmania comunican sus precios a FuelCheck TAS. Un precio sigue vigente hasta que la gasolinera comunica otro. Octane Almanac los recoge cada 45 minutos aproximadamente.',
     credit: 'Precios de FuelCheck TAS, Gobierno de Tasmania',
     reportLabel: 'Ir a FuelCheck TAS',
     reportNote: 'Las gasolineras de Tasmania comunican sus precios a FuelCheck TAS.',
@@ -56,7 +56,7 @@ const ES: Record<RegionId, RegionText> = {
     name: 'Reino Unido',
     nameInSentence: 'el Reino Unido',
     about:
-      'Varias grandes cadenas publican sus propios precios para que los usen las apps. Pumpwise muestra las que siguen al día, así que no aparecen todas las gasolineras del Reino Unido.',
+      'Varias grandes cadenas publican sus propios precios para que los usen las apps. Octane Almanac muestra las que siguen al día, así que no aparecen todas las gasolineras del Reino Unido.',
     credit: 'Precios publicados por las propias cadenas en sus archivos de precios (Asda, Esso, SGN, JET y otras). No son datos del Gobierno',
     reportLabel: 'Sobre los archivos de precios de las cadenas',
     reportNote: 'Cada cadena mantiene su propio archivo; avisa a la cadena si su precio está mal.',
@@ -64,7 +64,7 @@ const ES: Record<RegionId, RegionText> = {
   es: {
     name: 'España',
     about:
-      'En España cada gasolinera debe comunicar sus precios al Ministerio para la Transición Ecológica cada vez que cambian. El Ministerio los publica cada media hora y Pumpwise los recoge cada 30 minutos aproximadamente.',
+      'En España cada gasolinera debe comunicar sus precios al Ministerio para la Transición Ecológica cada vez que cambian. El Ministerio los publica cada media hora y Octane Almanac los recoge cada 30 minutos aproximadamente.',
     credit: 'Precios del Geoportal de Gasolineras del MITECO, Gobierno de España (CC BY 4.0)',
     reportLabel: 'Consultarlo en el Geoportal',
     reportNote: 'Las gasolineras deben comunicar sus precios al Ministerio cada vez que cambian.',
@@ -72,7 +72,7 @@ const ES: Record<RegionId, RegionText> = {
   fr: {
     name: 'Francia',
     about:
-      'En Francia cada gasolinera debe comunicar sus precios al Gobierno cada vez que cambian, y el precio en el surtidor debe coincidir. Pumpwise los recoge cada 15 minutos aproximadamente. La lista oficial no incluye el nombre de la marca, así que las gasolineras aparecen por su dirección.',
+      'En Francia cada gasolinera debe comunicar sus precios al Gobierno cada vez que cambian, y el precio en el surtidor debe coincidir. Octane Almanac los recoge cada 15 minutos aproximadamente. La lista oficial no incluye el nombre de la marca, así que las gasolineras aparecen por su dirección.',
     credit: 'Precios de prix-carburants.gouv.fr, Ministerio de Economía de Francia (Licence Ouverte 2.0)',
     reportLabel: 'Consultarlo en prix-carburants.gouv.fr',
     reportNote: 'Las gasolineras francesas deben comunicar cada cambio de precio al Gobierno.',
@@ -80,7 +80,7 @@ const ES: Record<RegionId, RegionText> = {
   mx: {
     name: 'México',
     about:
-      'En México las gasolineras reportan sus precios a la Comisión Nacional de Energía (CNE, antes CRE), que los publica como datos abiertos. La lista da los precios vigentes pero no cuándo se fijó cada uno, así que Pumpwise los muestra como precios actuales. La lista no trae direcciones, por eso Pumpwise indica el municipio de cada gasolinera con los límites del Marco Geoestadístico 2024 del INEGI.',
+      'En México las gasolineras reportan sus precios a la Comisión Nacional de Energía (CNE, antes CRE), que los publica como datos abiertos. La lista da los precios vigentes pero no cuándo se fijó cada uno, así que Octane Almanac los muestra como precios actuales. La lista no trae direcciones, por eso Octane Almanac indica el municipio de cada gasolinera con los límites del Marco Geoestadístico 2024 del INEGI.',
     credit: 'Precios comunicados a la Comisión Nacional de Energía (CNE, antes CRE), Gobierno de México (CC BY 4.0)',
     placesCredit: 'Nombres de municipios: INEGI, Marco Geoestadístico 2024',
     reportLabel: 'Denunciarlo ante PROFECO',
@@ -89,7 +89,7 @@ const ES: Record<RegionId, RegionText> = {
   pt: {
     name: 'Portugal',
     about:
-      'En Portugal las gasolineras publican sus precios en el servicio de precios de la DGEG cada vez que cambian. Un precio sigue vigente hasta que la gasolinera introduce otro; Pumpwise los recoge cada 30 minutos aproximadamente y muestra cuándo se actualizó cada uno.',
+      'En Portugal las gasolineras publican sus precios en el servicio de precios de la DGEG cada vez que cambian. Un precio sigue vigente hasta que la gasolinera introduce otro; Octane Almanac los recoge cada 30 minutos aproximadamente y muestra cuándo se actualizó cada uno.',
     credit: 'Precios de la Direção-Geral de Energia e Geologia (DGEG), Gobierno de Portugal',
     reportLabel: 'Consultarlo en precoscombustiveis.dgeg.gov.pt',
     reportNote: 'Las gasolineras introducen sus propios precios en el sitio de la DGEG. Escribe a precoscombustiveis@dgeg.gov.pt si uno es incorrecto.',
@@ -97,7 +97,7 @@ const ES: Record<RegionId, RegionText> = {
   si: {
     name: 'Eslovenia',
     about:
-      'En Eslovenia las gasolineras comunican sus precios a goriva.si, el portal de precios de carburantes del Gobierno. Fuera de las autopistas el Gobierno fija el precio máximo de la gasolina de 95 octanos y del diésel normal, así que la mayoría de las gasolineras cobran lo mismo por ellos; los demás carburantes y las gasolineras de autopista fijan sus propios precios. El portal da los precios vigentes pero no cuándo se fijó cada uno, así que Pumpwise los muestra como precios actuales.',
+      'En Eslovenia las gasolineras comunican sus precios a goriva.si, el portal de precios de carburantes del Gobierno. Fuera de las autopistas el Gobierno fija el precio máximo de la gasolina de 95 octanos y del diésel normal, así que la mayoría de las gasolineras cobran lo mismo por ellos; los demás carburantes y las gasolineras de autopista fijan sus propios precios. El portal da los precios vigentes pero no cuándo se fijó cada uno, así que Octane Almanac los muestra como precios actuales.',
     credit: 'Fuente: goriva.si, portal oficial de precios de carburantes de la República de Eslovenia',
     reportLabel: 'Consultarlo en goriva.si',
     reportNote: 'Las gasolineras eslovenas comunican sus precios al portal goriva.si del Gobierno.',
@@ -105,15 +105,15 @@ const ES: Record<RegionId, RegionText> = {
   hr: {
     name: 'Croacia',
     about:
-      'En Croacia las gasolineras deben comunicar sus precios al Ministerio de Economía, que los publica en su portal minGO. Fuera de las autopistas el Gobierno fija cada semana el precio máximo de la gasolina y el diésel normales, así que la mayoría de las gasolineras cobran lo mismo por ellos; los carburantes premium y las gasolineras de autopista fijan sus propios precios. La lista da los precios vigentes pero no cuándo se fijó cada uno, así que Pumpwise los muestra como precios actuales y omite las entradas que no se han renovado.',
-    credit: 'Fuente: Ministerio de Economía de la República de Croacia, portal de precios minGO. Pumpwise no es un servicio oficial del Ministerio',
+      'En Croacia las gasolineras deben comunicar sus precios al Ministerio de Economía, que los publica en su portal minGO. Fuera de las autopistas el Gobierno fija cada semana el precio máximo de la gasolina y el diésel normales, así que la mayoría de las gasolineras cobran lo mismo por ellos; los carburantes premium y las gasolineras de autopista fijan sus propios precios. La lista da los precios vigentes pero no cuándo se fijó cada uno, así que Octane Almanac los muestra como precios actuales y omite las entradas que no se han renovado.',
+    credit: 'Fuente: Ministerio de Economía de la República de Croacia, portal de precios minGO. Octane Almanac no es un servicio oficial del Ministerio',
     reportLabel: 'Consultarlo en mzoe-gor.hr',
     reportNote: 'Las gasolineras croatas deben comunicar sus precios al portal de precios del Ministerio de Economía.',
   },
   dk: {
     name: 'Dinamarca',
     about:
-      'En Dinamarca cada compañía de carburantes debe publicar el precio actual en el surtidor de cada una de sus gasolineras en cuanto cambia. Pumpwise lee los servicios públicos de precios de las propias compañías, los de OK, Shell, Circle K con INGO y Q8 con F24; las gasolineras de otras marcas aún no aparecen. Son las cifras de las propias compañías, no datos del Gobierno.',
+      'En Dinamarca cada compañía de carburantes debe publicar el precio actual en el surtidor de cada una de sus gasolineras en cuanto cambia. Octane Almanac lee los servicios públicos de precios de las propias compañías, los de OK, Shell, Circle K con INGO y Q8 con F24; las gasolineras de otras marcas aún no aparecen. Son las cifras de las propias compañías, no datos del Gobierno.',
     credit: 'Precios publicados por las propias compañías de carburantes (OK, Shell, Circle K con INGO, Q8 con F24), como exige la ley danesa. No son datos del Gobierno',
     reportLabel: 'Avisar a la Autoridad danesa de Competencia y Consumo',
     reportNote: 'Las compañías danesas deben publicar el precio del surtidor en cuanto cambia.',
@@ -121,7 +121,7 @@ const ES: Record<RegionId, RegionText> = {
   is: {
     name: 'Islandia',
     about:
-      'Islandia no tiene un registro oficial de precios en el surtidor. Pumpwise muestra los precios que las seis compañías de carburantes publican en sus propias webs (Atlantsolía, Costco, N1, Olís, ÓB y Orkan), recogidos cada 15 minutos por el proyecto abierto Gasvaktin. No se incluyen los descuentos de las tarjetas de fidelidad. La lista da los precios vigentes pero no cuándo se fijó cada uno, así que Pumpwise los muestra como precios actuales.',
+      'Islandia no tiene un registro oficial de precios en el surtidor. Octane Almanac muestra los precios que las seis compañías de carburantes publican en sus propias webs (Atlantsolía, Costco, N1, Olís, ÓB y Orkan), recogidos cada 15 minutos por el proyecto abierto Gasvaktin. No se incluyen los descuentos de las tarjetas de fidelidad. La lista da los precios vigentes pero no cuándo se fijó cada uno, así que Octane Almanac los muestra como precios actuales.',
     credit: 'Precios de las webs de las propias compañías de carburantes, recogidos por Gasvaktin (licencia MIT). No son datos del Gobierno',
     reportLabel: 'Consultarlo en gasvaktin.is',
     reportNote: 'Los precios islandeses proceden de la web de cada compañía de carburantes.',
@@ -129,15 +129,15 @@ const ES: Record<RegionId, RegionText> = {
   qc: {
     name: 'Quebec',
     about:
-      'Desde abril de 2026 todas las gasolineras de Quebec deben comunicar sus precios a la Régie de l’énergie en los cinco minutos siguientes a cada cambio. Pumpwise muestra esos precios sin modificarlos, tal como se publican en Régie essence Québec. Pumpwise es independiente y no tiene ningún mandato de la Régie.',
-    credit: 'Fuente: Régie essence Québec, Régie de l’énergie. Pumpwise es independiente y no tiene ningún mandato de la Régie',
+      'Desde abril de 2026 todas las gasolineras de Quebec deben comunicar sus precios a la Régie de l’énergie en los cinco minutos siguientes a cada cambio. Octane Almanac muestra esos precios sin modificarlos, tal como se publican en Régie essence Québec. Octane Almanac es independiente y no tiene ningún mandato de la Régie.',
+    credit: 'Fuente: Régie essence Québec, Régie de l’énergie. Octane Almanac es independiente y no tiene ningún mandato de la Régie',
     reportLabel: 'Avisar a la Régie de l’énergie',
     reportNote: 'Las gasolineras de Quebec deben comunicar un precio nuevo a la Régie en cinco minutos.',
   },
   tw: {
     name: 'Taiwán',
     about:
-      'Pumpwise muestra las gasolineras que gestiona directamente CPC Corporation, la petrolera estatal de Taiwán, cada una con el precio de lista de CPC para los carburantes que vende. CPC publica ambos datos como datos abiertos. No aparecen las gasolineras franquiciadas de CPC ni las de otras compañías.',
+      'Octane Almanac muestra las gasolineras que gestiona directamente CPC Corporation, la petrolera estatal de Taiwán, cada una con el precio de lista de CPC para los carburantes que vende. CPC publica ambos datos como datos abiertos. No aparecen las gasolineras franquiciadas de CPC ni las de otras compañías.',
     credit: 'Lista de gasolineras y precios de lista de CPC Corporation, Taiwán (data.gov.tw, Open Government Data License, versión 1.0)',
     reportLabel: 'Consultarlo en cpc.com.tw',
     reportNote: 'CPC fija un único precio de lista para sus gasolineras propias, normalmente cada lunes.',
@@ -145,7 +145,7 @@ const ES: Record<RegionId, RegionText> = {
   it: {
     name: 'Italia',
     about:
-      'En Italia cada gasolinera debe comunicar sus precios al Ministerio de Empresas y Made in Italy. El Ministerio los publica cada mañana como datos abiertos, con los precios vigentes a las 8:00, y Pumpwise recoge ese archivo cada día. Cuando una gasolinera tiene precio de autoservicio, se muestra ese.',
+      'En Italia cada gasolinera debe comunicar sus precios al Ministerio de Empresas y Made in Italy. El Ministerio los publica cada mañana como datos abiertos, con los precios vigentes a las 8:00, y Octane Almanac recoge ese archivo cada día. Cuando una gasolinera tiene precio de autoservicio, se muestra ese.',
     credit: 'Fuente: Ministero delle Imprese e del Made in Italy, Osservaprezzi carburanti (IODL 2.0)',
     reportLabel: 'Consultarlo en Osservaprezzi',
     reportNote: 'Las gasolineras italianas deben comunicar sus precios al Ministerio cuando cambian y al menos una vez por semana.',
@@ -153,7 +153,7 @@ const ES: Record<RegionId, RegionText> = {
   lt: {
     name: 'Lituania',
     about:
-      'En Lituania cada operador de gasolineras comunica sus precios a la Agencia Lituana de Energía (LEA) antes de las 10:00 de cada día laborable, y la agencia los publica. Pumpwise recoge cada día el archivo público de la agencia y nombra al operador de cada gasolinera. Pumpwise es independiente: no es un servicio de la LEA y la agencia no responde de él.',
+      'En Lituania cada operador de gasolineras comunica sus precios a la Agencia Lituana de Energía (LEA) antes de las 10:00 de cada día laborable, y la agencia los publica. Octane Almanac recoge cada día el archivo público de la agencia y nombra al operador de cada gasolinera. Octane Almanac es independiente: no es un servicio de la LEA y la agencia no responde de él.',
     credit: 'Fuente de los datos: Lithuanian Energy Agency (LEA), https://degalukainos.ena.lt/. Los precios originales los facilitan los operadores de las gasolineras.',
     reportLabel: 'Consultarlo en el mapa de precios de la LEA',
     reportNote: 'Los operadores lituanos comunican sus precios a la Agencia Lituana de Energía antes de las 10:00 de cada día laborable.',
@@ -174,7 +174,7 @@ const FR: Record<RegionId, RegionText> = {
     name: 'Nouvelle-Galles du Sud',
     nameInSentence: 'la Nouvelle-Galles du Sud',
     about:
-      'En Nouvelle-Galles du Sud et dans le Territoire de la capitale australienne, chaque station doit déclarer ses prix à FuelCheck, et le prix à la pompe doit correspondre. Un prix reste valable jusqu’à ce que la station en déclare un nouveau. Pumpwise les récupère environ toutes les 45 minutes.',
+      'En Nouvelle-Galles du Sud et dans le Territoire de la capitale australienne, chaque station doit déclarer ses prix à FuelCheck, et le prix à la pompe doit correspondre. Un prix reste valable jusqu’à ce que la station en déclare un nouveau. Octane Almanac les récupère environ toutes les 45 minutes.',
     credit: 'Prix de FuelCheck, gouvernement de la Nouvelle-Galles du Sud (CC BY-SA 3.0 AU)',
     reportLabel: 'Le signaler dans FuelCheck',
     reportNote: 'En Nouvelle-Galles du Sud, les stations doivent vendre au prix déclaré à FuelCheck.',
@@ -183,7 +183,7 @@ const FR: Record<RegionId, RegionText> = {
     name: 'Tasmanie',
     nameInSentence: 'la Tasmanie',
     about:
-      'Les stations de Tasmanie déclarent leurs prix à FuelCheck TAS. Un prix reste valable jusqu’à ce que la station en déclare un nouveau. Pumpwise les récupère environ toutes les 45 minutes.',
+      'Les stations de Tasmanie déclarent leurs prix à FuelCheck TAS. Un prix reste valable jusqu’à ce que la station en déclare un nouveau. Octane Almanac les récupère environ toutes les 45 minutes.',
     credit: 'Prix de FuelCheck TAS, gouvernement de Tasmanie',
     reportLabel: 'Ouvrir FuelCheck TAS',
     reportNote: 'Les stations de Tasmanie déclarent leurs prix à FuelCheck TAS.',
@@ -202,7 +202,7 @@ const FR: Record<RegionId, RegionText> = {
     name: 'Royaume-Uni',
     nameInSentence: 'le Royaume-Uni',
     about:
-      'Plusieurs grandes enseignes publient leurs propres prix pour les applications. Pumpwise affiche celles qui restent à jour ; toutes les stations du Royaume-Uni n’y figurent donc pas.',
+      'Plusieurs grandes enseignes publient leurs propres prix pour les applications. Octane Almanac affiche celles qui restent à jour ; toutes les stations du Royaume-Uni n’y figurent donc pas.',
     credit: 'Prix publiés par les enseignes dans leurs propres fichiers de prix (Asda, Esso, SGN, JET et d’autres). Ce ne sont pas des données de l’État',
     reportLabel: 'À propos des fichiers de prix des enseignes',
     reportNote: 'Chaque enseigne tient son propre fichier ; signalez lui un prix erroné.',
@@ -211,7 +211,7 @@ const FR: Record<RegionId, RegionText> = {
     name: 'Espagne',
     nameInSentence: 'l’Espagne',
     about:
-      'En Espagne, chaque station doit déclarer ses prix au ministère de la Transition écologique à chaque changement. Le ministère les publie toutes les demi-heures et Pumpwise les récupère environ toutes les 30 minutes.',
+      'En Espagne, chaque station doit déclarer ses prix au ministère de la Transition écologique à chaque changement. Le ministère les publie toutes les demi-heures et Octane Almanac les récupère environ toutes les 30 minutes.',
     credit: 'Prix du Geoportal de Gasolineras du MITECO, gouvernement espagnol (CC BY 4.0)',
     reportLabel: 'Le vérifier sur le Geoportal',
     reportNote: 'Les stations espagnoles doivent déclarer leurs prix au ministère à chaque changement.',
@@ -220,7 +220,7 @@ const FR: Record<RegionId, RegionText> = {
     name: 'France',
     nameInSentence: 'la France',
     about:
-      'En France, chaque station doit déclarer ses prix à l’État à chaque changement, et le prix à la pompe doit correspondre. Pumpwise les récupère environ toutes les 15 minutes. La liste officielle ne donne pas le nom de l’enseigne : les stations sont donc présentées par leur adresse.',
+      'En France, chaque station doit déclarer ses prix à l’État à chaque changement, et le prix à la pompe doit correspondre. Octane Almanac les récupère environ toutes les 15 minutes. La liste officielle ne donne pas le nom de l’enseigne : les stations sont donc présentées par leur adresse.',
     credit: 'Prix issus de prix-carburants.gouv.fr, ministère de l’Économie (Licence Ouverte 2.0)',
     reportLabel: 'Le vérifier sur prix-carburants.gouv.fr',
     reportNote: 'Les stations doivent déclarer chaque changement de prix à l’État.',
@@ -229,7 +229,7 @@ const FR: Record<RegionId, RegionText> = {
     name: 'Mexique',
     nameInSentence: 'le Mexique',
     about:
-      'Au Mexique, les stations déclarent leurs prix à la Comisión Nacional de Energía (CNE, anciennement CRE), qui les publie en données ouvertes. La liste donne les prix en vigueur mais pas leur date, donc Pumpwise les affiche comme prix actuels, avec la date de leur relevé. La liste ne donne pas d’adresse : Pumpwise indique donc la municipalité de chaque station d’après les limites du Marco Geoestadístico 2024 de l’INEGI.',
+      'Au Mexique, les stations déclarent leurs prix à la Comisión Nacional de Energía (CNE, anciennement CRE), qui les publie en données ouvertes. La liste donne les prix en vigueur mais pas leur date, donc Octane Almanac les affiche comme prix actuels, avec la date de leur relevé. La liste ne donne pas d’adresse : Octane Almanac indique donc la municipalité de chaque station d’après les limites du Marco Geoestadístico 2024 de l’INEGI.',
     credit: 'Prix déclarés à la Comisión Nacional de Energía (CNE, anciennement CRE), gouvernement du Mexique (CC BY 4.0)',
     placesCredit: 'Noms des municipalités : INEGI, Marco Geoestadístico 2024',
     reportLabel: 'Le signaler à la PROFECO',
@@ -239,7 +239,7 @@ const FR: Record<RegionId, RegionText> = {
     name: 'Portugal',
     nameInSentence: 'le Portugal',
     about:
-      'Au Portugal, les exploitants publient leurs prix sur le service de prix de la DGEG à chaque changement. Un prix reste valable jusqu’à ce que la station en saisisse un nouveau ; Pumpwise les relève environ toutes les 30 minutes et indique la date de chaque mise à jour.',
+      'Au Portugal, les exploitants publient leurs prix sur le service de prix de la DGEG à chaque changement. Un prix reste valable jusqu’à ce que la station en saisisse un nouveau ; Octane Almanac les relève environ toutes les 30 minutes et indique la date de chaque mise à jour.',
     credit: 'Prix de la Direção-Geral de Energia e Geologia (DGEG), gouvernement du Portugal',
     reportLabel: 'Le vérifier sur precoscombustiveis.dgeg.gov.pt',
     reportNote: 'Les stations saisissent elles-mêmes leurs prix sur le site de la DGEG. Écrivez à precoscombustiveis@dgeg.gov.pt pour signaler une erreur.',
@@ -248,7 +248,7 @@ const FR: Record<RegionId, RegionText> = {
     name: 'Slovénie',
     nameInSentence: 'la Slovénie',
     about:
-      'En Slovénie, les stations déclarent leurs prix à goriva.si, le portail des prix des carburants du gouvernement. Hors autoroute, le gouvernement fixe le prix maximal de l’essence 95 et du gazole standard, si bien que la plupart des stations pratiquent le même prix pour ces carburants ; les autres carburants et les stations d’autoroute fixent leurs propres prix. Le portail donne les prix en vigueur mais pas leur date, donc Pumpwise les affiche comme prix actuels.',
+      'En Slovénie, les stations déclarent leurs prix à goriva.si, le portail des prix des carburants du gouvernement. Hors autoroute, le gouvernement fixe le prix maximal de l’essence 95 et du gazole standard, si bien que la plupart des stations pratiquent le même prix pour ces carburants ; les autres carburants et les stations d’autoroute fixent leurs propres prix. Le portail donne les prix en vigueur mais pas leur date, donc Octane Almanac les affiche comme prix actuels.',
     credit: 'Source : goriva.si, portail officiel des prix des carburants de la République de Slovénie',
     reportLabel: 'Le vérifier sur goriva.si',
     reportNote: 'Les stations slovènes déclarent leurs prix au portail goriva.si du gouvernement.',
@@ -257,8 +257,8 @@ const FR: Record<RegionId, RegionText> = {
     name: 'Croatie',
     nameInSentence: 'la Croatie',
     about:
-      'En Croatie, les stations doivent déclarer leurs prix au ministère de l’Économie, qui les publie sur son portail minGO. Hors autoroute, le gouvernement fixe chaque semaine le prix maximal de l’essence et du gazole standard, si bien que la plupart des stations pratiquent le même prix pour ces carburants ; les carburants premium et les stations d’autoroute fixent leurs propres prix. La liste donne les prix en vigueur mais pas leur date, donc Pumpwise les affiche comme prix actuels et écarte les entrées qui n’ont pas été renouvelées.',
-    credit: 'Source : ministère de l’Économie de la République de Croatie, portail des prix minGO. Pumpwise n’est pas un service officiel du ministère',
+      'En Croatie, les stations doivent déclarer leurs prix au ministère de l’Économie, qui les publie sur son portail minGO. Hors autoroute, le gouvernement fixe chaque semaine le prix maximal de l’essence et du gazole standard, si bien que la plupart des stations pratiquent le même prix pour ces carburants ; les carburants premium et les stations d’autoroute fixent leurs propres prix. La liste donne les prix en vigueur mais pas leur date, donc Octane Almanac les affiche comme prix actuels et écarte les entrées qui n’ont pas été renouvelées.',
+    credit: 'Source : ministère de l’Économie de la République de Croatie, portail des prix minGO. Octane Almanac n’est pas un service officiel du ministère',
     reportLabel: 'Le vérifier sur mzoe-gor.hr',
     reportNote: 'Les stations croates doivent déclarer leurs prix au portail des prix du ministère de l’Économie.',
   },
@@ -266,7 +266,7 @@ const FR: Record<RegionId, RegionText> = {
     name: 'Danemark',
     nameInSentence: 'le Danemark',
     about:
-      'Au Danemark, chaque compagnie pétrolière doit publier le prix à la pompe de chacune de ses stations dès qu’il change. Pumpwise lit les services publics de prix des compagnies elles-mêmes, ceux d’OK, de Shell, de Circle K avec INGO et de Q8 avec F24 ; les stations des autres marques ne sont pas encore affichées. Ce sont les chiffres des compagnies, pas des données de l’État.',
+      'Au Danemark, chaque compagnie pétrolière doit publier le prix à la pompe de chacune de ses stations dès qu’il change. Octane Almanac lit les services publics de prix des compagnies elles-mêmes, ceux d’OK, de Shell, de Circle K avec INGO et de Q8 avec F24 ; les stations des autres marques ne sont pas encore affichées. Ce sont les chiffres des compagnies, pas des données de l’État.',
     credit: 'Prix publiés par les compagnies pétrolières elles-mêmes (OK, Shell, Circle K avec INGO, Q8 avec F24), comme l’exige la loi danoise. Ce ne sont pas des données de l’État',
     reportLabel: 'Prévenir l’Autorité danoise de la concurrence et de la consommation',
     reportNote: 'Les compagnies danoises doivent publier le prix à la pompe dès qu’il change.',
@@ -275,7 +275,7 @@ const FR: Record<RegionId, RegionText> = {
     name: 'Islande',
     nameInSentence: 'l’Islande',
     about:
-      'L’Islande n’a pas de registre officiel des prix à la pompe. Pumpwise affiche les prix que les six compagnies pétrolières publient sur leurs propres sites (Atlantsolía, Costco, N1, Olís, ÓB et Orkan), relevés toutes les 15 minutes par le projet ouvert Gasvaktin. Les remises des cartes de fidélité ne sont pas incluses. La liste donne les prix en vigueur mais pas le moment où chacun a été fixé : Pumpwise les présente donc comme des prix actuels.',
+      'L’Islande n’a pas de registre officiel des prix à la pompe. Octane Almanac affiche les prix que les six compagnies pétrolières publient sur leurs propres sites (Atlantsolía, Costco, N1, Olís, ÓB et Orkan), relevés toutes les 15 minutes par le projet ouvert Gasvaktin. Les remises des cartes de fidélité ne sont pas incluses. La liste donne les prix en vigueur mais pas le moment où chacun a été fixé : Octane Almanac les présente donc comme des prix actuels.',
     credit: 'Prix des sites des compagnies pétrolières elles-mêmes, relevés par Gasvaktin (licence MIT). Ce ne sont pas des données de l’État',
     reportLabel: 'Vérifier sur gasvaktin.is',
     reportNote: 'Les prix islandais viennent du site de chaque compagnie pétrolière.',
@@ -284,8 +284,8 @@ const FR: Record<RegionId, RegionText> = {
     name: 'Québec',
     nameInSentence: 'le Québec',
     about:
-      'Depuis avril 2026, chaque station-service du Québec doit déclarer ses prix à la Régie de l’énergie dans les cinq minutes suivant un changement. Pumpwise affiche ces prix sans les modifier, tels que publiés sur Régie essence Québec. Pumpwise est indépendant et n’a aucun mandat de la Régie.',
-    credit: 'Source : Régie essence Québec, Régie de l’énergie. Pumpwise est indépendant et n’a aucun mandat de la Régie',
+      'Depuis avril 2026, chaque station-service du Québec doit déclarer ses prix à la Régie de l’énergie dans les cinq minutes suivant un changement. Octane Almanac affiche ces prix sans les modifier, tels que publiés sur Régie essence Québec. Octane Almanac est indépendant et n’a aucun mandat de la Régie.',
+    credit: 'Source : Régie essence Québec, Régie de l’énergie. Octane Almanac est indépendant et n’a aucun mandat de la Régie',
     reportLabel: 'Le signaler à la Régie de l’énergie',
     reportNote: 'Les stations du Québec doivent déclarer un nouveau prix à la Régie dans les cinq minutes.',
   },
@@ -293,7 +293,7 @@ const FR: Record<RegionId, RegionText> = {
     name: 'Taïwan',
     nameInSentence: 'Taïwan',
     about:
-      'Pumpwise affiche les stations exploitées directement par CPC Corporation, la compagnie pétrolière publique de Taïwan, chacune au prix de liste de CPC pour les carburants qu’elle vend. CPC publie ces deux jeux de données en données ouvertes. Les stations franchisées de CPC et celles des autres compagnies ne sont pas affichées.',
+      'Octane Almanac affiche les stations exploitées directement par CPC Corporation, la compagnie pétrolière publique de Taïwan, chacune au prix de liste de CPC pour les carburants qu’elle vend. CPC publie ces deux jeux de données en données ouvertes. Les stations franchisées de CPC et celles des autres compagnies ne sont pas affichées.',
     credit: 'Liste des stations et prix de liste de CPC Corporation, Taïwan (data.gov.tw, Open Government Data License, version 1.0)',
     reportLabel: 'Vérifier sur cpc.com.tw',
     reportNote: 'CPC fixe un prix de liste unique pour ses propres stations, en général chaque lundi.',
@@ -302,7 +302,7 @@ const FR: Record<RegionId, RegionText> = {
     name: 'Italie',
     nameInSentence: 'l’Italie',
     about:
-      'En Italie, chaque station doit déclarer ses prix au ministère des Entreprises et du Made in Italy. Le ministère les publie chaque matin en données ouvertes, avec les prix en vigueur à 8 h, et Pumpwise récupère ce fichier chaque jour. Quand une station a un prix en libre service, c’est celui qui est affiché.',
+      'En Italie, chaque station doit déclarer ses prix au ministère des Entreprises et du Made in Italy. Le ministère les publie chaque matin en données ouvertes, avec les prix en vigueur à 8 h, et Octane Almanac récupère ce fichier chaque jour. Quand une station a un prix en libre service, c’est celui qui est affiché.',
     credit: 'Source : Ministero delle Imprese e del Made in Italy, Osservaprezzi carburanti (IODL 2.0)',
     reportLabel: 'Vérifier sur Osservaprezzi',
     reportNote: 'Les stations italiennes doivent déclarer leurs prix au ministère à chaque changement et au moins une fois par semaine.',
@@ -311,7 +311,7 @@ const FR: Record<RegionId, RegionText> = {
     name: 'Lituanie',
     nameInSentence: 'la Lituanie',
     about:
-      'En Lituanie, chaque exploitant de stations déclare ses prix à l’Agence lituanienne de l’énergie (LEA) avant 10 h chaque jour ouvré, et l’agence les publie. Pumpwise récupère chaque jour le fichier public de l’agence et nomme l’exploitant de chaque station. Pumpwise est indépendant : ce n’est pas un service de la LEA et l’agence n’en est pas responsable.',
+      'En Lituanie, chaque exploitant de stations déclare ses prix à l’Agence lituanienne de l’énergie (LEA) avant 10 h chaque jour ouvré, et l’agence les publie. Octane Almanac récupère chaque jour le fichier public de l’agence et nomme l’exploitant de chaque station. Octane Almanac est indépendant : ce n’est pas un service de la LEA et l’agence n’en est pas responsable.',
     credit: 'Source des données : Lithuanian Energy Agency (LEA), https://degalukainos.ena.lt/. Les prix d’origine sont fournis par les exploitants des stations.',
     reportLabel: 'Vérifier sur la carte des prix de la LEA',
     reportNote: 'Les exploitants lituaniens déclarent leurs prix à l’Agence lituanienne de l’énergie avant 10 h chaque jour ouvré.',
@@ -332,7 +332,7 @@ const PT: Record<RegionId, RegionText> = {
     name: 'Nova Gales do Sul',
     nameInSentence: 'a Nova Gales do Sul',
     about:
-      'Em Nova Gales do Sul e no Território da Capital Australiana cada posto tem de comunicar os seus preços ao FuelCheck, e o preço na bomba tem de coincidir. Um preço mantém-se até o posto comunicar outro. O Pumpwise recolhe-os a cada 45 minutos, aproximadamente.',
+      'Em Nova Gales do Sul e no Território da Capital Australiana cada posto tem de comunicar os seus preços ao FuelCheck, e o preço na bomba tem de coincidir. Um preço mantém-se até o posto comunicar outro. O Octane Almanac recolhe-os a cada 45 minutos, aproximadamente.',
     credit: 'Preços do FuelCheck, Governo de Nova Gales do Sul (CC BY-SA 3.0 AU)',
     reportLabel: 'Comunicar no FuelCheck',
     reportNote: 'Os postos têm de vender ao preço comunicado; o FuelCheck recebe as queixas.',
@@ -340,7 +340,7 @@ const PT: Record<RegionId, RegionText> = {
   tas: {
     name: 'Tasmânia',
     nameInSentence: 'a Tasmânia',
-    about: 'Na Tasmânia os postos comunicam os seus preços ao FuelCheck TAS. Um preço mantém-se até o posto comunicar outro. O Pumpwise recolhe-os a cada 45 minutos, aproximadamente.',
+    about: 'Na Tasmânia os postos comunicam os seus preços ao FuelCheck TAS. Um preço mantém-se até o posto comunicar outro. O Octane Almanac recolhe-os a cada 45 minutos, aproximadamente.',
     credit: 'Preços do FuelCheck TAS, Governo da Tasmânia',
     reportLabel: 'Abrir o FuelCheck TAS',
     reportNote: 'Os postos comunicam os seus preços ao FuelCheck TAS.',
@@ -357,7 +357,7 @@ const PT: Record<RegionId, RegionText> = {
   uk: {
     name: 'Reino Unido',
     nameInSentence: 'o Reino Unido',
-    about: 'Várias grandes cadeias publicam os seus próprios preços para as apps usarem. O Pumpwise mostra as que continuam atualizadas, por isso nem todos os postos do Reino Unido aparecem.',
+    about: 'Várias grandes cadeias publicam os seus próprios preços para as apps usarem. O Octane Almanac mostra as que continuam atualizadas, por isso nem todos os postos do Reino Unido aparecem.',
     credit: 'Preços publicados pelas próprias cadeias nos seus ficheiros de preços (Asda, Esso, SGN, JET e outras). Não são dados do Governo',
     reportLabel: 'Sobre os ficheiros de preços das cadeias',
     reportNote: 'Cada cadeia mantém o seu próprio ficheiro; avise a cadeia se o preço estiver errado.',
@@ -366,7 +366,7 @@ const PT: Record<RegionId, RegionText> = {
     name: 'Espanha',
     nameInSentence: 'a Espanha',
     about:
-      'Em Espanha cada posto tem de comunicar os seus preços ao Ministério para a Transição Ecológica sempre que mudam. O Ministério publica-os de meia em meia hora e o Pumpwise recolhe-os a cada 30 minutos, aproximadamente.',
+      'Em Espanha cada posto tem de comunicar os seus preços ao Ministério para a Transição Ecológica sempre que mudam. O Ministério publica-os de meia em meia hora e o Octane Almanac recolhe-os a cada 30 minutos, aproximadamente.',
     credit: 'Preços do Geoportal de Gasolineras do MITECO, Governo de Espanha (CC BY 4.0)',
     reportLabel: 'Consultar no Geoportal',
     reportNote: 'Os postos comunicam os seus próprios preços ao Ministério.',
@@ -375,7 +375,7 @@ const PT: Record<RegionId, RegionText> = {
     name: 'França',
     nameInSentence: 'a França',
     about:
-      'Em França cada posto tem de comunicar os seus preços ao Governo sempre que mudam, e o preço na bomba tem de coincidir. O Pumpwise recolhe-os a cada 15 minutos, aproximadamente. A lista oficial não tem marcas, por isso os postos aparecem pela morada.',
+      'Em França cada posto tem de comunicar os seus preços ao Governo sempre que mudam, e o preço na bomba tem de coincidir. O Octane Almanac recolhe-os a cada 15 minutos, aproximadamente. A lista oficial não tem marcas, por isso os postos aparecem pela morada.',
     credit: 'Preços de prix-carburants.gouv.fr, Ministério da Economia francês (Licence Ouverte 2.0)',
     reportLabel: 'Verificar em prix-carburants.gouv.fr',
     reportNote: 'Os postos comunicam os seus próprios preços ao Governo.',
@@ -384,7 +384,7 @@ const PT: Record<RegionId, RegionText> = {
     name: 'México',
     nameInSentence: 'o México',
     about:
-      'No México os postos comunicam os seus preços à Comisión Nacional de Energía (CNE, antes CRE), que os publica como dados abertos. A lista dá os preços em vigor mas não quando cada um foi fixado, por isso o Pumpwise mostra-os como preços atuais, com a data da recolha. A lista não traz moradas, por isso o Pumpwise indica o município de cada posto com os limites do Marco Geoestadístico 2024 do INEGI.',
+      'No México os postos comunicam os seus preços à Comisión Nacional de Energía (CNE, antes CRE), que os publica como dados abertos. A lista dá os preços em vigor mas não quando cada um foi fixado, por isso o Octane Almanac mostra-os como preços atuais, com a data da recolha. A lista não traz moradas, por isso o Octane Almanac indica o município de cada posto com os limites do Marco Geoestadístico 2024 do INEGI.',
     credit: 'Preços comunicados à Comisión Nacional de Energía (CNE, antes CRE), Governo do México (CC BY 4.0)',
     placesCredit: 'Nomes dos municípios: INEGI, Marco Geoestadístico 2024',
     reportLabel: 'Denunciar à PROFECO',
@@ -393,7 +393,7 @@ const PT: Record<RegionId, RegionText> = {
   pt: {
     name: 'Portugal',
     about:
-      'Em Portugal os operadores publicam os seus preços no serviço de preços da DGEG sempre que mudam. Um preço mantém-se até o posto introduzir outro; o Pumpwise recolhe-os a cada 30 minutos, aproximadamente, e mostra quando cada um foi atualizado.',
+      'Em Portugal os operadores publicam os seus preços no serviço de preços da DGEG sempre que mudam. Um preço mantém-se até o posto introduzir outro; o Octane Almanac recolhe-os a cada 30 minutos, aproximadamente, e mostra quando cada um foi atualizado.',
     credit: 'Preços da Direção-Geral de Energia e Geologia (DGEG), Governo de Portugal',
     reportLabel: 'Verificar em precoscombustiveis.dgeg.gov.pt',
     reportNote: 'Os postos introduzem os seus próprios preços no sítio da DGEG. Escreva para precoscombustiveis@dgeg.gov.pt sobre um preço errado.',
@@ -402,7 +402,7 @@ const PT: Record<RegionId, RegionText> = {
     name: 'Eslovénia',
     nameInSentence: 'a Eslovénia',
     about:
-      'Na Eslovénia os postos comunicam os seus preços ao goriva.si, o portal de preços dos combustíveis do Governo. Fora das autoestradas o Governo fixa o preço máximo da gasolina 95 e do gasóleo simples, pelo que a maioria dos postos cobra o mesmo por eles; os outros combustíveis e os postos de autoestrada fixam os seus próprios preços. O portal indica os preços em vigor mas não quando cada um foi fixado, por isso o Pumpwise mostra-os como preços atuais.',
+      'Na Eslovénia os postos comunicam os seus preços ao goriva.si, o portal de preços dos combustíveis do Governo. Fora das autoestradas o Governo fixa o preço máximo da gasolina 95 e do gasóleo simples, pelo que a maioria dos postos cobra o mesmo por eles; os outros combustíveis e os postos de autoestrada fixam os seus próprios preços. O portal indica os preços em vigor mas não quando cada um foi fixado, por isso o Octane Almanac mostra-os como preços atuais.',
     credit: 'Fonte: goriva.si, portal oficial de preços dos combustíveis da República da Eslovénia',
     reportLabel: 'Verificar em goriva.si',
     reportNote: 'Os postos eslovenos comunicam os seus preços ao portal goriva.si do Governo.',
@@ -411,8 +411,8 @@ const PT: Record<RegionId, RegionText> = {
     name: 'Croácia',
     nameInSentence: 'a Croácia',
     about:
-      'Na Croácia os postos têm de comunicar os seus preços ao Ministério da Economia, que os publica no seu portal minGO. Fora das autoestradas o Governo fixa todas as semanas o preço máximo da gasolina e do gasóleo simples, pelo que a maioria dos postos cobra o mesmo por eles; os combustíveis premium e os postos de autoestrada fixam os seus próprios preços. A lista indica os preços em vigor mas não quando cada um foi fixado, por isso o Pumpwise mostra-os como preços atuais e deixa de fora as entradas que não foram renovadas.',
-    credit: 'Fonte: Ministério da Economia da República da Croácia, portal de preços minGO. O Pumpwise não é um serviço oficial do Ministério',
+      'Na Croácia os postos têm de comunicar os seus preços ao Ministério da Economia, que os publica no seu portal minGO. Fora das autoestradas o Governo fixa todas as semanas o preço máximo da gasolina e do gasóleo simples, pelo que a maioria dos postos cobra o mesmo por eles; os combustíveis premium e os postos de autoestrada fixam os seus próprios preços. A lista indica os preços em vigor mas não quando cada um foi fixado, por isso o Octane Almanac mostra-os como preços atuais e deixa de fora as entradas que não foram renovadas.',
+    credit: 'Fonte: Ministério da Economia da República da Croácia, portal de preços minGO. O Octane Almanac não é um serviço oficial do Ministério',
     reportLabel: 'Verificar em mzoe-gor.hr',
     reportNote: 'Os postos croatas têm de comunicar os seus preços ao portal de preços do Ministério da Economia.',
   },
@@ -420,7 +420,7 @@ const PT: Record<RegionId, RegionText> = {
     name: 'Dinamarca',
     nameInSentence: 'a Dinamarca',
     about:
-      'Na Dinamarca cada empresa de combustíveis tem de publicar o preço atual na bomba de cada um dos seus postos assim que muda. O Pumpwise lê os serviços públicos de preços das próprias empresas, os da OK, da Shell, da Circle K com INGO e da Q8 com F24; os postos de outras marcas ainda não aparecem. São os valores das próprias empresas, não dados do Governo.',
+      'Na Dinamarca cada empresa de combustíveis tem de publicar o preço atual na bomba de cada um dos seus postos assim que muda. O Octane Almanac lê os serviços públicos de preços das próprias empresas, os da OK, da Shell, da Circle K com INGO e da Q8 com F24; os postos de outras marcas ainda não aparecem. São os valores das próprias empresas, não dados do Governo.',
     credit: 'Preços publicados pelas próprias empresas de combustíveis (OK, Shell, Circle K com INGO, Q8 com F24), como exige a lei dinamarquesa. Não são dados do Governo',
     reportLabel: 'Avisar a Autoridade dinamarquesa da Concorrência e do Consumo',
     reportNote: 'As empresas dinamarquesas têm de publicar o preço na bomba assim que muda.',
@@ -429,7 +429,7 @@ const PT: Record<RegionId, RegionText> = {
     name: 'Islândia',
     nameInSentence: 'a Islândia',
     about:
-      'A Islândia não tem um registo oficial dos preços na bomba. O Pumpwise mostra os preços que as seis empresas de combustíveis publicam nos seus próprios sites (Atlantsolía, Costco, N1, Olís, ÓB e Orkan), recolhidos de 15 em 15 minutos pelo projeto aberto Gasvaktin. Os descontos dos cartões de fidelização não estão incluídos. A lista dá os preços em vigor mas não quando cada um foi fixado, por isso o Pumpwise mostra-os como preços atuais.',
+      'A Islândia não tem um registo oficial dos preços na bomba. O Octane Almanac mostra os preços que as seis empresas de combustíveis publicam nos seus próprios sites (Atlantsolía, Costco, N1, Olís, ÓB e Orkan), recolhidos de 15 em 15 minutos pelo projeto aberto Gasvaktin. Os descontos dos cartões de fidelização não estão incluídos. A lista dá os preços em vigor mas não quando cada um foi fixado, por isso o Octane Almanac mostra-os como preços atuais.',
     credit: 'Preços dos sites das próprias empresas de combustíveis, recolhidos pelo Gasvaktin (licença MIT). Não são dados do Governo',
     reportLabel: 'Verificar em gasvaktin.is',
     reportNote: 'Os preços islandeses vêm do site de cada empresa de combustíveis.',
@@ -438,8 +438,8 @@ const PT: Record<RegionId, RegionText> = {
     name: 'Quebeque',
     nameInSentence: 'o Quebeque',
     about:
-      'Desde abril de 2026, todos os postos do Quebeque têm de comunicar os seus preços à Régie de l’énergie nos cinco minutos seguintes a cada alteração. O Pumpwise mostra esses preços sem os alterar, tal como são publicados na Régie essence Québec. O Pumpwise é independente e não tem qualquer mandato da Régie.',
-    credit: 'Fonte: Régie essence Québec, Régie de l’énergie. O Pumpwise é independente e não tem qualquer mandato da Régie',
+      'Desde abril de 2026, todos os postos do Quebeque têm de comunicar os seus preços à Régie de l’énergie nos cinco minutos seguintes a cada alteração. O Octane Almanac mostra esses preços sem os alterar, tal como são publicados na Régie essence Québec. O Octane Almanac é independente e não tem qualquer mandato da Régie.',
+    credit: 'Fonte: Régie essence Québec, Régie de l’énergie. O Octane Almanac é independente e não tem qualquer mandato da Régie',
     reportLabel: 'Avisar a Régie de l’énergie',
     reportNote: 'Os postos do Quebeque têm de comunicar um novo preço à Régie em cinco minutos.',
   },
@@ -447,7 +447,7 @@ const PT: Record<RegionId, RegionText> = {
     name: 'Taiwan',
     nameInSentence: 'Taiwan',
     about:
-      'O Pumpwise mostra os postos geridos diretamente pela CPC Corporation, a petrolífera estatal de Taiwan, cada um com o preço de tabela da CPC para os combustíveis que vende. A CPC publica ambos como dados abertos. Não aparecem os postos franquiados da CPC nem os de outras empresas.',
+      'O Octane Almanac mostra os postos geridos diretamente pela CPC Corporation, a petrolífera estatal de Taiwan, cada um com o preço de tabela da CPC para os combustíveis que vende. A CPC publica ambos como dados abertos. Não aparecem os postos franquiados da CPC nem os de outras empresas.',
     credit: 'Lista de postos e preços de tabela da CPC Corporation, Taiwan (data.gov.tw, Open Government Data License, versão 1.0)',
     reportLabel: 'Consultar em cpc.com.tw',
     reportNote: 'A CPC fixa um único preço de tabela para os seus próprios postos, normalmente à segunda-feira.',
@@ -456,7 +456,7 @@ const PT: Record<RegionId, RegionText> = {
     name: 'Itália',
     nameInSentence: 'a Itália',
     about:
-      'Em Itália, todos os postos têm de comunicar os seus preços ao Ministério das Empresas e do Made in Italy. O Ministério publica-os todas as manhãs como dados abertos, com os preços em vigor às 8h00, e o Pumpwise recolhe esse ficheiro todos os dias. Quando um posto tem preço de self-service, é esse o que se mostra.',
+      'Em Itália, todos os postos têm de comunicar os seus preços ao Ministério das Empresas e do Made in Italy. O Ministério publica-os todas as manhãs como dados abertos, com os preços em vigor às 8h00, e o Octane Almanac recolhe esse ficheiro todos os dias. Quando um posto tem preço de self-service, é esse o que se mostra.',
     credit: 'Fonte: Ministero delle Imprese e del Made in Italy, Osservaprezzi carburanti (IODL 2.0)',
     reportLabel: 'Consultar no Osservaprezzi',
     reportNote: 'Os postos italianos têm de comunicar os preços ao Ministério sempre que mudam e pelo menos uma vez por semana.',
@@ -465,7 +465,7 @@ const PT: Record<RegionId, RegionText> = {
     name: 'Lituânia',
     nameInSentence: 'a Lituânia',
     about:
-      'Na Lituânia, cada operador de postos comunica os seus preços à Agência Lituana de Energia (LEA) até às 10h00 de cada dia útil, e a agência publica-os. O Pumpwise recolhe todos os dias o ficheiro público da agência e indica o operador de cada posto. O Pumpwise é independente: não é um serviço da LEA e a agência não é responsável por ele.',
+      'Na Lituânia, cada operador de postos comunica os seus preços à Agência Lituana de Energia (LEA) até às 10h00 de cada dia útil, e a agência publica-os. O Octane Almanac recolhe todos os dias o ficheiro público da agência e indica o operador de cada posto. O Octane Almanac é independente: não é um serviço da LEA e a agência não é responsável por ele.',
     credit: 'Fonte dos dados: Lithuanian Energy Agency (LEA), https://degalukainos.ena.lt/. Os preços originais são fornecidos pelos operadores dos postos.',
     reportLabel: 'Consultar no mapa de preços da LEA',
     reportNote: 'Os operadores lituanos comunicam os preços à Agência Lituana de Energia até às 10h00 de cada dia útil.',

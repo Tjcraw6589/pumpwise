@@ -21,7 +21,7 @@ export interface LiveState {
   locationError: string | null;
   /** Suburb or town name for the search centre, such as "Cannington". */
   areaName: string | null;
-  /** Country (and state) of the search centre, for naming a place Pumpwise does not cover. */
+  /** Country (and state) of the search centre, for naming a place Octane Almanac does not cover. */
   areaCountry: { country: string | null; countryCode: string | null; region: string | null } | null;
   feedStatus: FeedStatus;
   /** A download is running while older prices stay on screen. */

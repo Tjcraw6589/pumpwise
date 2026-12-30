@@ -209,7 +209,7 @@ export default function SettingsScreen() {
             <LinkRow
               icon="mail-outline"
               label={t('settings.contact')}
-              onPress={() => void Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Pumpwise')}`)}
+              onPress={() => void Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Octane Almanac')}`)}
             />
           </View>
         </Section>

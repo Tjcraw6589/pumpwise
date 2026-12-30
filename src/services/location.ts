@@ -6,7 +6,7 @@ import type { PermissionState } from '@/store/useLive';
 
 /**
  * Location stays on the phone. It is used to work out distances and which area of the price feed
- * to download; it is never sent to Pumpwise or stored.
+ * to download; it is never sent to Octane Almanac or stored.
  */
 
 export interface PermissionResult {
@@ -65,7 +65,7 @@ export interface AreaInfo {
   /** Country name in the phone's language ("Germany"), and its ISO code ("DE"). */
   country: string | null;
   countryCode: string | null;
-  /** State or province ("Victoria"), for a place Pumpwise lacks inside a country it partly covers. */
+  /** State or province ("Victoria"), for a place Octane Almanac lacks inside a country it partly covers. */
   region: string | null;
 }
 

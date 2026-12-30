@@ -1,5 +1,5 @@
 /**
- * The Pumpwise mark, in a 1000 x 1000 box: a map pin holding a fuel drop with a downward
+ * The Octane Almanac mark, in a 1000 x 1000 box: a map pin holding a fuel drop with a downward
  * chevron, "the price drop near you". Shared by the in-app logo and scripts/generate-assets.mjs.
  * No imports, so Node can load it directly.
  */

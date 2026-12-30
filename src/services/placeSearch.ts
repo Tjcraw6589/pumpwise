@@ -78,7 +78,7 @@ async function appleSearch(query: string, allowed: readonly RegionId[]): Promise
 
 const PLACE_TYPES = new Set(['City', 'Town', 'Village', 'Hamlet', 'Suburban Area', 'Other Settlement']);
 
-/** Places matching what the driver typed, inside the regions Pumpwise covers. */
+/** Places matching what the driver typed, inside the regions Octane Almanac covers. */
 export async function searchPlaces(input: string, allowed: readonly RegionId[]): Promise<Place[]> {
   const query = classifyQuery(input);
   if (!query) return [];
@@ -114,7 +114,7 @@ export async function searchPlaces(input: string, allowed: readonly RegionId[]):
   return places;
 }
 
-/** City shortcuts for the regions Pumpwise covers. */
+/** City shortcuts for the regions Octane Almanac covers. */
 export function citiesFor(regions: readonly RegionId[]): Place[] {
   return regions.flatMap((id) => [...REGIONS[id].cities]);
 }

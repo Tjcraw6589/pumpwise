@@ -3,7 +3,7 @@ import { type FeedMeta, type FeedStation, type FeedTile, FEED_VERSION, REGION_ID
 import type { LatLng } from '@/lib/geo';
 
 /**
- * Downloads prices for an area from the Pumpwise feed. Only the tiles around the search centre
+ * Downloads prices for an area from the Octane Almanac feed. Only the tiles around the search centre
  * are fetched, and tiles that have not changed since the last download are reused from memory.
  * Prices are never sent anywhere: this only reads public files.
  */

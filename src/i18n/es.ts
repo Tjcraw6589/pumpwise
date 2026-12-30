@@ -118,18 +118,18 @@ export const es: Strings = {
   'state.loading': 'Cargando precios',
   'state.permissionTitle': 'Mira los precios a tu alrededor',
   'state.permissionBody':
-    'Pumpwise usa tu ubicación para encontrar la gasolinera más cercana y la más barata. Tu ubicación exacta no sale de tu iPhone.',
+    'Octane Almanac usa tu ubicación para encontrar la gasolinera más cercana y la más barata. Tu ubicación exacta no sale de tu iPhone.',
   'state.choosePlaceInstead': 'O elige un lugar',
   'state.deniedTitle': 'La ubicación está desactivada',
-  'state.deniedBodyAsk': 'Pumpwise necesita tu ubicación para mostrar lo que tienes cerca. También puedes buscar por ciudad o código postal.',
-  'state.deniedBodySettings': 'Activa la ubicación para Pumpwise en Ajustes, o busca por ciudad o código postal.',
+  'state.deniedBodyAsk': 'Octane Almanac necesita tu ubicación para mostrar lo que tienes cerca. También puedes buscar por ciudad o código postal.',
+  'state.deniedBodySettings': 'Activa la ubicación para Octane Almanac en Ajustes, o busca por ciudad o código postal.',
   'state.openSettings': 'Abrir Ajustes',
   'state.locationErrorTitle': 'No te encontramos ahora mismo',
   'state.locationErrorBody': 'Tu iPhone no ha podido obtener tu ubicación. Puede pasar en interiores o bajo tierra.',
   'state.notCoveredTitle': 'Aquí todavía no hay precios oficiales',
-  'state.notCoveredBody': 'Pumpwise muestra los precios que los gobiernos publican para cada gasolinera, y aquí aún no se publican. Puedes consultar cualquiera de estos lugares.',
+  'state.notCoveredBody': 'Octane Almanac muestra los precios que los gobiernos publican para cada gasolinera, y aquí aún no se publican. Puedes consultar cualquiera de estos lugares.',
   'state.notCoveredTitleFor': (place: string) => `${place}: lo sentimos, aún no tenemos precios de carburantes`,
-  'state.notCoveredBodyFor': (place: string) => `Pumpwise todavía no tiene datos de precios de carburantes para este lugar (${place}). Cubre los lugares de abajo, y puedes consultar cualquiera de ellos.`,
+  'state.notCoveredBodyFor': (place: string) => `Octane Almanac todavía no tiene datos de precios de carburantes para este lugar (${place}). Cubre los lugares de abajo, y puedes consultar cualquiera de ellos.`,
   'state.coveredPlaces': 'Lugares con precios oficiales',
   'country.AU': 'Australia',
   'country.ES': 'España',
@@ -149,7 +149,7 @@ export const es: Strings = {
   'state.regionDownTitle': 'Los precios están en camino',
   'state.regionDownBody': (region: string) => `No hemos podido recoger los precios de ${region} ahora mismo. Suelen volver en menos de una hora.`,
   'state.offlineTitle': 'Sin conexión',
-  'state.offlineBody': 'Pumpwise necesita conexión de datos para descargar los últimos precios.',
+  'state.offlineBody': 'Octane Almanac necesita conexión de datos para descargar los últimos precios.',
   'state.errorTitle': 'Los precios no se han cargado',
   'state.errorBody': 'El servicio de precios no ha respondido. Suele volver en unos minutos.',
   'state.checkAgain': 'Volver a comprobar',
@@ -253,7 +253,7 @@ export const es: Strings = {
   'settings.resetTitle': '¿Restablecer ajustes?',
   'settings.resetMessage': 'Tu combustible, zona de búsqueda, carga, coche y app de mapas vuelven a los valores iniciales.',
   'settings.resetConfirm': 'Restablecer',
-  'settings.footer': (version: string) => `Pumpwise ${version} · Sin cuenta. Un pequeño anuncio la mantiene gratis.`,
+  'settings.footer': (version: string) => `Octane Almanac ${version} · Sin cuenta. Un pequeño anuncio la mantiene gratis.`,
 
   // Elegir un lugar
   'place.title': 'Dónde buscar',
@@ -261,7 +261,7 @@ export const es: Strings = {
   'place.noMatch': (places: string, query: string) => `Ningún resultado para «${query}» en ${places}.`,
   'place.searchDown': 'La búsqueda no responde. Revisa tu conexión o elige una ciudad de abajo.',
   'place.useMyLocation': 'Usar mi ubicación',
-  'place.locationOff': 'La ubicación está desactivada para Pumpwise. Toca para abrir Ajustes.',
+  'place.locationOff': 'La ubicación está desactivada para Octane Almanac. Toca para abrir Ajustes.',
   'place.follows': 'Te sigue mientras conduces',
   'place.recent': 'Recientes',
   'place.cities': 'Ciudades',
@@ -271,8 +271,8 @@ export const es: Strings = {
   // De dónde vienen los precios
   'about.title': 'De dónde vienen los precios',
   'about.intro':
-    'Pumpwise muestra los precios oficiales que las gasolineras deben comunicar a los servicios de precios de los gobiernos. Añade un lugar nuevo cada vez que un gobierno publica sus precios gratis.',
-  'about.feed': (ago: string, count: string) => `Los datos de Pumpwise se actualizaron ${ago} y cubren ${count} gasolineras.`,
+    'Octane Almanac muestra los precios oficiales que las gasolineras deben comunicar a los servicios de precios de los gobiernos. Añade un lugar nuevo cada vez que un gobierno publica sus precios gratis.',
+  'about.feed': (ago: string, count: string) => `Los datos de Octane Almanac se actualizaron ${ago} y cubren ${count} gasolineras.`,
   'about.priceWrong': (label: string) => `¿Precio incorrecto? ${label}`,
   'about.rankTitle': 'La más barata, la más cercana y la más rentable',
   'about.rankBody':
@@ -283,12 +283,12 @@ export const es: Strings = {
   'about.distanceTitle': 'Distancias',
   'about.distanceBody': 'Las distancias son en línea recta. Las carreteras son más largas, así que el trayecto será algo mayor.',
   'about.independenceTitle': 'Independencia',
-  'about.independenceBody': 'Pumpwise no está vinculada a ningún gobierno, gasolinera ni marca de combustible.',
+  'about.independenceBody': 'Octane Almanac no está vinculada a ningún gobierno, gasolinera ni marca de combustible.',
 
   // Primer uso
   'onboard.skip': 'Saltar',
   'onboard.headline': 'Gasolina barata,\ncerca de ti.',
-  'onboard.pitch': 'Abre Pumpwise y mira la gasolinera más cercana y la más barata a tu alrededor, con indicaciones en un toque.',
+  'onboard.pitch': 'Abre Octane Almanac y mira la gasolinera más cercana y la más barata a tu alrededor, con indicaciones en un toque.',
   'onboard.covering': (places: string) => ` Disponible en ${places}.`,
   'onboard.cheapest': 'MÁS BARATA',
   'onboard.nearest': 'MÁS CERCA',
@@ -300,7 +300,7 @@ export const es: Strings = {
   'onboard.fuelTitle': '¿Qué combustible usas?',
   'onboard.fuelBody': 'Puedes cambiarlo cuando quieras desde la parte de arriba de la pantalla.',
   'onboard.locTitle': 'Encuentra gasolineras a tu alrededor',
-  'onboard.locBody': 'Pumpwise usa tu ubicación solo mientras está abierta, para saber qué tienes cerca. Tu ubicación exacta no sale de tu iPhone.',
+  'onboard.locBody': 'Octane Almanac usa tu ubicación solo mientras está abierta, para saber qué tienes cerca. Tu ubicación exacta no sale de tu iPhone.',
   'onboard.driving': '¿Conduces? Que mire un acompañante, o mira antes de salir. Las indicaciones se abren en tu app de mapas.',
   'onboard.notNow': 'Ahora no',
 
@@ -312,6 +312,6 @@ export const es: Strings = {
 
   // No encontrada
   'notFound.title': 'Camino equivocado',
-  'notFound.body': 'Esa página no existe en Pumpwise.',
+  'notFound.body': 'Esa página no existe en Octane Almanac.',
   'notFound.back': 'Volver a los precios cercanos',
 };

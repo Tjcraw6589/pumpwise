@@ -170,7 +170,7 @@ describe('France (prix-carburants.gouv.fr)', () => {
     expect(first.prices).toEqual({
       diesel: { p: 217, at: '2026-11-03T23:01:00.000Z' },
       regular: { p: 199, at: '2026-11-04T04:20:00.000Z' },
-    }); // SP98 at 08:00 Paris is in the future at 04:30 UTC; GNV is not a fuel Pumpwise lists
+    }); // SP98 at 08:00 Paris is in the future at 04:30 UTC; GNV is not a fuel Octane Almanac lists
     expect(first.tags.sort()).toEqual(['24h-fuel', 'atm', 'toilets']);
     const paris = stations[1] as FeedStation;
     expect(paris.name).toBe('Aire de Paris & Co');
@@ -295,7 +295,7 @@ describe('published feed versions', () => {
     expect(v6?.meta.v).toBe(6);
     expect(Object.keys(v6?.meta.regions ?? {}).sort()).toEqual(['dk', 'es', 'mx', 'nsw', 'uk', 'wa']);
     expect(v6?.meta.stationCount).toBe(6);
-    // Pumpwise 1.3 (v5) describes UK prices as the government's, so the retailers' prices stay out of it.
+    // Octane Almanac 1.3 (v5) describes UK prices as the government's, so the retailers' prices stay out of it.
     expect(v5?.meta.v).toBe(5);
     expect(Object.keys(v5?.meta.regions ?? {}).sort()).toEqual(['dk', 'es', 'mx', 'nsw', 'wa']);
     expect(v5?.tiles.flatMap((t) => t.stations).some((s) => s.region === 'uk')).toBe(false);

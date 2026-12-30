@@ -1,5 +1,5 @@
 /**
- * The words Pumpwise shows, in the phone's language: English, Spanish, French or Portuguese, with English as the
+ * The words Octane Almanac shows, in the phone's language: English, Spanish, French or Portuguese, with English as the
  * fallback. Every dictionary has the same keys (the type system checks), and a value is either the
  * text or a small function where numbers or names go inside a sentence, so each language can order
  * the words its own way.
@@ -27,7 +27,7 @@ interface Reader {
 
 const DEFAULT_TAG: Record<Lang, string> = { en: 'en-AU', es: 'es-ES', fr: 'fr-FR', pt: 'pt-PT' };
 
-/** The first of the phone's preferred languages that Pumpwise speaks, or English, with its number style. */
+/** The first of the phone's preferred languages that Octane Almanac speaks, or English, with its number style. */
 function detectReader(): Reader {
   try {
     for (const locale of getLocales()) {

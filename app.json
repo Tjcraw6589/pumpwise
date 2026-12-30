@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Pumpwise",
+    "name": "Octane Almanac",
     "slug": "pumpwise",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "orientation": "portrait",
     "scheme": "pumpwise",
     "platforms": [
@@ -11,8 +11,8 @@
     ],
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#F4F1EA",
-    "primaryColor": "#FFB000",
+    "backgroundColor": "#F7F4EC",
+    "primaryColor": "#FFBB68",
     "description": "The nearest fuel station and the cheapest one around you, from official government prices. Starting with Western Australia. No account, no tracking.",
     "ios": {
       "bundleIdentifier": "com.tyjcraw.pumpwise",
@@ -24,12 +24,12 @@
       },
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSLocationWhenInUseUsageDescription": "Pumpwise uses your location while the app is open to show the nearest fuel stations and the cheapest ones around you. Your exact location stays on your iPhone.",
+        "NSLocationWhenInUseUsageDescription": "Octane Almanac uses your location while the app is open to show the nearest fuel stations and the cheapest ones around you. Your exact location stays on your iPhone.",
         "LSApplicationQueriesSchemes": [
           "comgooglemaps",
           "waze"
         ],
-        "NSUserTrackingUsageDescription": "Pumpwise shows a small ad to keep the app free. Allowing tracking lets that ad be more relevant. Your location and settings never leave your iPhone either way.",
+        "NSUserTrackingUsageDescription": "Octane Almanac shows a small ad to keep the app free. Allowing tracking lets that ad be more relevant. Your location and settings never leave your iPhone either way.",
         "CFBundleLocalizations": [
           "en",
           "es",
@@ -84,17 +84,17 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 160,
           "resizeMode": "contain",
-          "backgroundColor": "#F4F1EA",
+          "backgroundColor": "#F7F4EC",
           "dark": {
             "image": "./assets/splash-icon-dark.png",
-            "backgroundColor": "#0A0F15"
+            "backgroundColor": "#081A26"
           }
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Pumpwise uses your location while the app is open to show the nearest fuel stations and the cheapest ones around you. Your exact location stays on your iPhone.",
+          "locationWhenInUsePermission": "Octane Almanac uses your location while the app is open to show the nearest fuel stations and the cheapest ones around you. Your exact location stays on your iPhone.",
           "isIosBackgroundLocationEnabled": false,
           "isAndroidBackgroundLocationEnabled": false,
           "locationAlwaysAndWhenInUsePermission": false,
@@ -109,7 +109,7 @@
         "react-native-google-mobile-ads",
         {
           "iosAppId": "ca-app-pub-6745854970750685~6847189260",
-          "userTrackingUsageDescription": "Pumpwise shows a small ad to keep the app free. Allowing tracking lets that ad be more relevant. Your location and settings never leave your iPhone either way.",
+          "userTrackingUsageDescription": "Octane Almanac shows a small ad to keep the app free. Allowing tracking lets that ad be more relevant. Your location and settings never leave your iPhone either way.",
           "delayAppMeasurementInit": true,
           "skAdNetworkItems": [
             "cstr6suwn9.skadnetwork",
@@ -160,7 +160,7 @@
       [
         "expo-tracking-transparency",
         {
-          "userTrackingPermission": "Pumpwise shows a small ad to keep the app free. Allowing tracking lets that ad be more relevant. Your location and settings never leave your iPhone either way."
+          "userTrackingPermission": "Octane Almanac shows a small ad to keep the app free. Allowing tracking lets that ad be more relevant. Your location and settings never leave your iPhone either way."
         }
       ],
       "expo-localization"
