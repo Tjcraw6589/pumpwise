@@ -232,6 +232,7 @@ export const U = {
     membersOnly: 'Members only', permitNeeded: 'Entry permit needed', checkPrice: 'Check price',
     nearby: 'Nearby places', allIn: 'All places in {r}',
     compareFill: 'Lowest cost for 50 litres of {f}', compareNote: 'Based on the lowest public price in each area. Travel costs are extra.',
+    delayed: 'Update delayed. Prices may have changed.', lastPrices: 'Last reported fuel prices in {p}',
     matchedOnly: 'Only stations matched to the ministry register are shown',
     updated: 'Updated', source: 'Source', licence: 'Licence',
     updatedAt: 'Updated {d} at {t}, {z} time', updatedToday: 'Updated today at {t}, {z} time',
@@ -317,6 +318,7 @@ export const U = {
     membersOnly: 'Solo socios', permitNeeded: 'Requiere permiso de acceso', checkPrice: 'Comprueba el precio',
     nearby: 'Lugares cercanos', allIn: 'Todos los lugares de {r}',
     compareFill: 'Coste mínimo de 50 litros de {f}', compareNote: 'Se usa el precio público más bajo de cada zona. El desplazamiento no está incluido.',
+    delayed: 'Actualización pendiente. Los precios pueden haber cambiado.', lastPrices: 'Últimos precios de carburantes registrados en {p}',
     matchedOnly: 'Solo se muestran las gasolineras identificadas en el registro del ministerio',
     updated: 'Actualizado', source: 'Fuente', licence: 'Licencia',
     updatedAt: 'Actualizado el {d} a las {t}, hora de {z}', updatedToday: 'Actualizado hoy a las {t}, hora de {z}',
@@ -402,6 +404,7 @@ export const U = {
     membersOnly: 'Réservé aux adhérents', permitNeeded: 'Permis d’accès requis', checkPrice: 'Prix à vérifier',
     nearby: 'À proximité', allIn: 'Toutes les communes : {r}',
     compareFill: 'Prix minimum pour 50 litres de {f}', compareNote: 'Calculé au prix public le plus bas de chaque zone. Trajet non compris.',
+    delayed: 'Mise à jour retardée. Les prix ont pu changer.', lastPrices: 'Derniers prix des carburants relevés à {p}',
     matchedOnly: 'Seules les stations identifiées dans le registre du ministère sont affichées',
     updated: 'Mis à jour', source: 'Source', licence: 'Licence',
     updatedAt: 'Mis à jour le {d} à {t}, heure de {z}', updatedToday: 'Mis à jour aujourd’hui à {t}, heure de {z}',
@@ -487,6 +490,7 @@ export const U = {
     membersOnly: 'Só para sócios', permitNeeded: 'Requer autorização de entrada', checkPrice: 'Confirme o preço',
     nearby: 'Locais próximos', allIn: 'Todos os locais em {r}',
     compareFill: 'Custo mínimo de 50 litros de {f}', compareNote: 'Com base no preço público mais baixo de cada zona. Não inclui a deslocação.',
+    delayed: 'Atualização em atraso. Os preços podem ter mudado.', lastPrices: 'Últimos preços dos combustíveis registados em {p}',
     matchedOnly: 'Só aparecem os postos identificados no registo do ministério',
     updated: 'Atualizado', source: 'Fonte', licence: 'Licença',
     updatedAt: 'Atualizado a {d} às {t}, hora de {z}', updatedToday: 'Atualizado hoje às {t}, hora de {z}',
@@ -1998,9 +2002,9 @@ function placePage(id, place, ctx) {
   const fuels = place.fuels;
   const main = fuels[0];
   const url = `${regionUrl}${place.slug}/`;
-  const title = t.title(`${place.name}, ${cfg.name}`);
+  const title = ctx.delayed ? say(L, 'lastPrices', { p: place.name + ', ' + cfg.name }) + ' | Pumpwise' : t.title(`${place.name}, ${cfg.name}`);
   const descTies = main.good.filter((r) => r.p === main.min.p).length;
-  const descFull = t.desc(main.label, money(main.min.p, cfg.money), place.name, stationName(main.min.s), place.stations.length);
+  const descFull = ctx.delayed ? say(L, 'delayed') : t.desc(main.label, money(main.min.p, cfg.money), place.name, stationName(main.min.s), place.stations.length);
   const desc = descTies > 1 ? descFull.replace(` (${stationName(main.min.s)})`, '') : descFull;
   // One compact row of fuel chips with the cheapest price each: they jump to (and with site.js, choose) a list.
   const chips = fuels.map((f, i) => `<a class="fchip" href="#f-${f.kind}" data-pick="${f.kind}"${i === 0 ? ' aria-current="true"' : ''}>${fuelLabel(f)}<b>${esc(money(f.min.p, cfg.money))}</b></a>`).join('');
@@ -2009,7 +2013,7 @@ function placePage(id, place, ctx) {
     while (cut < f.rows.length && cut < MAX_ROWS * 4 && f.rows[cut].p === f.rows[cut - 1].p) cut += 1;
     const rows = f.rows.slice(0, cut);
     const ties = f.good.filter((r) => r.p === f.min.p).length;
-    const row = (r, i) => stationRow(r, i + 1, cfg, ctx.buildTime, r === f.min, ties);
+    const row = (r, i) => stationRow(r, i + 1, cfg, ctx.buildTime, !ctx.delayed && r === f.min, ties);
     const top = rows.slice(0, TOP).map(row).join('\n');
     const rest = rows.slice(TOP);
     const more = rest.length
@@ -2041,6 +2045,7 @@ ${alternatives.map(({ q, fuel }) => `<div><dt><a href="../${q.slug}/#f-${main.ki
   if (main.good.length >= 3 && gap >= 50) lead += ` ${w(L, 'saving', { n: main.good.length.toLocaleString(cfg.locale), avg: money(main.avg, cfg.money), save: amount(gap, cfg.money) })}`;
   if (main.good.length < main.rows.length) lead += ` ${w(L, 'leftOut')}`;
   lead += '</p>';
+  if (ctx.delayed) lead = '';
   let tomorrow = '';
   if (cfg.fixedDaily) {
     const lines = [];
@@ -2059,9 +2064,9 @@ ${alternatives.map(({ q, fuel }) => `<div><dt><a href="../${q.slug}/#f-${main.ki
   const app = cfg.app ? `<p class="app">${w(L, 'app')} <a href="${APP_STORE}">${w(L, 'appLink')}</a>.</p>` : '';
   const fixed = cfg.fixedDaily ? w(L, 'fixed', null, 'p', ' class="note"') : cfg.capped ? w(L, 'capNote', null, 'p', ' class="note"') : cfg.company ? w(L, 'companyNote', null, 'p', ' class="note"') + (cfg.slug === 'denmark' ? w(L, 'dkOnly', null, 'p', ' class="note"') : cfg.slug === 'united-kingdom' ? w(L, 'ukOnly', null, 'p', ' class="note"') : cfg.slug === 'taiwan' ? w(L, 'twOnly', null, 'p', ' class="note"') : '') : cfg.sourceNote ? w(L, cfg.sourceNote, null, 'p', ' class="note"') : '';
   const body = `<div class="head">
-<h1>${flagTag(id)}${w(L, 'h1', { p: place.name })}</h1>
+<h1>${flagTag(id)}${w(L, ctx.delayed ? 'lastPrices' : 'h1', { p: place.name })}</h1>
 <p class="meta">${w(L, 'countSell', countVars(place, main, cfg), 'span', ' id="cnt"')}</p>
-<p class="meta">${updatedTag(L, now, cfg)}${checkedTag(L, id)}</p>
+<p class="meta">${ctx.delayed ? w(L, 'delayed', null, 'strong', ' class="cov part"') + '<br>' : ''}${updatedTag(L, now, cfg)}${checkedTag(L, id)}</p>
 </div>
 ${searchBox(L, '', true)}
 <nav class="fuels" aria-label="${esc(say(L, 'cheapestFuel'))}" data-kl="cheapestFuel">${chips}</nav>
@@ -2150,7 +2155,7 @@ function tomorrowPage(id, places, all, ctx) {
   const body = `<div class="head">
 ${w(L, 'tmrH1', { r: { k: `rn_${id}` } }, 'h1')}
 ${ready ? w(L, 'tmrLead', { d: day }, 'p', ' class="lead"') : w(L, 'tmrNotYet', null, 'p', ' class="lead"')}
-<p class="meta">${updatedTag(L, now, cfg)}${checkedTag(L, id)}</p>
+<p class="meta">${ctx.delayed ? w(L, 'delayed', null, 'strong', ' class="cov part"') + '<br>' : ''}${updatedTag(L, now, cfg)}${checkedTag(L, id)}</p>
 </div>
 <div class="cols">
 <div class="lists">
@@ -2180,7 +2185,7 @@ function regionPage(id, places, total, ctx) {
   const mainFuel = { kind: mainKind, label: cfg.labels[mainKind] };
   const cheap = places.filter((p) => p.stations.length >= 5 && p.fuels[0].kind === mainKind && p.fuels[0].good.length >= 4)
     .slice().sort((a, b) => a.fuels[0].avg - b.fuels[0].avg).slice(0, 10);
-  const cheapHtml = !cfg.capped && cheap.length >= 5 ? `<section><h2>${w(L, 'cheapPlaces')} <span class="unit">${fuelLabel(mainFuel)}</span></h2>
+  const cheapHtml = !ctx.delayed && !cfg.capped && cheap.length >= 5 ? `<section><h2>${w(L, 'cheapPlaces')} <span class="unit">${fuelLabel(mainFuel)}</span></h2>
 <ol class="rank">${cheap.map((p, i) => `<li><a href="${p.slug}/"><span class="rk" aria-hidden="true">${i + 1}</span><span class="nm"><span>${flagTag(id)}${esc(p.name)}</span>${nearBig(p, places) ? w(L, 'nearOnly', { p: nearBig(p, places).name }, 'small') : ''}${w(L, 'avgIs', { v: money(p.fuels[0].avg, cfg.money) }, 'small')}</span><span class="pp">${w(L, 'from', null, 'small')}${esc(money(p.fuels[0].min.p, cfg.money))}</span></a></li>`).join('')}</ol></section>` : '';
   const groups = new Map();
   for (const p of places) {
@@ -2197,9 +2202,9 @@ function regionPage(id, places, total, ctx) {
     return `<li><a href="${p.slug}/">${esc(p.name)}${other}<i>${p.stations.length.toLocaleString(cfg.locale)}</i><b>${esc(money(f.min.p, cfg.money))}</b></a></li>`;
   }).join('')}</ul></section>`).join('\n');
   const body = `<div class="head">
-<h1>${flagTag(id)}${w(L, 'regionH1', { r: { k: `rn_${id}` } })}</h1>
+<h1>${flagTag(id)}${w(L, ctx.delayed ? 'lastPrices' : 'regionH1', { [ctx.delayed ? 'p' : 'r']: { k: `rn_${id}` } })}</h1>
 ${w(L, 'regionLead', { n: total.toLocaleString(cfg.locale), k: places.length.toLocaleString(cfg.locale) }, 'p', ' class="lead"')}
-<p class="meta">${updatedTag(L, now, cfg)}${checkedTag(L, id)}</p>
+<p class="meta">${ctx.delayed ? w(L, 'delayed', null, 'strong', ' class="cov part"') + '<br>' : ''}${updatedTag(L, now, cfg)}${checkedTag(L, id)}</p>
 ${cfg.fixedDaily ? `<p><a class="btn ghost" href="tomorrow/">${w(L, 'tmrLink', { r: { k: `rn_${id}` } })}${ICON_ARROW}</a></p>` : ''}
 </div>
 ${searchBox(L, id)}
@@ -2224,7 +2229,7 @@ ${credit(id, cfg, licence, now)}`;
 function regionGrid(cards, L) {
   return cards.map((c) => `<li><a class="region" href="${c.regionUrl}">
 ${FLAG_COUNTRY[c.id] ? `<span class="code flag" aria-hidden="true">${flagOf(FLAG_COUNTRY[c.id])}</span>` : `<span class="code">${CODES[c.id] ?? esc(c.id.toUpperCase())}</span>`}
-<span class="rname">${w(L, `rn_${c.id}`)}<small>${w(L, 'nStations', { n: c.stations.toLocaleString('en-US') })} · ${w(L, 'placesCount', { k: c.places.toLocaleString('en-US') })}</small></span>
+<span class="rname">${w(L, `rn_${c.id}`)}<small>${c.delayed ? w(L, 'delayed') + '<br>' : ''}${w(L, 'nStations', { n: c.stations.toLocaleString('en-US') })} · ${w(L, 'placesCount', { k: c.places.toLocaleString('en-US') })}</small></span>
 <span class="board">${c.fuels.slice(0, 2).map((f) => `<span class="line"><span class="fuel" data-fuel="${f.kind}" data-lang="${c.cfg.lang}">${esc(f.label)}</span><span class="digits">${esc(money(f.avg, c.cfg.money))}</span></span>`).join('')}</span>
 <span class="go">${ICON_ARROW}</span>
 </a></li>`).join('\n');
@@ -2274,7 +2279,7 @@ ${regionGrid(cards, L)}
 function rootPage(cards, total, now, dataBase, appPlace, outages) {
   const L = 'en';
   const t = T.en;
-  const best = cards.filter((c) => c.top[0] && c.top[0].p > 0).map((c) => ({ c, p: c.top[0] }));
+  const best = cards.filter((c) => !c.delayed && c.top[0] && c.top[0].p > 0).map((c) => ({ c, p: c.top[0] }));
   const rows = (best.length > 6 ? best.filter((x) => x.c.id !== 'tas') : best).slice(0, 6);
   const today = rows.length >= 4 ? `<aside class="today" aria-labelledby="today-h">
 ${w(L, 'bestNow', null, 'h2', ' id="today-h"')}
@@ -2755,7 +2760,12 @@ export function buildSite(meta, byRegion, opts = {}) {
     // A rebuild can reuse yesterday's data. Keep the collection time distinct
     // from the clock used to decide whether to show a date on station rows.
     const collected = Number.isFinite(Date.parse(status.updatedAt)) ? new Date(status.updatedAt) : now;
-    const ctx = { cfg, t, licence, now: collected, buildTime: now, regionUrl, dataBase };
+    const delayed = now - collected > Math.max(60, 2 * CHECK_MINUTES[id]) * 60000;
+    if (delayed) {
+      t.regionTitle = (p) => say(cfg.lang, 'lastPrices', { p }) + ' | Pumpwise';
+      t.regionDesc = () => say(cfg.lang, 'delayed');
+    }
+    const ctx = { cfg, t, licence, delayed, now: collected, buildTime: now, regionUrl, dataBase };
     const ri = idx.r.push([id, cfg.slug]) - 1;
     const first = idx.p.length;
     const covered = new Set();
@@ -2797,7 +2807,7 @@ export function buildSite(meta, byRegion, opts = {}) {
       appPlace = { name: big[0].name, url: `${regionUrl}${big[0].slug}/`, label: f.label, money: cfg.money, today: f.min.p, avg: f.avg,
         tomorrow: both.length >= 2 ? Math.min(...both.map((r) => r.s.tomorrow[f.kind])) : 0 };
     }
-    cards.push({ id, cfg, t, regionUrl, places: places.length, stations: stations.length, fuels: all.fuels, top, placeList: places });
+    cards.push({ id, cfg, t, delayed, regionUrl, places: places.length, stations: stations.length, fuels: all.fuels, top, placeList: places });
     stats.prices = (stats.prices ?? 0) + stations.reduce((n, s) => n + Object.keys(s.prices ?? {}).length, 0);
     stats.regions += 1;
     stats.places += places.length;

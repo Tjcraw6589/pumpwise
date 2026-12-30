@@ -19,6 +19,24 @@ const meta = (regions) => ({
   licences: Object.fromEntries(regions.map((r) => [r, { attribution: 'Test source', licence: 'CC BY 4.0', url: 'https://example.org', reuse: 'cc' }])),
 });
 
+test('delayed prices are flagged until a successful refresh', () => {
+  const m = meta(['lt']);
+  const lt = [0, 1, 2, 3].map(i => st('lt', 'Vilnius', 54.68 + i / 1000, 25.28, { regular: 150 + i }));
+  m.regions.lt.updatedAt = '2026-11-11T13:45:00Z';
+  const site = buildSite(m, { lt });
+  for (const key of ['lithuania/index.html', 'lithuania/vilnius/index.html']) {
+    const html = site.files.get(key);
+    assert.match(html, /<title>Last reported fuel prices in/);
+    assert.match(html, /Update delayed/);
+    assert.doesNotMatch(html, /Cheapest right now|Vilnius today/);
+  }
+  assert.match(site.rootFiles.get('index.html'), /Update delayed/);
+  m.regions.lt.updatedAt = NOW;
+  const fresh = buildSite(m, { lt });
+  assert.doesNotMatch(fresh.files.get('lithuania/vilnius/index.html'), /Update delayed/);
+  assert.match(fresh.files.get('lithuania/vilnius/index.html'), /<title>Fuel prices in Vilnius, Lithuania today/);
+});
+
 test('every visible text exists in all four languages', () => {
   const keys = Object.keys(U.en).sort();
   for (const l of ['es', 'fr', 'pt']) assert.deepEqual(Object.keys(U[l]).sort(), keys, `language ${l}`);

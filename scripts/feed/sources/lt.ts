@@ -17,9 +17,8 @@
  * a second at most, a limited number per run) and kept in lt-places.json on the "stats" branch, the
  * same way as Denmark. A station enters the feed once its position is known.
  *
- * The share link below is the 2026 workbook. A new year brings a new workbook and a new link: when
- * the newest rows are more than a week old the source gives no stations, and the link must be
- * replaced with the one on the agency's page.
+ * Look for the agency's current annual workbook on its publication page. The 2026
+ * share link is a fallback if the page cannot be read. Old rows are rejected below.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -467,9 +466,36 @@ export function ltOwnStation(body: unknown, where: LtWhere): { lat: number; lng:
   return mine.length === 1 && mine[0] ? { ...mine[0], r: 30 } : null;
 }
 
+const LT_LISTING = 'https://www.ena.lt/dk-pr-pr-duomenys/';
+
+/** Only use an unambiguous public Excel link in LEA's own document library. */
+export function ltWorkbookLink(html: string): string | undefined {
+  const links = new Set<string>();
+  for (const match of html.matchAll(/<a\b[^>]*?\shref\s*=\s*["'](https:\/\/ltenergagen\.sharepoint\.com\/:x:\/s\/intra\/(?:doc\/)?[a-z0-9_-]+)(?:[?#][^"']*)?["']/gi)) {
+    links.add(match[1] + '?download=1');
+  }
+  return links.size === 1 ? [...links][0] : undefined;
+}
+
+async function currentLtWorkbook(): Promise<string> {
+  try {
+    const listing = await fetch(LT_LISTING, {
+      redirect: 'error', headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(12000),
+    });
+    if (!listing.ok) throw new Error('HTTP ' + listing.status);
+    const link = ltWorkbookLink(await listing.text());
+    if (!link) throw new Error('no unique public workbook');
+    if (link !== LT_WORKBOOK_URL) console.log('lt: using the new workbook linked by the agency');
+    return link;
+  } catch (error) {
+    console.warn('lt: using saved link because the publication page was unavailable:', error instanceof Error ? error.message : String(error));
+    return LT_WORKBOOK_URL;
+  }
+}
+
 /** The workbook through its public share link: the first answer sets a cookie and points to the file. */
 export async function downloadLtWorkbook(): Promise<Uint8Array> {
-  let url = LT_WORKBOOK_URL;
+  let url = await currentLtWorkbook();
   const cookies = new Map<string, string>();
   for (let hop = 0; hop < 6; hop++) {
     const response = await fetch(url, {
@@ -485,7 +511,7 @@ export async function downloadLtWorkbook(): Promise<Uint8Array> {
     const next = response.headers.get('location');
     if (response.status >= 300 && response.status < 400 && next) {
       url = new URL(next, url).href;
-      if (new URL(url).hostname !== new URL(LT_WORKBOOK_URL).hostname) throw new Error('the share link leads away from the agency’s SharePoint');
+      if (new URL(url).origin !== new URL(LT_WORKBOOK_URL).origin) throw new Error('the share link leads away from the agency’s SharePoint');
       continue;
     }
     if (!response.ok) throw new Error(`workbook: HTTP ${response.status}`);
