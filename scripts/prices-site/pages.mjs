@@ -231,6 +231,8 @@ export const U = {
     cheapest: 'Cheapest', average: 'Average', avgIs: 'Average {v}', reported: 'Reported', perLitre: 'per litre',
     membersOnly: 'Members only', permitNeeded: 'Entry permit needed', checkPrice: 'Check price',
     nearby: 'Nearby places', allIn: 'All places in {r}',
+    compareFill: 'Lowest cost for 50 litres of {f}', compareNote: 'Based on the lowest public price in each area. Travel costs are extra.',
+    matchedOnly: 'Only stations matched to the ministry register are shown',
     updated: 'Updated', source: 'Source', licence: 'Licence',
     updatedAt: 'Updated {d} at {t}, {z} time', updatedToday: 'Updated today at {t}, {z} time',
     updatedLocal: 'Updated {d} at {t}, your time', updatedLocalToday: 'Updated today at {t}, your time', updatedUtc: 'Updated {d} at {t} UTC',
@@ -314,6 +316,8 @@ export const U = {
     cheapest: 'Más barato', average: 'Media', avgIs: 'Media {v}', reported: 'Comunicado', perLitre: 'por litro',
     membersOnly: 'Solo socios', permitNeeded: 'Requiere permiso de acceso', checkPrice: 'Comprueba el precio',
     nearby: 'Lugares cercanos', allIn: 'Todos los lugares de {r}',
+    compareFill: 'Coste mínimo de 50 litros de {f}', compareNote: 'Se usa el precio público más bajo de cada zona. El desplazamiento no está incluido.',
+    matchedOnly: 'Solo se muestran las gasolineras identificadas en el registro del ministerio',
     updated: 'Actualizado', source: 'Fuente', licence: 'Licencia',
     updatedAt: 'Actualizado el {d} a las {t}, hora de {z}', updatedToday: 'Actualizado hoy a las {t}, hora de {z}',
     updatedLocal: 'Actualizado el {d} a las {t}, hora local', updatedLocalToday: 'Actualizado hoy a las {t}, hora local', updatedUtc: 'Actualizado el {d} a las {t} UTC',
@@ -397,6 +401,8 @@ export const U = {
     cheapest: 'Le moins cher', average: 'Moyenne', avgIs: 'Moyenne {v}', reported: 'Déclaré', perLitre: 'le litre',
     membersOnly: 'Réservé aux adhérents', permitNeeded: 'Permis d’accès requis', checkPrice: 'Prix à vérifier',
     nearby: 'À proximité', allIn: 'Toutes les communes : {r}',
+    compareFill: 'Prix minimum pour 50 litres de {f}', compareNote: 'Calculé au prix public le plus bas de chaque zone. Trajet non compris.',
+    matchedOnly: 'Seules les stations identifiées dans le registre du ministère sont affichées',
     updated: 'Mis à jour', source: 'Source', licence: 'Licence',
     updatedAt: 'Mis à jour le {d} à {t}, heure de {z}', updatedToday: 'Mis à jour aujourd’hui à {t}, heure de {z}',
     updatedLocal: 'Mis à jour le {d} à {t}, heure locale', updatedLocalToday: 'Mis à jour aujourd’hui à {t}, heure locale', updatedUtc: 'Mis à jour le {d} à {t} UTC',
@@ -480,6 +486,8 @@ export const U = {
     cheapest: 'Mais barato', average: 'Média', avgIs: 'Média {v}', reported: 'Comunicado', perLitre: 'por litro',
     membersOnly: 'Só para sócios', permitNeeded: 'Requer autorização de entrada', checkPrice: 'Confirme o preço',
     nearby: 'Locais próximos', allIn: 'Todos os locais em {r}',
+    compareFill: 'Custo mínimo de 50 litros de {f}', compareNote: 'Com base no preço público mais baixo de cada zona. Não inclui a deslocação.',
+    matchedOnly: 'Só aparecem os postos identificados no registo do ministério',
     updated: 'Atualizado', source: 'Fonte', licence: 'Licença',
     updatedAt: 'Atualizado a {d} às {t}, hora de {z}', updatedToday: 'Atualizado hoje às {t}, hora de {z}',
     updatedLocal: 'Atualizado a {d} às {t}, hora local', updatedLocalToday: 'Atualizado hoje às {t}, hora local', updatedUtc: 'Atualizado a {d} às {t} UTC',
@@ -787,6 +795,7 @@ export const PARTIAL_COVERAGE = new Set(['dk', 'uk', 'tw']);
 export const PLACED_COVERAGE = new Set(['lt']);
 /** A small badge that says plainly whether every station is shown. */
 function coverageTag(lang, id) {
+  if (id === 'es') return w(lang, 'matchedOnly', null, 'span', ' class="cov part"');
   const part = PARTIAL_COVERAGE.has(id) || PLACED_COVERAGE.has(id);
   return w(lang, PLACED_COVERAGE.has(id) ? 'covPlaced' : part ? 'covPart' : 'covAll', null, 'span', ` class="cov${part ? ' part' : ''}"`);
 }
@@ -1989,7 +1998,7 @@ function placePage(id, place, ctx) {
   const fuels = place.fuels;
   const main = fuels[0];
   const url = `${regionUrl}${place.slug}/`;
-  const title = t.title(place.name);
+  const title = t.title(`${place.name}, ${cfg.name}`);
   const descTies = main.good.filter((r) => r.p === main.min.p).length;
   const descFull = t.desc(main.label, money(main.min.p, cfg.money), place.name, stationName(main.min.s), place.stations.length);
   const desc = descTies > 1 ? descFull.replace(` (${stationName(main.min.s)})`, '') : descFull;
@@ -2000,7 +2009,7 @@ function placePage(id, place, ctx) {
     while (cut < f.rows.length && cut < MAX_ROWS * 4 && f.rows[cut].p === f.rows[cut - 1].p) cut += 1;
     const rows = f.rows.slice(0, cut);
     const ties = f.good.filter((r) => r.p === f.min.p).length;
-    const row = (r, i) => stationRow(r, i + 1, cfg, now, r === f.min, ties);
+    const row = (r, i) => stationRow(r, i + 1, cfg, ctx.buildTime, r === f.min, ties);
     const top = rows.slice(0, TOP).map(row).join('\n');
     const rest = rows.slice(TOP);
     const more = rest.length
@@ -2016,6 +2025,17 @@ ${more}
   }).join('\n');
   const leadVars = { f: main.label, p: place.name, price: money(main.min.p, cfg.money), s: stationName(main.min.s) };
   const mainTies = main.good.filter((r) => r.p === main.min.p).length;
+  // Compare the same grade at accessible prices. Do not send a driver to a
+  // different grade or a remote town just because it is next in the index.
+  const alternatives = nearby.filter(q => km(place.lat, place.lng, q.lat, q.lng) <= 35)
+    .map(q => ({ q, fuel: q.fuels.find(f => f.kind === main.kind) }))
+    .filter(({ fuel }) => fuel && fuel.min.s.id !== main.min.s.id).slice(0, 3);
+  const cost = f => esc(amount(f.min.p * FILL_LITRES, cfg.money));
+  const compare = alternatives.length ? `<section class="panel fill-compare">
+<h2>${w(L, 'compareFill', { f: main.label })}</h2>
+<dl><div><dt>${esc(place.name)}</dt><dd>${cost(main)}</dd></div>
+${alternatives.map(({ q, fuel }) => `<div><dt><a href="../${q.slug}/#f-${main.kind}">${esc(q.name)}</a></dt><dd>${cost(fuel)}</dd></div>`).join('')}
+</dl>${w(L, 'compareNote', null, 'p', ' class="note"')}</section>` : '';
   let lead = `<p class="lead">${mainTies > 1 ? w(L, 'leadTie', { f: main.label, p: place.name, price: money(main.min.p, cfg.money), n: mainTies.toLocaleString(cfg.locale) }) : w(L, 'lead', leadVars)}`;
   const gap = (main.avg - main.min.p) * FILL_LITRES;
   if (main.good.length >= 3 && gap >= 50) lead += ` ${w(L, 'saving', { n: main.good.length.toLocaleString(cfg.locale), avg: money(main.avg, cfg.money), save: amount(gap, cfg.money) })}`;
@@ -2051,6 +2071,7 @@ ${tables}
 </div>
 <aside class="side">
 <section class="sum">${lead}${fixed}</section>
+${compare}
 ${tomorrow}
 ${near}
 ${app}
@@ -2624,6 +2645,8 @@ a.who strong{color:var(--link);text-decoration:underline;text-underline-offset:2
 .panel,.app{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin-top:24px}
 .panel h2{margin-top:4px}
 .nearby{margin-top:8px}
+.fill-compare dl>div{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px solid var(--border)}
+.fill-compare dt{overflow-wrap:anywhere}.fill-compare dd{margin:0;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
 .credit{margin-top:36px;padding:14px 16px;border-radius:14px;background:var(--card2);color:var(--muted);font-size:14px}
 .credit p{margin:4px 0}
 .credit a{color:inherit;text-decoration:underline}
@@ -2729,10 +2752,10 @@ export function buildSite(meta, byRegion, opts = {}) {
     const regionUrl = `${BASE}/${cfg.slug}/`;
     const places = placesFor(id, stations).map((p) => ({ ...p, fuels: summarise(p, cfg, cutoff) })).filter((p) => p.fuels.length);
     if (!places.length) continue;
-    // A source with no price times: "Updated" is when this region's prices were last collected, which can
-    // be hours before this build of the pages.
-    const collected = cfg.current && status.updatedAt && Number.isFinite(Date.parse(status.updatedAt)) ? new Date(status.updatedAt) : now;
-    const ctx = { cfg, t, licence, now: collected, regionUrl, dataBase };
+    // A rebuild can reuse yesterday's data. Keep the collection time distinct
+    // from the clock used to decide whether to show a date on station rows.
+    const collected = Number.isFinite(Date.parse(status.updatedAt)) ? new Date(status.updatedAt) : now;
+    const ctx = { cfg, t, licence, now: collected, buildTime: now, regionUrl, dataBase };
     const ri = idx.r.push([id, cfg.slug]) - 1;
     const first = idx.p.length;
     const covered = new Set();
@@ -2795,18 +2818,19 @@ export function buildSite(meta, byRegion, opts = {}) {
   }));
   urls.push(`${BASE}/stats/`);
   maps.set('main', [...(maps.get('main') ?? []), `${BASE}/stats/`]);
-  const lastmod = now.toISOString().slice(0, 10);
   maps.set('main', [`${SITE_BASE}/`, `${BASE}/`, ...(maps.get('main') ?? [])]);
-  const urlset = (list) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list.map((u) => `<url><loc>${esc(u)}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+  // Collection and build dates are not reliable dates of substantive changes.
+  const urlset = (list) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list.map((u) => `<url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`;
   for (const [name, list] of maps) files.set(`sitemaps/${name}.xml`, urlset(list));
   // prices/sitemap.xml (the address Search Console knows) is the index of them all.
-  files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...maps.keys()].map((n) => `<sitemap><loc>${BASE}/sitemaps/${n}.xml</loc><lastmod>${lastmod}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`);
+  files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...maps.keys()].map((n) => `<sitemap><loc>${BASE}/sitemaps/${n}.xml</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`);
   files.set('places.json', JSON.stringify(idx));
   files.set('style.css', STYLE + STATS_STYLE);
   files.set('site.js', siteJs());
-  // robots.txt works now that the site has its own domain: it points search engines at the sitemap.
-  const robots = `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`;
+  // Crawlers discovering a sitemap through robots.txt need site-wide scope.
+  const robots = `User-agent: *\nAllow: /\n\nSitemap: ${SITE_BASE}/sitemap.xml\n`;
   const rootFiles = new Map([['index.html', rootPage(cards, total, now, dataBase, appPlace, outages)], ['404.html', notFoundPage(cards, now)], ['robots.txt', robots]]);
+  rootFiles.set('sitemap.xml', urlset([`${SITE_BASE}/`, ...urls]));
   // ads.txt names Google as the only seller of the site's ad space (AdSense asks for it).
   if (ADSENSE_CLIENT) rootFiles.set('ads.txt', `google.com, ${ADSENSE_CLIENT.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`);
   return { files, rootFiles, urls, stats: { ...stats, pages: urls.length }, day };

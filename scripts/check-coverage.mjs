@@ -1,5 +1,6 @@
 // Read only. Run with node scripts/check-coverage.mjs from any checkout.
 import { pathToFileURL } from 'node:url';
+import { CHECK_MINUTES } from './prices-site/pages.mjs';
 
 const v5 = ['wa', 'nsw', 'tas', 'es', 'fr', 'mx', 'pt', 'si', 'hr', 'dk', 'is'];
 const expected = { v5, v6: [...v5, 'qc', 'it', 'lt', 'tw', 'uk'] };
@@ -16,6 +17,11 @@ export function inspectCoverage(version, meta, now = Date.now()) {
     if (!region) issues.push(key + ' is missing');
     else if (region.status !== 'live' || !Number.isInteger(region.stationCount) || region.stationCount < 1)
       issues.push([key, region.status, region.stationCount, 'stations'].join(' '));
+    else {
+      const minutes = (now - Date.parse(region.updatedAt)) / 60000;
+      if (!Number.isFinite(minutes) || minutes < -5 || minutes > Math.max(60, 2 * CHECK_MINUTES[key]))
+        issues.push(key + ' delayed or invalid refresh ' + region.updatedAt);
+    }
   }
   return issues;
 }

@@ -252,6 +252,24 @@ test('a missing feed shows an outage notice while other prices stay available', 
   assert.match(say('es', 'outage', { r: { k: 'rn_es' } }), /España/);
 });
 
+test('the root sitemap covers canonical URLs once and reused data retains its collection time', () => {
+  const m = meta(['es']);
+  m.regions.es.updatedAt = '2026-11-12T20:32:00.000Z';
+  const es = ['Aldea', 'Pueblo', 'Otro'].flatMap((town, j) => [0, 1, 2].map(i =>
+    st('es', town, 40.9 + j * .04, -3.7, j === 2 ? { diesel: 150 } : { regular: 130 + j + i })));
+  const { files, rootFiles, urls } = buildSite(m, { es });
+  assert.match(rootFiles.get('robots.txt'), /Sitemap: https:\/\/pumpwiseapp\.com\/sitemap\.xml/);
+  const xml = rootFiles.get('sitemap.xml');
+  assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]), ['https://pumpwiseapp.com/', ...urls]);
+  assert.doesNotMatch(xml, /lastmod/);
+  assert.match(files.get('sitemap.xml'), /sitemaps\/spain.xml/);
+  const page = files.get('spain/aldea/index.html');
+  assert.ok(page.includes('datetime="' + m.regions.es.updatedAt + '"'));
+  assert.match(page, /Aldea, España/);
+  assert.match(page, /pueblo\/#f-regular/);
+  assert.doesNotMatch(page, /otro\/#f-/);
+});
+
 test('Croatia and Slovenia: capped prices, shared lowest price, no report times, local fuel names', () => {
   const hr = [];
   // Four stations at the capped price, one dearer: nobody is singled out as "the cheapest".

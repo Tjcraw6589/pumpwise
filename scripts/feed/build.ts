@@ -7,6 +7,8 @@
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 
 import {
   type BuiltFeed,
@@ -48,6 +50,14 @@ const FORCE = process.env.FEED_FORCE === '1';
  * answers, retries on every page) is given up for this run, and its previous prices are kept as usual.
  */
 const SOURCE_DEADLINE_MS = 150_000;
+
+async function esWorkbook(): Promise<unknown> {
+  const { stdout } = await promisify(execFile)('python3', [join(root, 'scripts/feed/es_workbook.py')], {
+    encoding: 'utf8', timeout: 85000, maxBuffer: 20_000_000,
+    env: { PATH: process.env.PATH, PYTHONPATH: process.env.PYTHONPATH },
+  });
+  return JSON.parse(stdout);
+}
 
 function withDeadline<T>(work: Promise<T>, ms: number, name: string): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -95,7 +105,7 @@ const SOURCES: Source[] = [
     fetch: async (now) => ({ stations: await fetchQld(qldToken() as string, now), tomorrow: false }),
   },
   // Spain: the Ministry republishes every half hour, so every other run (about 12 MB each time).
-  { id: 'es', regions: ['es'], everyMinutes: 25, minStations: ES_MIN_STATIONS, enabled: () => true, fetch: async () => ({ stations: await fetchEs(), tomorrow: false }) },
+  { id: 'es', regions: ['es'], everyMinutes: 25, minStations: ES_MIN_STATIONS, enabled: () => true, fetch: async (now) => ({ stations: await fetchEs(now, esWorkbook), tomorrow: false }) },
   // France: refreshed about every 10 minutes, so every run (about 1 MB zipped).
   { id: 'fr', regions: ['fr'], everyMinutes: 10, minStations: FR_MIN_STATIONS, enabled: () => true, fetch: async (now) => ({ stations: await fetchFr(now), tomorrow: false }) },
   // Mexico: the CRE lists change a few times a day at most, so every three hours.
@@ -270,6 +280,9 @@ async function main(): Promise<void> {
       console.error(`${source.id}: ${error instanceof Error ? error.message : String(error)}`);
       if (before && kept.length > 0) {
         console.warn(`${source.id}: keeping the previous prices from ${before.updatedAt}`);
+        if (process.env.GITHUB_ACTIONS === 'true' && ageMinutes > Math.max(60, 2 * source.everyMinutes)) {
+          console.warn(`::warning title=Delayed price source::${source.id} still using ${before.updatedAt}. Check the source.`);
+        }
         stations.push(...kept);
         for (const id of source.regions) if (previous?.meta.regions[id]) regions[id] = previous.meta.regions[id];
       } else {

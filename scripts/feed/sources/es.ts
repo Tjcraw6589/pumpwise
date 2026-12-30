@@ -13,9 +13,9 @@ import {
   roundCoord,
   tidyName,
 } from '../../../src/lib/feed.ts';
-import { politeRequester } from '../http.ts';
+import { USER_AGENT } from '../http.ts';
 
-export const ES_URL = 'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/';
+export const ES_URL = 'https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/';
 export const ES_MIN_CENTS = 60;
 export const ES_MAX_CENTS = 400;
 /** A normal answer lists about 11,500 stations; far fewer means something went wrong. */
@@ -143,11 +143,25 @@ export function buildEsStations(response: unknown): FeedStation[] {
   return stations;
 }
 
-/** One request for the whole country (about 12 MB). */
-export async function fetchEs(): Promise<FeedStation[]> {
-  const request = politeRequester(0);
-  const response = await request(ES_URL);
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const stations = buildEsStations(await response.json());
+export function checkedEs(response: unknown, now: Date): FeedStation[] {
+  const timestamp = parseEsTime(asRecord(response)?.Fecha);
+  const age = timestamp ? now.getTime() - Date.parse(timestamp) : Infinity;
+  if (age < -5 * 60000 || age > 3 * 3600000) throw new Error('Spain: invalid or stale ministry snapshot');
+  const stations = buildEsStations(response);
+  if (stations.length < ES_MIN_STATIONS) throw new Error('Spain: incomplete national coverage');
   return stations;
+}
+
+export async function fetchEs(now: Date, workbook: () => Promise<unknown>): Promise<FeedStation[]> {
+  try {
+    const response = await fetch(ES_URL, {
+      headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return checkedEs(await response.json(), now);
+  } catch (error) {
+    console.warn(`es: REST unavailable (${String(error)}), checking the ministry hourly workbook`);
+    return checkedEs(await workbook(), now);
+  }
 }
