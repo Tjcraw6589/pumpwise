@@ -65,7 +65,8 @@ jobs:
           path: .stats
       - name: Prepare the optional Spanish ministry workbook reader
         continue-on-error: true
-        run: python3 -m pip install --no-deps --only-binary=:all: --require-hashes --target "$RUNNER_TEMP/es-reader" -r scripts/feed/es-requirements.txt
+        run: |
+          python3 -m pip install --no-deps --only-binary=:all: --require-hashes --target "$RUNNER_TEMP/es-reader" -r scripts/feed/es-requirements.txt
       - name: Build the feed and site
         run: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/feed/build.ts
         env:
