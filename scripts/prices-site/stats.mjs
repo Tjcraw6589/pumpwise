@@ -1,5 +1,5 @@
 // The Stats page (prices/stats/): what the stations are charging today, compared across countries, and how
-// each country's average has moved since Pumpwise began recording it (17 November 2026).
+// each country's average has moved since Octane Almanac began recording it (17 November 2026).
 //
 // Everything is worked out from the same station prices as the rest of the site. The one outside figure is
 // the European Central Bank's daily exchange rate, used to put every country on one scale (euros a litre).
@@ -22,7 +22,7 @@ const BANDS = 12;
 export const STATS_WORDS = {
   en: {
     statsNav: 'Stats', statsH1: 'Fuel price statistics',
-    statsLead: 'What {n} stations in {k} countries and states charge today, and how prices are moving. Worked out from the same prices as the rest of Pumpwise and refreshed through the day.',
+    statsLead: 'What {n} stations in {k} countries and states charge today, and how prices are moving. Worked out from the same prices as the rest of Octane Almanac and refreshed through the day.',
     tileStations: 'stations tracked', tilePlaces: 'towns and cities', tileRegions: 'countries and states', tilePrices: 'prices on record today',
     rankH: 'Where fuel costs least today', rankSub: 'average of every station',
     curPick: 'Show prices in', perL: 'per litre', perG: 'per US gallon', petrolWord: 'Petrol', dieselWord: 'Diesel',
@@ -30,7 +30,7 @@ export const STATS_WORDS = {
     noFx: 'Exchange rates could not be read just now, so countries are not compared on this visit.',
     showNumbers: 'Show the numbers', thPlace: 'Country or state', thLocal: 'Local price', thEur: 'Chosen currency',
     trendH: 'How prices are moving', trendSub: 'average each day, per litre',
-    trendStart: 'Pumpwise began recording daily averages on {d}. Each line grows by one point a day, so the picture gets better every week.',
+    trendStart: 'Octane Almanac began recording daily averages on {d}. Each line grows by one point a day, so the picture gets better every week.',
     sinceYesterday: 'since yesterday', in7: 'in 7 days', in30: 'in 30 days', thDay: 'Day',
     statAvg: 'Average', statCheapest: 'Cheapest station', statDearest: 'Dearest station',
     statSave: 'Saved on a 50 litre fill at the cheapest station instead of an average one',
@@ -40,11 +40,11 @@ export const STATS_WORDS = {
     brandsH: 'Average price by brand', brandsSub: '{f}, brands with {n} stations or more',
     jump: 'Jump to a country', regH: 'Country by country',
     methodH: 'How these are worked out',
-    methodP: 'Every figure comes from the station prices Pumpwise already shows, counted once per station. Prices that look like mistakes (far below the rest of their area, or far above every other price) are left out. The daily averages are saved once a day and never changed afterwards.',
+    methodP: 'Every figure comes from the station prices Octane Almanac already shows, counted once per station. Prices that look like mistakes (far below the rest of their area, or far above every other price) are left out. The daily averages are saved once a day and never changed afterwards.',
   },
   es: {
     statsNav: 'Estadísticas', statsH1: 'Estadísticas de precios de carburantes',
-    statsLead: 'Lo que cobran hoy {n} gasolineras en {k} países y estados, y cómo se mueven los precios. Calculado con los mismos precios que el resto de Pumpwise y actualizado a lo largo del día.',
+    statsLead: 'Lo que cobran hoy {n} gasolineras en {k} países y estados, y cómo se mueven los precios. Calculado con los mismos precios que el resto de Octane Almanac y actualizado a lo largo del día.',
     tileStations: 'gasolineras seguidas', tilePlaces: 'pueblos y ciudades', tileRegions: 'países y estados', tilePrices: 'precios registrados hoy',
     rankH: 'Dónde cuesta menos el carburante hoy', rankSub: 'media de todas las gasolineras',
     curPick: 'Ver precios en', perL: 'por litro', perG: 'por galón de EE. UU.', petrolWord: 'Gasolina', dieselWord: 'Diésel',
@@ -52,7 +52,7 @@ export const STATS_WORDS = {
     noFx: 'Ahora mismo no se han podido leer los tipos de cambio, así que en esta visita no se comparan los países.',
     showNumbers: 'Ver las cifras', thPlace: 'País o estado', thLocal: 'Precio local', thEur: 'Moneda elegida',
     trendH: 'Cómo se mueven los precios', trendSub: 'media de cada día, por litro',
-    trendStart: 'Pumpwise empezó a guardar las medias diarias el {d}. Cada línea gana un punto al día, así que la imagen mejora cada semana.',
+    trendStart: 'Octane Almanac empezó a guardar las medias diarias el {d}. Cada línea gana un punto al día, así que la imagen mejora cada semana.',
     sinceYesterday: 'desde ayer', in7: 'en 7 días', in30: 'en 30 días', thDay: 'Día',
     statAvg: 'Media', statCheapest: 'Gasolinera más barata', statDearest: 'Gasolinera más cara',
     statSave: 'Ahorro al llenar 50 litros en la más barata en lugar de una de precio medio',
@@ -62,11 +62,11 @@ export const STATS_WORDS = {
     brandsH: 'Precio medio por marca', brandsSub: '{f}, marcas con {n} gasolineras o más',
     jump: 'Ir a un país', regH: 'País por país',
     methodH: 'Cómo se calculan',
-    methodP: 'Todas las cifras salen de los precios de gasolinera que Pumpwise ya muestra, contando cada gasolinera una vez. Los precios que parecen errores (muy por debajo del resto de su zona, o muy por encima de todos los demás) no se cuentan. Las medias diarias se guardan una vez al día y no se cambian después.',
+    methodP: 'Todas las cifras salen de los precios de gasolinera que Octane Almanac ya muestra, contando cada gasolinera una vez. Los precios que parecen errores (muy por debajo del resto de su zona, o muy por encima de todos los demás) no se cuentan. Las medias diarias se guardan una vez al día y no se cambian después.',
   },
   fr: {
     statsNav: 'Statistiques', statsH1: 'Statistiques des prix des carburants',
-    statsLead: 'Ce que facturent aujourd’hui {n} stations dans {k} pays et États, et comment les prix évoluent. Calculé avec les mêmes prix que le reste de Pumpwise et actualisé au fil de la journée.',
+    statsLead: 'Ce que facturent aujourd’hui {n} stations dans {k} pays et États, et comment les prix évoluent. Calculé avec les mêmes prix que le reste de Octane Almanac et actualisé au fil de la journée.',
     tileStations: 'stations suivies', tilePlaces: 'villes et communes', tileRegions: 'pays et États', tilePrices: 'prix relevés aujourd’hui',
     rankH: 'Où le carburant coûte le moins aujourd’hui', rankSub: 'moyenne de toutes les stations',
     curPick: 'Afficher les prix en', perL: 'par litre', perG: 'par gallon US', petrolWord: 'Essence', dieselWord: 'Gazole',
@@ -74,7 +74,7 @@ export const STATS_WORDS = {
     noFx: 'Les taux de change n’ont pas pu être lus pour l’instant ; les pays ne sont donc pas comparés lors de cette visite.',
     showNumbers: 'Voir les chiffres', thPlace: 'Pays ou État', thLocal: 'Prix local', thEur: 'Devise choisie',
     trendH: 'Comment les prix évoluent', trendSub: 'moyenne de chaque jour, par litre',
-    trendStart: 'Pumpwise a commencé à enregistrer les moyennes quotidiennes le {d}. Chaque courbe gagne un point par jour ; l’image s’affine donc chaque semaine.',
+    trendStart: 'Octane Almanac a commencé à enregistrer les moyennes quotidiennes le {d}. Chaque courbe gagne un point par jour ; l’image s’affine donc chaque semaine.',
     sinceYesterday: 'depuis hier', in7: 'en 7 jours', in30: 'en 30 jours', thDay: 'Jour',
     statAvg: 'Moyenne', statCheapest: 'Station la moins chère', statDearest: 'Station la plus chère',
     statSave: 'Économie sur un plein de 50 litres à la station la moins chère plutôt qu’à une station au prix moyen',
@@ -84,11 +84,11 @@ export const STATS_WORDS = {
     brandsH: 'Prix moyen par enseigne', brandsSub: '{f}, enseignes d’au moins {n} stations',
     jump: 'Aller à un pays', regH: 'Pays par pays',
     methodH: 'Comment c’est calculé',
-    methodP: 'Tous les chiffres viennent des prix en station que Pumpwise affiche déjà, chaque station comptant une fois. Les prix qui ressemblent à des erreurs (très en dessous du reste de leur secteur, ou très au-dessus de tous les autres) sont écartés. Les moyennes quotidiennes sont enregistrées une fois par jour et ne changent plus ensuite.',
+    methodP: 'Tous les chiffres viennent des prix en station que Octane Almanac affiche déjà, chaque station comptant une fois. Les prix qui ressemblent à des erreurs (très en dessous du reste de leur secteur, ou très au-dessus de tous les autres) sont écartés. Les moyennes quotidiennes sont enregistrées une fois par jour et ne changent plus ensuite.',
   },
   pt: {
     statsNav: 'Estatísticas', statsH1: 'Estatísticas dos preços dos combustíveis',
-    statsLead: 'O que cobram hoje {n} postos em {k} países e estados, e como os preços estão a evoluir. Calculado com os mesmos preços do resto do Pumpwise e atualizado ao longo do dia.',
+    statsLead: 'O que cobram hoje {n} postos em {k} países e estados, e como os preços estão a evoluir. Calculado com os mesmos preços do resto do Octane Almanac e atualizado ao longo do dia.',
     tileStations: 'postos acompanhados', tilePlaces: 'vilas e cidades', tileRegions: 'países e estados', tilePrices: 'preços registados hoje',
     rankH: 'Onde o combustível custa menos hoje', rankSub: 'média de todos os postos',
     curPick: 'Ver preços em', perL: 'por litro', perG: 'por galão dos EUA', petrolWord: 'Gasolina', dieselWord: 'Gasóleo',
@@ -96,7 +96,7 @@ export const STATS_WORDS = {
     noFx: 'Não foi possível ler as taxas de câmbio neste momento, por isso os países não são comparados nesta visita.',
     showNumbers: 'Ver os números', thPlace: 'País ou estado', thLocal: 'Preço local', thEur: 'Moeda escolhida',
     trendH: 'Como os preços estão a evoluir', trendSub: 'média de cada dia, por litro',
-    trendStart: 'O Pumpwise começou a guardar as médias diárias em {d}. Cada linha ganha um ponto por dia, por isso a imagem melhora todas as semanas.',
+    trendStart: 'O Octane Almanac começou a guardar as médias diárias em {d}. Cada linha ganha um ponto por dia, por isso a imagem melhora todas as semanas.',
     sinceYesterday: 'desde ontem', in7: 'em 7 dias', in30: 'em 30 dias', thDay: 'Dia',
     statAvg: 'Média', statCheapest: 'Posto mais barato', statDearest: 'Posto mais caro',
     statSave: 'Poupança ao abastecer 50 litros no posto mais barato em vez de um de preço médio',
@@ -106,7 +106,7 @@ export const STATS_WORDS = {
     brandsH: 'Preço médio por marca', brandsSub: '{f}, marcas com {n} postos ou mais',
     jump: 'Ir para um país', regH: 'País a país',
     methodH: 'Como são calculados',
-    methodP: 'Todos os números vêm dos preços dos postos que o Pumpwise já mostra, contando cada posto uma vez. Os preços que parecem erros (muito abaixo do resto da sua zona, ou muito acima de todos os outros) ficam de fora. As médias diárias são guardadas uma vez por dia e não mudam depois.',
+    methodP: 'Todos os números vêm dos preços dos postos que o Octane Almanac já mostra, contando cada posto uma vez. Os preços que parecem erros (muito abaixo do resto da sua zona, ou muito acima de todos os outros) ficam de fora. As médias diárias são guardadas uma vez por dia e não mudam depois.',
   },
 };
 
@@ -365,7 +365,7 @@ ${cards.map(region).join('\n')}</section>
 <section><h2>${w(L, 'methodH')}</h2>${w(L, 'methodP', null, 'p', ' class="note"')}</section></div>`;
   return layout({
     lang: L,
-    title: 'Fuel price statistics: averages, trends and cheapest places | Pumpwise',
+    title: 'Fuel price statistics: averages, trends and cheapest places | Octane Almanac',
     desc: `Fuel price statistics from ${totals.stations.toLocaleString('en-US')} stations: the average price of petrol and diesel in each country today, how it is moving, the cheapest and dearest towns, and prices by brand.`,
     canonical: `${BASE}/stats/`,
     crumbs: [{ name: say(L, 'home'), k: 'home', url: `${BASE}/` }, { name: say(L, 'statsNav'), k: 'statsNav', url: `${BASE}/stats/` }],

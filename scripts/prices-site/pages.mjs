@@ -1,5 +1,5 @@
 import { markets } from './storefronts.mjs';
-// Fuel price pages for the Pumpwise website: one page per town and city ("Fuel prices in Perth today"),
+// Fuel price pages for the Octane Almanac website: one page per town and city ("Fuel prices in Perth today"),
 // one per region and an index, all made from the same official prices the app shows.
 //
 // This file is pure: it takes the feed (meta.json and one station list per region) and returns the
@@ -38,7 +38,7 @@ const AU_FUELS = {
 };
 
 /**
- * What each region needs to be written properly. `app` is true only where the Pumpwise version in the
+ * What each region needs to be written properly. `app` is true only where the Octane Almanac version in the
  * App Store covers the region. The default is 1.3. Only add verified storefronts.
  * `pc` is how many leading postcode digits tell two towns of the same name apart.
  */
@@ -165,33 +165,33 @@ export const REGIONS = {
 /** Page titles and descriptions: always in the page's own language, for search engines. */
 const T = {
   en: {
-    title: (p) => `Fuel prices in ${p} today: cheapest petrol and diesel | Pumpwise`,
+    title: (p) => `Fuel prices in ${p} today: cheapest petrol and diesel | Octane Almanac`,
     desc: (f, price, p, s, n) => `${f} from ${price} today in ${p} (${s}). Compare ${n} stations with official prices, updated through the day.`,
-    regionTitle: (r) => `Fuel prices in ${r} today by town and city | Pumpwise`,
+    regionTitle: (r) => `Fuel prices in ${r} today by town and city | Octane Almanac`,
     regionDesc: (r, n, k) => `Official fuel prices from ${n} stations in ${r}: today's cheapest petrol and diesel in ${k} towns and cities.`,
-    indexTitle: 'Petrol and diesel prices today by town and city | Pumpwise',
+    indexTitle: 'Petrol and diesel prices today by town and city | Octane Almanac',
     indexDesc: (n) => `Today's cheapest petrol and diesel from ${n} stations, using official and fuel company prices. Pick a country and a town.`,
-    rootTitle: 'Pumpwise | Compare petrol and diesel prices near you',
-    tmrTitle: (city, r) => `Fuel prices tomorrow in ${city} and ${r}: cheapest stations | Pumpwise`,
+    rootTitle: 'Octane Almanac | Compare petrol and diesel prices near you',
+    tmrTitle: (city, r) => `Fuel prices tomorrow in ${city} and ${r}: cheapest stations | Octane Almanac`,
     tmrDesc: (city, r, n) => `Tomorrow's fixed fuel prices for ${n} stations in ${r}, from FuelWatch at 2:30pm: the cheapest unleaded and diesel in ${city} and every suburb.`,
-    rootDesc: (k) => `Today's cheapest petrol and diesel near you, from official and fuel company prices in ${k} countries and states. Free, no sign up. Plus the Pumpwise iPhone app.`,
+    rootDesc: (k) => `Today's cheapest petrol and diesel near you, from official and fuel company prices in ${k} countries and states. Free, no sign up. Plus the Octane Almanac iPhone app.`,
   },
   es: {
-    title: (p) => `Precio de la gasolina hoy en ${p}: gasolineras más baratas | Pumpwise`,
+    title: (p) => `Precio de la gasolina hoy en ${p}: gasolineras más baratas | Octane Almanac`,
     desc: (f, price, p, s, n) => `${f} desde ${price} hoy en ${p} (${s}). Compara ${n} gasolineras con precios oficiales, actualizados durante el día.`,
-    regionTitle: (r) => `Precio de la gasolina hoy en ${r} por municipio | Pumpwise`,
+    regionTitle: (r) => `Precio de la gasolina hoy en ${r} por municipio | Octane Almanac`,
     regionDesc: (r, n, k) => `Precios oficiales de ${n} gasolineras de ${r}: la gasolina y el diésel más baratos hoy en ${k} municipios y ciudades.`,
   },
   fr: {
-    title: (p) => `Prix des carburants à ${p} aujourd'hui : stations les moins chères | Pumpwise`,
+    title: (p) => `Prix des carburants à ${p} aujourd'hui : stations les moins chères | Octane Almanac`,
     desc: (f, price, p, s, n) => `${f} à partir de ${price} aujourd'hui à ${p} (${s}). Comparez ${n} stations avec les prix officiels, mis à jour toute la journée.`,
-    regionTitle: (r) => `Prix des carburants aujourd'hui en ${r} par commune | Pumpwise`,
+    regionTitle: (r) => `Prix des carburants aujourd'hui en ${r} par commune | Octane Almanac`,
     regionDesc: (r, n, k) => `Prix officiels de ${n} stations en ${r} : l'essence et le gazole les moins chers aujourd'hui dans ${k} communes.`,
   },
   pt: {
-    title: (p) => `Preços dos combustíveis em ${p} hoje: postos mais baratos | Pumpwise`,
+    title: (p) => `Preços dos combustíveis em ${p} hoje: postos mais baratos | Octane Almanac`,
     desc: (f, price, p, s, n) => `${f} desde ${price} hoje em ${p} (${s}). Compare ${n} postos com preços oficiais, atualizados ao longo do dia.`,
-    regionTitle: (r) => `Preços dos combustíveis hoje em ${r} por localidade | Pumpwise`,
+    regionTitle: (r) => `Preços dos combustíveis hoje em ${r} por localidade | Octane Almanac`,
     regionDesc: (r, n, k) => `Preços oficiais de ${n} postos em ${r}: a gasolina e o gasóleo mais baratos hoje em ${k} localidades.`,
   },
 };
@@ -220,7 +220,7 @@ export const U = {
   en: {
     searchFailed: 'The list of places could not be loaded. Check your connection and try again.',
     loadFailed: 'Prices could not be loaded. Check your connection and try again.',
-    mxPlaces: 'Municipality names and boundaries: INEGI, Marco Geoestadístico 2024, simplified by Pumpwise.',
+    mxPlaces: 'Municipality names and boundaries: INEGI, Marco Geoestadístico 2024, simplified by Octane Almanac.',
     siPlaces: 'Town names from postcodes: GeoNames (geonames.org), CC BY 4.0.',
     home: 'Fuel prices', find: 'Find a town', language: 'Language', stations: 'stations', nStations: '{n} stations',
     skip: 'Skip to content',
@@ -243,11 +243,11 @@ export const U = {
     reuse: 'The price tables on this page may be reused under the same licence.',
     regionH1: 'Fuel prices in {r} today', regionLead: '{n} stations, {k} towns and cities. Pick a place to see its cheapest stations.',
     cheapPlaces: 'Cheapest places today', from: 'from', legend: 'Each place shows its number of stations, then its cheapest price.',
-    indexH1: 'Find the cheapest fuel today', indexLead: "Compare prices from {n} stations in {k} regions. Prices come from public agencies and fuel companies. Check each local page for its source and update time.",
+    indexH1: 'Find the cheapest fuel today', indexLead: "Look up a town or postcode to compare prices at {n} stations across {k} regions. Each page shows who reported the prices and when.",
     outage: "Prices are temporarily unavailable in {r}. We will show them again when the source resumes.",
-    app: 'Pumpwise for iPhone shows the cheapest station near you and whether it is worth the drive.', appLink: 'Get Pumpwise on the App Store',
-    appHome: "Find nearby stations and compare the cost of a detour on your iPhone.", appHomeLink: 'See Pumpwise on the App Store',
-    companyNote: 'These are the prices the fuel companies publish themselves, not government data.', ukOnly: 'Only retailers that still publish their own prices are shown (Asda, Esso, SGN, JET and a few others), so not every station appears.', ltNote: 'Data source: Lithuanian Energy Agency (LEA), https://degalukainos.ena.lt/. The original fuel price data is provided by fuel station operators, who report by 10:00 each working day. Pumpwise is independent and is not an LEA service.', itNote: 'Source: Ministero delle Imprese e del Made in Italy, Osservaprezzi carburanti (open data, IODL 2.0). The Ministry publishes the prices once a day, as in force at 8:00. Where a station has a self service price, that is the one shown.', qcSrc: 'Source: Régie essence Québec, Régie de l’énergie', ltSrc: 'Data source: Lithuanian Energy Agency (LEA)', qcNote: 'Source: Régie essence Québec, Régie de l’énergie. Prices are shown as stations reported them, unchanged. Pumpwise is independent and has no mandate from the Régie.', twOnly: 'Only stations that CPC runs itself are shown, each at CPC’s list price, which usually changes on Mondays. Franchised CPC stations and other companies are not shown.', dkOnly: 'OK, Shell, Circle K, INGO, Q8 and F24 stations are shown; other brands are not yet.', disclaimerCompany: 'Prices are the ones each fuel company publishes for its stations. The price at the pump is what you pay.', capNote: 'Most stations here charge the same for standard petrol and diesel, because the government sets the highest price each week. Premium fuels and motorway stations set their own prices.',
+    app: 'Octane Almanac for iPhone shows the cheapest station near you and whether it is worth the drive.', appLink: 'Get Octane Almanac on the App Store',
+    appHome: "Find nearby stations and compare the cost of a detour on your iPhone.", appHomeLink: 'See Octane Almanac on the App Store',
+    companyNote: 'These are the prices the fuel companies publish themselves, not government data.', ukOnly: 'Only retailers that still publish their own prices are shown (Asda, Esso, SGN, JET and a few others), so not every station appears.', ltNote: 'Data source: Lithuanian Energy Agency (LEA), https://degalukainos.ena.lt/. The original fuel price data is provided by fuel station operators, who report by 10:00 each working day. Octane Almanac is independent and is not an LEA service.', itNote: 'Source: Ministero delle Imprese e del Made in Italy, Osservaprezzi carburanti (open data, IODL 2.0). The Ministry publishes the prices once a day, as in force at 8:00. Where a station has a self service price, that is the one shown.', qcSrc: 'Source: Régie essence Québec, Régie de l’énergie', ltSrc: 'Data source: Lithuanian Energy Agency (LEA)', qcNote: 'Source: Régie essence Québec, Régie de l’énergie. Prices are shown as stations reported them, unchanged. Octane Almanac is independent and has no mandate from the Régie.', twOnly: 'Only stations that CPC runs itself are shown, each at CPC’s list price, which usually changes on Mondays. Franchised CPC stations and other companies are not shown.', dkOnly: 'OK, Shell, Circle K, INGO, Q8 and F24 stations are shown; other brands are not yet.', disclaimerCompany: 'Prices are the ones each fuel company publishes for its stations. The price at the pump is what you pay.', capNote: 'Most stations here charge the same for standard petrol and diesel, because the government sets the highest price each week. Premium fuels and motorway stations set their own prices.',
     fixed: 'In Western Australia every station fixes its price for 24 hours from 6am.',
     tomorrowH: 'Tomorrow in {p}',
     tomorrowUp: '{f}: average {avg} tomorrow, up {d} on today. Cheapest tomorrow: {min} at {s}.',
@@ -255,7 +255,7 @@ export const U = {
     tomorrowSame: '{f}: average {avg} tomorrow, the same as today. Cheapest tomorrow: {min} at {s}.',
     tmrH1: "Fuel prices tomorrow in {r}", tmrLead: "Prices for {d}. Stations tell FuelWatch by 2pm and must sell at that price for 24 hours from 6am, so these are the prices you will pay tomorrow.", tmrNotYet: "Tomorrow's prices come out at 2:30pm Perth time. Until then, this page shows today's prices.", tmrPlaces: "Cheapest places tomorrow", tmrLink: "Tomorrow's prices in {r}", tmrToday: "today {v}",
     searchLabel: 'Search for a town, postcode or address', searchPh: 'Town, postcode or address', noMatch: 'No town or postcode with that name. Press Go to look it up as an address.', go: 'Go',
-    nearPlace: '{a}, near {p}', nearOnly: 'Near {p}', covAll: 'Every station in the source’s list is shown', covPart: 'Not every station is shown: some brands are missing', covPlaced: 'Nearly every station is shown: a few could not be placed on the map yet', chkMin: 'Pumpwise checks these prices every {n} minutes', chkHour: 'Pumpwise checks these prices every hour', chkHours: 'Pumpwise checks these prices every {n} hours',
+    nearPlace: '{a}, near {p}', nearOnly: 'Near {p}', covAll: 'Every station in the source’s list is shown', covPart: 'Not every station is shown: some brands are missing', covPlaced: 'Nearly every station is shown: a few could not be placed on the map yet', chkMin: 'Octane Almanac checks these prices every {n} minutes', chkHour: 'Octane Almanac checks these prices every hour', chkHours: 'Octane Almanac checks these prices every {n} hours',
     bestNow: 'Cheapest right now', bestTie: 'Lowest price, the same at {n} stations', leadTie: 'The lowest price for {f} in {p} today is {price}, at {n} stations.', directions: 'Directions', directionsTo: 'Directions to {s}', mapsPick: 'Open directions in', mapsChange: 'Maps app', mapsApple: 'Apple Maps', mapsNote: 'We will remember your choice. Change it any time with Maps app at the bottom of the page.', mapsCancel: 'Cancel',
     cheapestFuel: 'Cheapest price of each fuel', fuelPick: 'Fuel',
     showAll: 'Show all {n} stations', capped: 'Showing the {k} cheapest.', aToZ: 'All places A to Z', jump: 'Jump to a letter',
@@ -271,9 +271,9 @@ export const U = {
     addrNone: 'That address was not found. Try a town or postcode.', osmCredit: 'Address search by OpenStreetMap',
     notFoundH: 'Page not found', notFoundLead: 'This page does not exist or has moved. Search for a town, or pick a country or state.',
     // Home page at the domain root (13 Nov 2026)
-    rootH1: "Find the cheapest fuel near you",
+    rootH1: "Where’s fuel cheapest today?",
     bestNowNote: "Lowest price per litre in each city. Tap one to see every station.",
-    appH: "Pumpwise for iPhone",
+    appH: "Octane Almanac for iPhone",
     appLead: "Open the app and see the nearest station and the cheapest one around you. Directions take one tap.",
     appB1: "In Western Australia, check tomorrow’s prices from 2:30 pm Perth time.",
     appB2: "Shows if a cheaper station is worth the drive, counting the fuel you use to get there.",
@@ -286,19 +286,19 @@ export const U = {
     seeAll: "See every station in {p}",
     supportH: "Help and support",
     supportLead: "Questions, ideas or a problem with the app or this website? Send an email.",
-    independent: "Pumpwise is independent. It is not linked to any government, station or fuel brand.",
+    independent: "Octane Almanac is independent. It is not linked to any government, station or fuel brand.",
     sourcesLink: "Where the prices come from",
     faqH: "Common questions",
-    faq1q: "Where does Pumpwise work?",
+    faq1q: "Where does Octane Almanac work?",
     faq1a: "The website covers {r}. The iPhone app covers {a} for now.",
     faq2q: "A price looks wrong. What can I do?",
     faq2a: "Check the price at the pump before filling up. Each page lists its data source. If a station in Western Australia charges a different price, contact FuelWatch.",
     faq2link: "Contact FuelWatch",
-    faq3q: "Does Pumpwise track me?",
-    faq3a: "No account is required. Pumpwise uses your location on your device to find nearby stations. The app has a small banner ad. Google ads on the website may use cookies.",
+    faq3q: "Does Octane Almanac track me?",
+    faq3a: "No account is required. Octane Almanac uses your location on your device to find nearby stations. The app has a small banner ad. Google ads on the website may use cookies.",
     faq3link: "Read the privacy policy",
     faq4q: "Why is my country or state missing?",
-    faq4a: "Pumpwise adds a place when its government publishes station prices that anyone may use for free. If you know of one, send an email.",
+    faq4a: "Octane Almanac adds a place when its government publishes station prices that anyone may use for free. If you know of one, send an email.",
     appShort: "iPhone app",
     support: "Support",
     terms: "Terms",
@@ -306,7 +306,7 @@ export const U = {
   es: {
     searchFailed: 'No se pudo cargar la lista de lugares. Comprueba la conexión y vuelve a intentarlo.',
     loadFailed: 'No se pudieron cargar los precios. Comprueba la conexión y vuelve a intentarlo.',
-    mxPlaces: 'Nombres y límites de los municipios: INEGI, Marco Geoestadístico 2024, simplificados por Pumpwise.',
+    mxPlaces: 'Nombres y límites de los municipios: INEGI, Marco Geoestadístico 2024, simplificados por Octane Almanac.',
     siPlaces: 'Nombres de localidades por código postal: GeoNames (geonames.org), CC BY 4.0.',
     home: 'Precios de carburantes', find: 'Buscar un lugar', language: 'Idioma', stations: 'gasolineras', nStations: '{n} gasolineras',
     skip: 'Saltar al contenido',
@@ -331,9 +331,9 @@ export const U = {
     cheapPlaces: 'Lugares más baratos hoy', from: 'desde', legend: 'Cada lugar muestra su número de gasolineras y su precio más bajo.',
     indexH1: 'Encuentra el combustible más barato hoy', indexLead: "Compara los precios de {n} gasolineras en {k} regiones. Los datos proceden de organismos públicos y compañías de carburantes. Consulta la fuente y la hora de actualización en cada página local.",
     outage: "Los precios de {r} no están disponibles temporalmente. Volverán a aparecer cuando se recupere la fuente.",
-    app: 'Pumpwise para iPhone muestra la gasolinera más barata cerca de ti y si merece la pena el viaje.', appLink: 'Descarga Pumpwise en el App Store',
-    appHome: "Busca gasolineras cercanas y calcula si el desvío merece la pena en tu iPhone.", appHomeLink: 'Ver Pumpwise en el App Store',
-    companyNote: 'Son los precios que publican las propias compañías de carburantes, no datos del Gobierno.', ukOnly: 'Solo aparecen las cadenas que siguen publicando sus propios precios (Asda, Esso, SGN, JET y algunas más), así que no están todas las gasolineras.', ltNote: 'Fuente de los datos: Lithuanian Energy Agency (LEA), https://degalukainos.ena.lt/. Los precios originales los facilitan los operadores de las gasolineras, que los comunican antes de las 10:00 de cada día laborable. Pumpwise es independiente y no es un servicio de la LEA.', itNote: 'Fuente: Ministero delle Imprese e del Made in Italy, Osservaprezzi carburanti (datos abiertos, IODL 2.0). El Ministerio publica los precios una vez al día, vigentes a las 8:00. Cuando una gasolinera tiene precio de autoservicio, se muestra ese.', qcSrc: 'Fuente: Régie essence Québec, Régie de l’énergie', ltSrc: 'Fuente de los datos: Lithuanian Energy Agency (LEA)', qcNote: 'Fuente: Régie essence Québec, Régie de l’énergie. Los precios se muestran tal como los comunican las gasolineras, sin cambios. Pumpwise es independiente y no tiene ningún mandato de la Régie.', twOnly: 'Solo aparecen las gasolineras que gestiona la propia CPC, cada una con el precio de lista de CPC, que suele cambiar los lunes. No aparecen las franquiciadas de CPC ni las de otras compañías.', dkOnly: 'Aparecen las gasolineras de OK, Shell, Circle K, INGO, Q8 y F24; otras marcas todavía no.', disclaimerCompany: 'Los precios son los que cada compañía publica para sus estaciones. El precio válido es el del surtidor.', capNote: 'Aquí la mayoría de las gasolineras cobran lo mismo por la gasolina y el diésel normales, porque el gobierno fija el precio máximo cada semana. Los carburantes premium y las estaciones de autopista fijan sus propios precios.',
+    app: 'Octane Almanac para iPhone muestra la gasolinera más barata cerca de ti y si merece la pena el viaje.', appLink: 'Descarga Octane Almanac en el App Store',
+    appHome: "Busca gasolineras cercanas y calcula si el desvío merece la pena en tu iPhone.", appHomeLink: 'Ver Octane Almanac en el App Store',
+    companyNote: 'Son los precios que publican las propias compañías de carburantes, no datos del Gobierno.', ukOnly: 'Solo aparecen las cadenas que siguen publicando sus propios precios (Asda, Esso, SGN, JET y algunas más), así que no están todas las gasolineras.', ltNote: 'Fuente de los datos: Lithuanian Energy Agency (LEA), https://degalukainos.ena.lt/. Los precios originales los facilitan los operadores de las gasolineras, que los comunican antes de las 10:00 de cada día laborable. Octane Almanac es independiente y no es un servicio de la LEA.', itNote: 'Fuente: Ministero delle Imprese e del Made in Italy, Osservaprezzi carburanti (datos abiertos, IODL 2.0). El Ministerio publica los precios una vez al día, vigentes a las 8:00. Cuando una gasolinera tiene precio de autoservicio, se muestra ese.', qcSrc: 'Fuente: Régie essence Québec, Régie de l’énergie', ltSrc: 'Fuente de los datos: Lithuanian Energy Agency (LEA)', qcNote: 'Fuente: Régie essence Québec, Régie de l’énergie. Los precios se muestran tal como los comunican las gasolineras, sin cambios. Octane Almanac es independiente y no tiene ningún mandato de la Régie.', twOnly: 'Solo aparecen las gasolineras que gestiona la propia CPC, cada una con el precio de lista de CPC, que suele cambiar los lunes. No aparecen las franquiciadas de CPC ni las de otras compañías.', dkOnly: 'Aparecen las gasolineras de OK, Shell, Circle K, INGO, Q8 y F24; otras marcas todavía no.', disclaimerCompany: 'Los precios son los que cada compañía publica para sus estaciones. El precio válido es el del surtidor.', capNote: 'Aquí la mayoría de las gasolineras cobran lo mismo por la gasolina y el diésel normales, porque el gobierno fija el precio máximo cada semana. Los carburantes premium y las estaciones de autopista fijan sus propios precios.',
     fixed: 'En Australia Occidental cada gasolinera fija su precio durante 24 horas desde las 6 de la mañana.',
     tomorrowH: 'Mañana en {p}',
     tomorrowUp: '{f}: media de {avg} mañana, {d} más que hoy. Lo más barato mañana: {min} en {s}.',
@@ -341,7 +341,7 @@ export const U = {
     tomorrowSame: '{f}: media de {avg} mañana, igual que hoy. Lo más barato mañana: {min} en {s}.',
     tmrH1: "Precios del combustible mañana en {r}", tmrLead: "Precios para el {d}. Las gasolineras los comunican a FuelWatch antes de las 14:00 y deben mantenerlos 24 horas desde las 6:00, así que son los precios que pagarás mañana.", tmrNotYet: "Los precios de mañana se publican a las 14:30, hora de Perth. Hasta entonces, esta página muestra los de hoy.", tmrPlaces: "Los lugares más baratos mañana", tmrLink: "Precios de mañana en {r}", tmrToday: "hoy {v}",
     searchLabel: 'Buscar un municipio, código postal o dirección', searchPh: 'Lugar, código postal o dirección', noMatch: 'Ningún lugar ni código postal con ese nombre. Pulsa Ir para buscarlo como dirección.', go: 'Ir',
-    nearPlace: '{a}, cerca de {p}', nearOnly: 'Cerca de {p}', covAll: 'Aparecen todas las gasolineras de la lista de la fuente', covPart: 'No aparecen todas las gasolineras: faltan algunas marcas', covPlaced: 'Aparecen casi todas las gasolineras: algunas aún no se han podido situar en el mapa', chkMin: 'Pumpwise comprueba estos precios cada {n} minutos', chkHour: 'Pumpwise comprueba estos precios cada hora', chkHours: 'Pumpwise comprueba estos precios cada {n} horas',
+    nearPlace: '{a}, cerca de {p}', nearOnly: 'Cerca de {p}', covAll: 'Aparecen todas las gasolineras de la lista de la fuente', covPart: 'No aparecen todas las gasolineras: faltan algunas marcas', covPlaced: 'Aparecen casi todas las gasolineras: algunas aún no se han podido situar en el mapa', chkMin: 'Octane Almanac comprueba estos precios cada {n} minutos', chkHour: 'Octane Almanac comprueba estos precios cada hora', chkHours: 'Octane Almanac comprueba estos precios cada {n} horas',
     bestNow: 'Lo más barato ahora', bestTie: 'El precio más bajo, igual en {n} gasolineras', leadTie: 'Hoy en {p} el precio más bajo de {f} es {price}, en {n} gasolineras.', directions: 'Cómo llegar', directionsTo: 'Cómo llegar a {s}', mapsPick: 'Abrir la ruta en', mapsChange: 'App de mapas', mapsApple: 'Apple Maps', mapsNote: 'Recordaremos tu elección. Cámbiala cuando quieras con App de mapas, al final de la página.', mapsCancel: 'Cancelar',
     cheapestFuel: 'Precio más bajo de cada combustible', fuelPick: 'Combustible',
     showAll: 'Ver las {n} gasolineras', capped: 'Se muestran las {k} más baratas.', aToZ: 'Todos los lugares de la A a la Z', jump: 'Ir a una letra',
@@ -359,7 +359,7 @@ export const U = {
     // Home page at the domain root (13 Nov 2026)
     rootH1: "Encuentra el combustible más barato cerca de ti",
     bestNowNote: "Precio más bajo por litro en cada ciudad. Toca una para ver todas sus gasolineras.",
-    appH: "Pumpwise para iPhone",
+    appH: "Octane Almanac para iPhone",
     appLead: "Abre la app y verás la gasolinera más cercana y la más barata a tu alrededor. Cómo llegar, con un toque.",
     appB1: "En Australia Occidental, consulta los precios de mañana desde las 14:30, hora de Perth.",
     appB2: "Te dice si merece la pena ir a una gasolinera más barata, contando el combustible del trayecto.",
@@ -372,19 +372,19 @@ export const U = {
     seeAll: "Ver todas las gasolineras de {p}",
     supportH: "Ayuda y soporte",
     supportLead: "¿Preguntas, ideas o un problema con la app o con esta web? Escribe un correo.",
-    independent: "Pumpwise es independiente. No tiene relación con ningún gobierno, gasolinera ni marca de combustible.",
+    independent: "Octane Almanac es independiente. No tiene relación con ningún gobierno, gasolinera ni marca de combustible.",
     sourcesLink: "De dónde salen los precios",
     faqH: "Preguntas frecuentes",
-    faq1q: "¿Dónde funciona Pumpwise?",
+    faq1q: "¿Dónde funciona Octane Almanac?",
     faq1a: "La web cubre {r}. Por ahora, la app para iPhone cubre {a}.",
     faq2q: "Un precio parece incorrecto. ¿Qué hago?",
     faq2a: "Comprueba el precio en el surtidor antes de repostar. Cada página indica su fuente. Si una gasolinera de Australia Occidental cobra un precio distinto, contacta con FuelWatch.",
     faq2link: "Contactar con FuelWatch",
-    faq3q: "¿Pumpwise me rastrea?",
-    faq3a: "No necesitas cuenta. Pumpwise usa tu ubicación en tu dispositivo para buscar gasolineras cercanas. La app muestra un pequeño anuncio. Los anuncios de Google en la web pueden usar cookies.",
+    faq3q: "¿Octane Almanac me rastrea?",
+    faq3a: "No necesitas cuenta. Octane Almanac usa tu ubicación en tu dispositivo para buscar gasolineras cercanas. La app muestra un pequeño anuncio. Los anuncios de Google en la web pueden usar cookies.",
     faq3link: "Leer la política de privacidad",
     faq4q: "¿Por qué no está mi país o estado?",
-    faq4a: "Pumpwise añade un lugar cuando su gobierno publica los precios de las gasolineras para que cualquiera los use gratis. Si conoces alguno, escribe un correo.",
+    faq4a: "Octane Almanac añade un lugar cuando su gobierno publica los precios de las gasolineras para que cualquiera los use gratis. Si conoces alguno, escribe un correo.",
     appShort: "App para iPhone",
     support: "Ayuda",
     terms: "Condiciones",
@@ -392,7 +392,7 @@ export const U = {
   fr: {
     searchFailed: 'La liste des communes n’a pas pu être chargée. Vérifiez votre connexion et réessayez.',
     loadFailed: 'Les prix n’ont pas pu être chargés. Vérifiez votre connexion et réessayez.',
-    mxPlaces: 'Noms et limites des municipalités : INEGI, Marco Geoestadístico 2024, simplifiés par Pumpwise.',
+    mxPlaces: 'Noms et limites des municipalités : INEGI, Marco Geoestadístico 2024, simplifiés par Octane Almanac.',
     siPlaces: 'Noms des localités d’après les codes postaux : GeoNames (geonames.org), CC BY 4.0.',
     home: 'Prix des carburants', find: 'Trouver une commune', language: 'Langue', stations: 'stations', nStations: '{n} stations',
     skip: 'Aller au contenu',
@@ -417,9 +417,9 @@ export const U = {
     cheapPlaces: "Communes les moins chères aujourd'hui", from: 'dès', legend: 'Chaque commune affiche son nombre de stations, puis son prix le plus bas.',
     indexH1: "Trouvez le carburant le moins cher aujourd'hui", indexLead: "Comparez les prix de {n} stations dans {k} régions. Les données proviennent des organismes publics et des distributeurs. Chaque page locale indique la source et la date de mise à jour.",
     outage: "Les prix pour la région {r} sont temporairement indisponibles. Ils reviendront dès que la source sera rétablie.",
-    app: 'Pumpwise pour iPhone montre la station la moins chère près de vous et si le détour en vaut la peine.', appLink: 'Télécharger Pumpwise sur l’App Store',
-    appHome: "Sur iPhone, comparez les stations à proximité et le coût du détour.", appHomeLink: 'Voir Pumpwise sur l’App Store',
-    companyNote: 'Ce sont les prix publiés par les compagnies pétrolières elles-mêmes, pas des données de l’État.', ukOnly: 'Seules les enseignes qui publient encore leurs propres prix sont affichées (Asda, Esso, SGN, JET et quelques autres) ; toutes les stations n’y figurent donc pas.', ltNote: 'Source des données : Lithuanian Energy Agency (LEA), https://degalukainos.ena.lt/. Les prix d’origine sont fournis par les exploitants des stations, qui les déclarent avant 10 h chaque jour ouvré. Pumpwise est indépendant et n’est pas un service de la LEA.', itNote: 'Source : Ministero delle Imprese e del Made in Italy, Osservaprezzi carburanti (données ouvertes, IODL 2.0). Le ministère publie les prix une fois par jour, tels qu’en vigueur à 8 h. Quand une station a un prix en libre service, c’est celui qui est affiché.', qcSrc: 'Source : Régie essence Québec, Régie de l’énergie', ltSrc: 'Source des données : Lithuanian Energy Agency (LEA)', qcNote: 'Source : Régie essence Québec, Régie de l’énergie. Les prix sont affichés tels que les stations les ont déclarés, sans modification. Pumpwise est indépendant et n’a aucun mandat de la Régie.', twOnly: 'Seules les stations exploitées par CPC elle-même sont affichées, chacune au prix de liste de CPC, qui change en général le lundi. Les stations franchisées de CPC et les autres compagnies ne sont pas affichées.', dkOnly: 'Les stations OK, Shell, Circle K, INGO, Q8 et F24 sont affichées ; les autres marques pas encore.', disclaimerCompany: 'Les prix sont ceux que chaque compagnie publie pour ses stations. Le prix affiché à la pompe fait foi.', capNote: 'Ici, la plupart des stations affichent le même prix pour l’essence et le gazole standard, car le gouvernement fixe le prix maximal chaque semaine. Les carburants premium et les stations d’autoroute fixent leurs propres prix.',
+    app: 'Octane Almanac pour iPhone montre la station la moins chère près de vous et si le détour en vaut la peine.', appLink: 'Télécharger Octane Almanac sur l’App Store',
+    appHome: "Sur iPhone, comparez les stations à proximité et le coût du détour.", appHomeLink: 'Voir Octane Almanac sur l’App Store',
+    companyNote: 'Ce sont les prix publiés par les compagnies pétrolières elles-mêmes, pas des données de l’État.', ukOnly: 'Seules les enseignes qui publient encore leurs propres prix sont affichées (Asda, Esso, SGN, JET et quelques autres) ; toutes les stations n’y figurent donc pas.', ltNote: 'Source des données : Lithuanian Energy Agency (LEA), https://degalukainos.ena.lt/. Les prix d’origine sont fournis par les exploitants des stations, qui les déclarent avant 10 h chaque jour ouvré. Octane Almanac est indépendant et n’est pas un service de la LEA.', itNote: 'Source : Ministero delle Imprese e del Made in Italy, Osservaprezzi carburanti (données ouvertes, IODL 2.0). Le ministère publie les prix une fois par jour, tels qu’en vigueur à 8 h. Quand une station a un prix en libre service, c’est celui qui est affiché.', qcSrc: 'Source : Régie essence Québec, Régie de l’énergie', ltSrc: 'Source des données : Lithuanian Energy Agency (LEA)', qcNote: 'Source : Régie essence Québec, Régie de l’énergie. Les prix sont affichés tels que les stations les ont déclarés, sans modification. Octane Almanac est indépendant et n’a aucun mandat de la Régie.', twOnly: 'Seules les stations exploitées par CPC elle-même sont affichées, chacune au prix de liste de CPC, qui change en général le lundi. Les stations franchisées de CPC et les autres compagnies ne sont pas affichées.', dkOnly: 'Les stations OK, Shell, Circle K, INGO, Q8 et F24 sont affichées ; les autres marques pas encore.', disclaimerCompany: 'Les prix sont ceux que chaque compagnie publie pour ses stations. Le prix affiché à la pompe fait foi.', capNote: 'Ici, la plupart des stations affichent le même prix pour l’essence et le gazole standard, car le gouvernement fixe le prix maximal chaque semaine. Les carburants premium et les stations d’autoroute fixent leurs propres prix.',
     fixed: 'Dans l’État d’Australie occidentale, chaque station fixe son prix pour 24 heures à partir de 6 heures.',
     tomorrowH: 'Demain à {p}',
     tomorrowUp: '{f} : moyenne de {avg} demain, en hausse de {d}. Le moins cher demain : {min} chez {s}.',
@@ -427,7 +427,7 @@ export const U = {
     tomorrowSame: '{f} : moyenne de {avg} demain, sans changement. Le moins cher demain : {min} chez {s}.',
     tmrH1: "Prix des carburants demain : {r}", tmrLead: "Prix pour le {d}. Les stations les déclarent à FuelWatch avant 14 h et doivent les appliquer 24 heures à partir de 6 h : ce sont les prix que vous paierez demain.", tmrNotYet: "Les prix de demain sont publiés à 14 h 30, heure de Perth. En attendant, cette page montre ceux du jour.", tmrPlaces: "Les endroits les moins chers demain", tmrLink: "Les prix de demain : {r}", tmrToday: "aujourd'hui {v}",
     searchLabel: 'Rechercher une commune, un code postal ou une adresse', searchPh: 'Commune, code postal ou adresse', noMatch: 'Aucune commune ni code postal de ce nom. Appuyez sur OK pour la chercher comme adresse.', go: 'OK',
-    nearPlace: '{a}, près de {p}', nearOnly: 'Près de {p}', covAll: 'Toutes les stations de la liste de la source sont affichées', covPart: 'Toutes les stations ne sont pas affichées : il manque certaines enseignes', covPlaced: 'Presque toutes les stations sont affichées : quelques unes n’ont pas encore pu être placées sur la carte', chkMin: 'Pumpwise vérifie ces prix toutes les {n} minutes', chkHour: 'Pumpwise vérifie ces prix toutes les heures', chkHours: 'Pumpwise vérifie ces prix toutes les {n} heures',
+    nearPlace: '{a}, près de {p}', nearOnly: 'Près de {p}', covAll: 'Toutes les stations de la liste de la source sont affichées', covPart: 'Toutes les stations ne sont pas affichées : il manque certaines enseignes', covPlaced: 'Presque toutes les stations sont affichées : quelques unes n’ont pas encore pu être placées sur la carte', chkMin: 'Octane Almanac vérifie ces prix toutes les {n} minutes', chkHour: 'Octane Almanac vérifie ces prix toutes les heures', chkHours: 'Octane Almanac vérifie ces prix toutes les {n} heures',
     bestNow: 'Le moins cher maintenant', bestTie: 'Le prix le plus bas, identique dans {n} stations', leadTie: "Aujourd'hui à {p}, le prix le plus bas ({f}) est de {price}, dans {n} stations.", directions: 'Itinéraire', directionsTo: 'Itinéraire vers {s}', mapsPick: 'Ouvrir l’itinéraire dans', mapsChange: 'App de cartes', mapsApple: 'Plans (Apple)', mapsNote: 'Nous retiendrons votre choix. Changez le quand vous voulez avec App de cartes, en bas de la page.', mapsCancel: 'Annuler',
     cheapestFuel: 'Prix le plus bas de chaque carburant', fuelPick: 'Carburant',
     showAll: 'Voir les {n} stations', capped: 'Les {k} moins chères sont affichées.', aToZ: 'Toutes les communes de A à Z', jump: 'Aller à une lettre',
@@ -445,7 +445,7 @@ export const U = {
     // Home page at the domain root (13 Nov 2026)
     rootH1: "Trouvez le carburant le moins cher près de chez vous",
     bestNowNote: "Prix le plus bas au litre dans chaque ville. Touchez une ville pour voir toutes ses stations.",
-    appH: "Pumpwise pour iPhone",
+    appH: "Octane Almanac pour iPhone",
     appLead: "Ouvrez l’app : la station la plus proche et la moins chère autour de vous s’affichent. L’itinéraire en un geste.",
     appB1: "En Australie occidentale, consultez les prix du lendemain dès 14 h 30, heure de Perth.",
     appB2: "Indique si une station moins chère vaut le détour, en comptant le carburant du trajet.",
@@ -458,19 +458,19 @@ export const U = {
     seeAll: "Voir toutes les stations : {p}",
     supportH: "Aide et assistance",
     supportLead: "Une question, une idée ou un problème avec l’app ou ce site ? Envoyez un courriel.",
-    independent: "Pumpwise est indépendant. Il n’est lié à aucun gouvernement, aucune station ni aucune marque de carburant.",
+    independent: "Octane Almanac est indépendant. Il n’est lié à aucun gouvernement, aucune station ni aucune marque de carburant.",
     sourcesLink: "D’où viennent les prix",
     faqH: "Questions fréquentes",
-    faq1q: "Où fonctionne Pumpwise ?",
+    faq1q: "Où fonctionne Octane Almanac ?",
     faq1a: "Le site couvre {r}. Pour l’instant, l’app iPhone couvre {a}.",
     faq2q: "Un prix semble faux. Que faire ?",
     faq2a: "Vérifiez le prix à la pompe avant de faire le plein. Chaque page indique la source des prix. En Australie occidentale, signalez tout écart à FuelWatch.",
     faq2link: "Contacter FuelWatch",
-    faq3q: "Pumpwise me suit-il ?",
-    faq3a: "Aucun compte requis. Pumpwise utilise votre position sur votre appareil pour trouver les stations à proximité. L’app affiche une petite bannière publicitaire. Les annonces Google du site peuvent utiliser des cookies.",
+    faq3q: "Octane Almanac me suit-il ?",
+    faq3a: "Aucun compte requis. Octane Almanac utilise votre position sur votre appareil pour trouver les stations à proximité. L’app affiche une petite bannière publicitaire. Les annonces Google du site peuvent utiliser des cookies.",
     faq3link: "Lire la politique de confidentialité",
     faq4q: "Pourquoi mon pays ou mon État n’y est pas ?",
-    faq4a: "Pumpwise ajoute un lieu quand son gouvernement publie les prix des stations en accès libre et gratuit. Si vous en connaissez un, envoyez un courriel.",
+    faq4a: "Octane Almanac ajoute un lieu quand son gouvernement publie les prix des stations en accès libre et gratuit. Si vous en connaissez un, envoyez un courriel.",
     appShort: "App iPhone",
     support: "Aide",
     terms: "Conditions",
@@ -478,7 +478,7 @@ export const U = {
   pt: {
     searchFailed: 'Não foi possível carregar a lista de locais. Verifique a ligação e tente novamente.',
     loadFailed: 'Não foi possível carregar os preços. Verifique a ligação e tente novamente.',
-    mxPlaces: 'Nomes e limites dos municípios: INEGI, Marco Geoestadístico 2024, simplificados pelo Pumpwise.',
+    mxPlaces: 'Nomes e limites dos municípios: INEGI, Marco Geoestadístico 2024, simplificados pelo Octane Almanac.',
     siPlaces: 'Nomes das localidades por código postal: GeoNames (geonames.org), CC BY 4.0.',
     home: 'Preços dos combustíveis', find: 'Procurar um local', language: 'Idioma', stations: 'postos', nStations: '{n} postos',
     skip: 'Saltar para o conteúdo',
@@ -503,9 +503,9 @@ export const U = {
     cheapPlaces: 'Locais mais baratos hoje', from: 'desde', legend: 'Cada local mostra o número de postos e o preço mais baixo.',
     indexH1: 'Encontre o combustível mais barato hoje', indexLead: "Compare os preços de {n} postos em {k} regiões. Os dados vêm de entidades públicas e empresas de combustíveis. Consulte a fonte e a hora da atualização em cada página local.",
     outage: "Os preços em {r} estão temporariamente indisponíveis. Voltarão quando a fonte estiver disponível.",
-    app: 'O Pumpwise para iPhone mostra o posto mais barato perto de si e se vale a pena a viagem.', appLink: 'Obter o Pumpwise na App Store',
-    appHome: "No iPhone, compare os postos próximos e o custo do desvio.", appHomeLink: 'Ver o Pumpwise na App Store',
-    companyNote: 'São os preços publicados pelas próprias empresas de combustíveis, não dados do Governo.', ukOnly: 'Só aparecem as cadeias que continuam a publicar os seus próprios preços (Asda, Esso, SGN, JET e mais algumas), por isso nem todos os postos aparecem.', ltNote: 'Fonte dos dados: Lithuanian Energy Agency (LEA), https://degalukainos.ena.lt/. Os preços originais são fornecidos pelos operadores dos postos, que os comunicam até às 10h00 de cada dia útil. O Pumpwise é independente e não é um serviço da LEA.', itNote: 'Fonte: Ministero delle Imprese e del Made in Italy, Osservaprezzi carburanti (dados abertos, IODL 2.0). O Ministério publica os preços uma vez por dia, em vigor às 8h00. Quando um posto tem preço de self-service, é esse o que se mostra.', qcSrc: 'Fonte: Régie essence Québec, Régie de l’énergie', ltSrc: 'Fonte dos dados: Lithuanian Energy Agency (LEA)', qcNote: 'Fonte: Régie essence Québec, Régie de l’énergie. Os preços são mostrados tal como os postos os comunicaram, sem alterações. O Pumpwise é independente e não tem qualquer mandato da Régie.', twOnly: 'Só aparecem os postos geridos pela própria CPC, cada um com o preço de tabela da CPC, que costuma mudar à segunda-feira. Não aparecem os postos franquiados da CPC nem os de outras empresas.', dkOnly: 'Aparecem os postos da OK, Shell, Circle K, INGO, Q8 e F24; outras marcas ainda não.', disclaimerCompany: 'Os preços são os que cada empresa publica para os seus postos. O preço válido é o da bomba.', capNote: 'Aqui a maioria dos postos cobra o mesmo pela gasolina e pelo gasóleo simples, porque o governo fixa o preço máximo todas as semanas. Os combustíveis premium e os postos de autoestrada fixam os seus próprios preços.',
+    app: 'O Octane Almanac para iPhone mostra o posto mais barato perto de si e se vale a pena a viagem.', appLink: 'Obter o Octane Almanac na App Store',
+    appHome: "No iPhone, compare os postos próximos e o custo do desvio.", appHomeLink: 'Ver o Octane Almanac na App Store',
+    companyNote: 'São os preços publicados pelas próprias empresas de combustíveis, não dados do Governo.', ukOnly: 'Só aparecem as cadeias que continuam a publicar os seus próprios preços (Asda, Esso, SGN, JET e mais algumas), por isso nem todos os postos aparecem.', ltNote: 'Fonte dos dados: Lithuanian Energy Agency (LEA), https://degalukainos.ena.lt/. Os preços originais são fornecidos pelos operadores dos postos, que os comunicam até às 10h00 de cada dia útil. O Octane Almanac é independente e não é um serviço da LEA.', itNote: 'Fonte: Ministero delle Imprese e del Made in Italy, Osservaprezzi carburanti (dados abertos, IODL 2.0). O Ministério publica os preços uma vez por dia, em vigor às 8h00. Quando um posto tem preço de self-service, é esse o que se mostra.', qcSrc: 'Fonte: Régie essence Québec, Régie de l’énergie', ltSrc: 'Fonte dos dados: Lithuanian Energy Agency (LEA)', qcNote: 'Fonte: Régie essence Québec, Régie de l’énergie. Os preços são mostrados tal como os postos os comunicaram, sem alterações. O Octane Almanac é independente e não tem qualquer mandato da Régie.', twOnly: 'Só aparecem os postos geridos pela própria CPC, cada um com o preço de tabela da CPC, que costuma mudar à segunda-feira. Não aparecem os postos franquiados da CPC nem os de outras empresas.', dkOnly: 'Aparecem os postos da OK, Shell, Circle K, INGO, Q8 e F24; outras marcas ainda não.', disclaimerCompany: 'Os preços são os que cada empresa publica para os seus postos. O preço válido é o da bomba.', capNote: 'Aqui a maioria dos postos cobra o mesmo pela gasolina e pelo gasóleo simples, porque o governo fixa o preço máximo todas as semanas. Os combustíveis premium e os postos de autoestrada fixam os seus próprios preços.',
     fixed: 'Na Austrália Ocidental cada posto fixa o preço durante 24 horas a partir das 6 da manhã.',
     tomorrowH: 'Amanhã em {p}',
     tomorrowUp: '{f}: média de {avg} amanhã, mais {d} do que hoje. O mais barato amanhã: {min} em {s}.',
@@ -513,7 +513,7 @@ export const U = {
     tomorrowSame: '{f}: média de {avg} amanhã, igual a hoje. O mais barato amanhã: {min} em {s}.',
     tmrH1: "Preços dos combustíveis amanhã: {r}", tmrLead: "Preços para {d}. Os postos comunicam-nos à FuelWatch até às 14h e têm de os manter 24 horas a partir das 6h, por isso são os preços que vai pagar amanhã.", tmrNotYet: "Os preços de amanhã saem às 14h30, hora de Perth. Até lá, esta página mostra os de hoje.", tmrPlaces: "Os locais mais baratos amanhã", tmrLink: "Preços de amanhã: {r}", tmrToday: "hoje {v}",
     searchLabel: 'Procurar uma localidade, código postal ou morada', searchPh: 'Local, código postal ou morada', noMatch: 'Nenhum local ou código postal com esse nome. Carregue em Ir para o procurar como morada.', go: 'Ir',
-    nearPlace: '{a}, perto de {p}', nearOnly: 'Perto de {p}', covAll: 'Aparecem todos os postos da lista da fonte', covPart: 'Não aparecem todos os postos: faltam algumas marcas', covPlaced: 'Aparecem quase todos os postos: alguns ainda não puderam ser colocados no mapa', chkMin: 'O Pumpwise verifica estes preços a cada {n} minutos', chkHour: 'O Pumpwise verifica estes preços a cada hora', chkHours: 'O Pumpwise verifica estes preços a cada {n} horas',
+    nearPlace: '{a}, perto de {p}', nearOnly: 'Perto de {p}', covAll: 'Aparecem todos os postos da lista da fonte', covPart: 'Não aparecem todos os postos: faltam algumas marcas', covPlaced: 'Aparecem quase todos os postos: alguns ainda não puderam ser colocados no mapa', chkMin: 'O Octane Almanac verifica estes preços a cada {n} minutos', chkHour: 'O Octane Almanac verifica estes preços a cada hora', chkHours: 'O Octane Almanac verifica estes preços a cada {n} horas',
     bestNow: 'O mais barato agora', bestTie: 'O preço mais baixo, igual em {n} postos', leadTie: 'Hoje em {p}, o preço mais baixo de {f} é {price}, em {n} postos.', directions: 'Direções', directionsTo: 'Direções para {s}', mapsPick: 'Abrir o trajeto em', mapsChange: 'App de mapas', mapsApple: 'Mapas da Apple', mapsNote: 'Vamos lembrar a sua escolha. Pode mudar quando quiser em App de mapas, no fim da página.', mapsCancel: 'Cancelar',
     cheapestFuel: 'Preço mais baixo de cada combustível', fuelPick: 'Combustível',
     showAll: 'Ver os {n} postos', capped: 'São mostrados os {k} mais baratos.', aToZ: 'Todos os locais de A a Z', jump: 'Ir para uma letra',
@@ -531,7 +531,7 @@ export const U = {
     // Home page at the domain root (13 Nov 2026)
     rootH1: "Encontre o combustível mais barato perto de si",
     bestNowNote: "Preço mais baixo por litro em cada cidade. Toque numa para ver todos os postos.",
-    appH: "Pumpwise para iPhone",
+    appH: "Octane Almanac para iPhone",
     appLead: "Abra a app e veja o posto mais próximo e o mais barato à sua volta. Direções com um toque.",
     appB1: "Na Austrália Ocidental, consulte os preços de amanhã a partir das 14h30, hora de Perth.",
     appB2: "Mostra se um posto mais barato compensa a viagem, contando o combustível gasto até lá.",
@@ -544,19 +544,19 @@ export const U = {
     seeAll: "Ver todos os postos em {p}",
     supportH: "Ajuda e apoio",
     supportLead: "Dúvidas, ideias ou um problema com a app ou este site? Envie um email.",
-    independent: "O Pumpwise é independente. Não tem ligação a nenhum governo, posto ou marca de combustível.",
+    independent: "O Octane Almanac é independente. Não tem ligação a nenhum governo, posto ou marca de combustível.",
     sourcesLink: "De onde vêm os preços",
     faqH: "Perguntas frequentes",
-    faq1q: "Onde funciona o Pumpwise?",
+    faq1q: "Onde funciona o Octane Almanac?",
     faq1a: "O site cobre {r}. Para já, a app para iPhone cobre {a}.",
     faq2q: "Um preço parece errado. O que posso fazer?",
     faq2a: "Confirme o preço na bomba antes de abastecer. Cada página indica a fonte dos preços. Se um posto na Austrália Ocidental cobrar um preço diferente, contacte o FuelWatch.",
     faq2link: "Contactar a FuelWatch",
-    faq3q: "O Pumpwise segue-me?",
-    faq3a: "Não precisa de conta. O Pumpwise usa a sua localização no dispositivo para encontrar postos próximos. A app mostra um pequeno anúncio. Os anúncios da Google no site podem usar cookies.",
+    faq3q: "O Octane Almanac segue-me?",
+    faq3a: "Não precisa de conta. O Octane Almanac usa a sua localização no dispositivo para encontrar postos próximos. A app mostra um pequeno anúncio. Os anúncios da Google no site podem usar cookies.",
     faq3link: "Ler a política de privacidade",
     faq4q: "Porque é que o meu país ou estado não aparece?",
-    faq4a: "O Pumpwise acrescenta um local quando o seu governo publica os preços dos postos para uso livre e gratuito. Se conhecer algum, envie um email.",
+    faq4a: "O Octane Almanac acrescenta um local quando o seu governo publica os preços dos postos para uso livre e gratuito. Se conhecer algum, envie um email.",
     appShort: "App para iPhone",
     support: "Ajuda",
     terms: "Termos",
@@ -773,11 +773,11 @@ export function updatedText(lang, now, tz, zone) {
 }
 
 /**
- * How often Pumpwise collects each region's prices, in minutes: the feed's own schedule (the everyMinutes of
+ * How often Octane Almanac collects each region's prices, in minutes: the feed's own schedule (the everyMinutes of
  * SOURCES in scripts/feed/build.ts), rounded up to the feed's 15 minute runs. Keep the two in step.
  */
 export const CHECK_MINUTES = { uk: 30, wa: 60, nsw: 45, tas: 45, es: 30, fr: 15, mx: 180, pt: 30, si: 180, hr: 60, dk: 30, is: 30, qc: 15, tw: 180, it: 360, lt: 240 };
-/** "Pumpwise checks these prices every 30 minutes", for the lines under a page's heading. */
+/** "Octane Almanac checks these prices every 30 minutes", for the lines under a page's heading. */
 function checkedTag(lang, id) {
   const m = CHECK_MINUTES[id];
   const checked = m ? ` · ${w(lang, m >= 60 ? (m === 60 ? 'chkHour' : 'chkHours') : 'chkMin', { n: m >= 60 ? m / 60 : m })}` : '';
@@ -982,12 +982,12 @@ export function aliasesFor(id, stations, places) {
 }
 
 // ---------------------------------------------------------------------------------------------------
-// Look and navigation: a slim dark header on every page with the Pumpwise mark, a search box, fuel chips
+// Look and navigation: a slim dark header on every page with the Octane Almanac mark, a search box, fuel chips
 // that the whole site follows, station rows with a directions button, "Show all" lists and a footer in
 // the page's language. The price chips keep the look of a roadside price sign (dark, green digits).
 // ---------------------------------------------------------------------------------------------------
 
-const MARK = '<svg class="mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#101820"/><path d="M16 4.5c-5.2 0-9.3 4-9.3 9.1 0 6.7 7.9 13.3 8.4 13.7.5.4 1.3.4 1.8 0 .5-.4 8.4-7 8.4-13.7 0-5.1-4.1-9.1-9.3-9.1z" fill="#FFB000"/><path d="M16 8.4c-.2 0-.4.1-.5.3-1.2 1.6-3.6 5-3.6 6.9a4.1 4.1 0 0 0 8.2 0c0-1.9-2.4-5.3-3.6-6.9-.1-.2-.3-.3-.5-.3z" fill="#101820"/><path d="M14.3 15.3l1.3 1.3 2.2-2.4" fill="none" stroke="#FFB000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const MARK = '<svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 100 100"><rect width="100" height="100" fill="#142e42"/><circle cx="50" cy="50" r="36" fill="#fa6040"/><path d="M17 52A33 33 0 0 1 83 52Z" fill="#fff0c8"/><path d="M16 58H84M22 66H78M32 74H68" stroke="#142e42" stroke-width="4"/><path d="M36 87L48 44L52 44L65 87Z" fill="#142e42"/><path d="M50 49V56M50 61V71M50 77V84" stroke="#fff0c8" stroke-width="2.7"/><path d="M50 24V31M30 31L35 36M70 31L65 36" stroke="#fa6040" stroke-width="4"/></svg>';
 const ICON_SEARCH = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const ICON_PIN = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2.5c-3.9 0-7 3-7 6.9 0 5 6 10.1 6.3 10.4.4.3.9.3 1.3 0 .3-.3 6.4-5.4 6.4-10.4 0-3.9-3.1-6.9-7-6.9z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor"/></svg>';
 const ICON_MAIL = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7.5l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1885,7 +1885,7 @@ export function siteJs() {
   for (const [id, cfg] of Object.entries(REGIONS)) R[id] = { c: FLAG_COUNTRY[id] || '', m: cfg.money, f: cfg.fuels, l: cfg.labels, g: cfg.lang, tz: cfg.tz, fx: !!(cfg.fixedDaily || cfg.current) };
   const cc = [...new Set(Object.keys(REGIONS).map((id) => COUNTRY[id] || id))].join(',');
   const data = JSON.stringify({ U, G: FUEL_WORDS, R, base: BASE, site: SITE_BASE, cc, radii: NEAR_RADII, nr: NEAR_DEFAULT }).replace(/</g, '\\u003c');
-  return `/* Pumpwise price pages: language, fuel choice, search and "Near me". The pages work without it. */\n(function(){var D=${data};D.tidy=(${makeTidy.toString()})();(${siteMain.toString()})(D);})();\n`;
+  return `/* Octane Almanac price pages: language, fuel choice, search and "Near me". The pages work without it. */\n(function(){var D=${data};D.tidy=(${makeTidy.toString()})();(${siteMain.toString()})(D);})();\n`;
 }
 
 /** The language picker in the header: hidden until site.js runs. */
@@ -1918,11 +1918,11 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 ${noindex ? '' : `<meta property="og:url" content="${esc(canonical)}">\n`}<meta property="og:type" content="website">
-<meta property="og:site_name" content="Pumpwise">
+<meta property="og:site_name" content="Octane Almanac">
 <meta property="og:image" content="${og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pumpwise: fuel prices, cheapest station near you">
+<meta property="og:image:alt" content="Octane Almanac: fuel prices, cheapest station near you">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${og}">
 <meta property="article:modified_time" content="${esc(modified)}">
@@ -1937,7 +1937,7 @@ ${ADSENSE_CLIENT && ads ? `<script async src="https://pagead2.googlesyndication.
 <body>
 ${w(L, 'skip', null, 'a', ' class="skip" href="#main"')}
 <header class="top"><div class="bar">
-<a class="brand" href="${SITE_BASE}/"${root ? ' aria-current="page"' : ''}>${MARK}<span>Pumpwise</span></a>
+<a class="brand" href="${SITE_BASE}/"${root ? ' aria-current="page"' : ''}>${MARK}<span>Octane Almanac</span></a>
 <nav class="menu">${langPicker(L)}<a class="home" href="${BASE}/">${w(L, 'home')}</a><a class="statlink" href="${BASE}/stats/">${w(L, 'statsNav')}</a><a class="findlink" href="${BASE}/#find" aria-label="${esc(say(L, 'find'))}" data-kl="find">${ICON_SEARCH}${w(L, 'find')}</a></nav>
 </div></header>
 <main id="main" tabindex="-1">
@@ -1945,7 +1945,7 @@ ${trail}
 ${body}
 </main>
 <footer class="site"><div class="bar">
-<a class="brand" href="${SITE_BASE}/">${MARK}<span>Pumpwise</span></a>
+<a class="brand" href="${SITE_BASE}/">${MARK}<span>Octane Almanac</span></a>
 <nav aria-label="Footer"><a href="${BASE}/">${w(L, 'home')}</a><a href="${SITE_BASE}/#app">${w(L, 'appShort')}</a><a href="${SITE_BASE}/#support">${w(L, 'support')}</a><a href="${SITE_BASE}/privacy.html">${w(L, 'privacy')}</a><a href="${SITE_BASE}/terms.html">${w(L, 'terms')}</a><a href="${SITE_BASE}/data-licences.html">${w(L, 'licences')}</a></nav>
 </div></footer>
 </body>
@@ -2002,7 +2002,7 @@ function placePage(id, place, ctx) {
   const fuels = place.fuels;
   const main = fuels[0];
   const url = `${regionUrl}${place.slug}/`;
-  const title = ctx.delayed ? say(L, 'lastPrices', { p: place.name + ', ' + cfg.name }) + ' | Pumpwise' : t.title(`${place.name}, ${cfg.name}`);
+  const title = ctx.delayed ? say(L, 'lastPrices', { p: place.name + ', ' + cfg.name }) + ' | Octane Almanac' : t.title(`${place.name}, ${cfg.name}`);
   const descTies = main.good.filter((r) => r.p === main.min.p).length;
   const descFull = ctx.delayed ? say(L, 'delayed') : t.desc(main.label, money(main.min.p, cfg.money), place.name, stationName(main.min.s), place.stations.length);
   const desc = descTies > 1 ? descFull.replace(` (${stationName(main.min.s)})`, '') : descFull;
@@ -2171,7 +2171,7 @@ ${credit(id, cfg, licence, now)}
   const crumbs = [{ name: say(L, 'home'), k: 'home', url: `${BASE}/` }, { name: cfg.name, k: `rn_${id}`, url: regionUrl }, { name: say(L, 'tmrLink', { r: cfg.name }), url }];
   const first = fuels[0];
   const listLd = ready && first ? {
-    '@type': 'ItemList', name: `${first.label}: ${t.tmrTitle(city.name, cfg.name).replace(/ \| Pumpwise$/, '')}`, itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    '@type': 'ItemList', name: `${first.label}: ${t.tmrTitle(city.name, cfg.name).replace(/ \| Octane Almanac$/, '')}`, itemListOrder: 'https://schema.org/ItemListOrderAscending',
     numberOfItems: first.trows.length,
     itemListElement: first.trows.slice(0, TOP).map((r, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'GasStation', name: stationName(r.s), geo: { '@type': 'GeoCoordinates', latitude: r.s.lat, longitude: r.s.lng } } })),
   } : null;
@@ -2219,7 +2219,7 @@ ${lists}
 ${credit(id, cfg, licence, now)}`;
   const crumbs = [{ name: say(L, 'home'), k: 'home', url: `${BASE}/` }, { name: cfg.name, k: `rn_${id}`, url: regionUrl }];
   const placesLd = {
-    '@type': 'ItemList', name: t.regionTitle(cfg.name).replace(/ \| Pumpwise$/, ''), numberOfItems: places.length,
+    '@type': 'ItemList', name: t.regionTitle(cfg.name).replace(/ \| Octane Almanac$/, ''), numberOfItems: places.length,
     itemListElement: places.slice().sort((a, b) => b.stations.length - a.stations.length).slice(0, 30)
       .map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${regionUrl}${p.slug}/` })),
   };
@@ -2307,6 +2307,7 @@ ${w(L, 'appBoardNote', null, 'p', ' class="cap"')}
   const q = (n, link) => `<details${n === 1 ? ' open' : ''}><summary>${w(L, `faq${n}q`)}</summary>${w(L, `faq${n}a`, n === 1 ? { r: { k: 'regionList' }, a: { k: 'appList' } } : null, 'p')}${link ? `<p><a href="${link[1]}">${w(L, link[0])}</a></p>` : ''}</details>`;
   const body = `<section class="hero home">
 <div class="intro">
+<p class="edition">Octane Almanac <span>formerly Pumpwise</span></p>
 ${w(L, 'rootH1', null, 'h1')}
 ${w(L, 'indexLead', { n: total, k: cards.length }, 'p', ' class="lead"')}
 ${searchBox(L, '')}
@@ -2336,7 +2337,7 @@ ${board}
 <div class="contact">
 ${w(L, 'supportH', null, 'h2', ' id="support-h"')}
 ${w(L, 'supportLead', null, 'p')}
-<a class="btn" href="mailto:${SUPPORT_EMAIL}?subject=Pumpwise">${ICON_MAIL}<span>${SUPPORT_EMAIL}</span></a>
+<a class="btn" href="mailto:${SUPPORT_EMAIL}?subject=Octane Almanac">${ICON_MAIL}<span>${SUPPORT_EMAIL}</span></a>
 <p class="note">${w(L, 'independent')} <a href="${SITE_BASE}/data-licences.html">${w(L, 'sourcesLink')}</a></p>
 </div>
 <div class="faq">
@@ -2349,11 +2350,11 @@ ${q(4)}
 </section>
 <section class="credit"><p>${updatedTag(L, now, null)}</p>${w(L, 'disclaimer', null, 'p')}</section>`;
   const data = [
-    { '@type': 'WebSite', name: 'Pumpwise', url: `${SITE_BASE}/`, description: t.rootDesc(cards.length), inLanguage: ['en', 'es', 'fr', 'pt'] },
-    { '@type': 'Organization', name: 'Pumpwise', url: `${SITE_BASE}/`, logo: `${BASE}/logo.png`, email: SUPPORT_EMAIL },
-    { '@type': 'MobileApplication', name: 'Pumpwise: Fuel Prices Near Me', operatingSystem: 'iOS', applicationCategory: 'TravelApplication', url: APP_STORE, offers: { '@type': 'Offer', price: 0, priceCurrency: 'AUD' } },
+    { '@type': 'WebSite', name: 'Octane Almanac', url: `${SITE_BASE}/`, description: t.rootDesc(cards.length), inLanguage: ['en', 'es', 'fr', 'pt'] },
+    { '@type': 'Organization', name: 'Octane Almanac', url: `${SITE_BASE}/`, logo: `${BASE}/logo.png`, email: SUPPORT_EMAIL },
+    { '@type': 'MobileApplication', name: 'Octane Almanac: Fuel Prices Near Me', operatingSystem: 'iOS', applicationCategory: 'TravelApplication', url: APP_STORE, offers: { '@type': 'Offer', price: 0, priceCurrency: 'AUD' } },
   ];
-  return layout({ lang: L, root: true, title: t.rootTitle, desc: t.rootDesc(cards.length), canonical: `${SITE_BASE}/`, crumbs: [{ name: 'Pumpwise', url: `${SITE_BASE}/` }], body, modified: now.toISOString(), data });
+  return layout({ lang: L, root: true, title: t.rootTitle, desc: t.rootDesc(cards.length), canonical: `${SITE_BASE}/`, crumbs: [{ name: 'Octane Almanac', url: `${SITE_BASE}/` }], body, modified: now.toISOString(), data });
 }
 
 /**
@@ -2379,7 +2380,7 @@ export function fallbackRoot() {
 <meta property="og:description" content="${esc(t.rootDesc(k))}">
 <meta property="og:url" content="${SITE_BASE}/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Pumpwise">
+<meta property="og:site_name" content="Octane Almanac">
 <meta name="theme-color" content="#101820">
 <link rel="icon" type="image/png" sizes="192x192" href="${SITE_BASE}/favicon.png">
 <link rel="apple-touch-icon" href="${SITE_BASE}/apple-touch-icon.png">
@@ -2390,11 +2391,12 @@ ${STYLE}
 <body>
 ${w(L, 'skip', null, 'a', ' class="skip" href="#main"')}
 <header class="top"><div class="bar">
-<a class="brand" href="${SITE_BASE}/" aria-current="page">${MARK}<span>Pumpwise</span></a>
+<a class="brand" href="${SITE_BASE}/" aria-current="page">${MARK}<span>Octane Almanac</span></a>
 <nav class="menu"><a class="home" href="${BASE}/">${w(L, 'home')}</a><a class="statlink" href="${BASE}/stats/">${w(L, 'statsNav')}</a></nav>
 </div></header>
 <main id="main" tabindex="-1">
 <section class="hero">
+<p class="edition">Octane Almanac <span>formerly Pumpwise</span></p>
 ${w(L, 'rootH1', null, 'h1')}
 <p class="lead">Prices from tens of thousands of stations in ${k} countries and states, from governments and the fuel companies themselves, updated through the day.</p>
 <p><a class="btn" href="${BASE}/">See fuel prices by town${ICON_ARROW}</a></p>
@@ -2415,7 +2417,7 @@ ${w(L, 'appWhere', { a: { k: 'appList' }, k }, 'p', ' class="note"')}
 <div class="contact">
 ${w(L, 'supportH', null, 'h2', ' id="support-h"')}
 ${w(L, 'supportLead', null, 'p')}
-<a class="btn" href="mailto:${SUPPORT_EMAIL}?subject=Pumpwise">${ICON_MAIL}<span>${SUPPORT_EMAIL}</span></a>
+<a class="btn" href="mailto:${SUPPORT_EMAIL}?subject=Octane Almanac">${ICON_MAIL}<span>${SUPPORT_EMAIL}</span></a>
 <p class="note">${w(L, 'independent')} <a href="${SITE_BASE}/data-licences.html">${w(L, 'sourcesLink')}</a></p>
 </div>
 <div class="faq">
@@ -2429,7 +2431,7 @@ ${q(4)}
 <section class="credit">${w(L, 'disclaimer', null, 'p')}</section>
 </main>
 <footer class="site"><div class="bar">
-<a class="brand" href="${SITE_BASE}/">${MARK}<span>Pumpwise</span></a>
+<a class="brand" href="${SITE_BASE}/">${MARK}<span>Octane Almanac</span></a>
 <nav aria-label="Footer"><a href="${BASE}/">${w(L, 'home')}</a><a href="${SITE_BASE}/#app">${w(L, 'appShort')}</a><a href="${SITE_BASE}/#support">${w(L, 'support')}</a><a href="${SITE_BASE}/privacy.html">${w(L, 'privacy')}</a><a href="${SITE_BASE}/terms.html">${w(L, 'terms')}</a><a href="${SITE_BASE}/data-licences.html">${w(L, 'licences')}</a></nav>
 </div></footer>
 </body>
@@ -2449,7 +2451,7 @@ ${searchBox(L, '')}
 <ul class="regions">
 ${regionGrid(cards, L)}
 </ul></section>`;
-  return layout({ lang: L, title: 'Page not found | Pumpwise', desc: 'This page does not exist. Find official fuel prices by town and city.', canonical: '', crumbs: [{ name: say(L, 'home'), k: 'home', url: `${BASE}/` }], body, modified: now.toISOString(), noindex: true });
+  return layout({ lang: L, title: 'Page not found | Octane Almanac', desc: 'This page does not exist. Find official fuel prices by town and city.', canonical: '', crumbs: [{ name: say(L, 'home'), k: 'home', url: `${BASE}/` }], body, modified: now.toISOString(), noindex: true });
 }
 
 export const STYLE = `:root{color-scheme:light dark;--bg:#F4F1EA;--fg:#121B26;--muted:#5A6372;--card:#FFFFFF;--card2:#EBE6DA;--border:#E0D9CB;--link:#9A5B00;--sign:#101820;--amber:#FFB000;--green:#3BE38C;--cheap:#087A43;--cheapbg:#E3F5EA;--shadow:0 1px 2px rgba(18,27,38,.06),0 4px 14px rgba(18,27,38,.06)}
@@ -2629,8 +2631,8 @@ a.who strong{color:var(--link);text-decoration:underline;text-underline-offset:2
 .rank{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
 .rank a{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;background:var(--card);border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--fg)}
 .rank a:hover,.rows a:hover{border-color:var(--amber)}
-@font-face{font-family:"Pumpwise Flags";src:url("https://pumpwiseapp.com/flags.woff2") format("woff2");unicode-range:U+1F1E6-1F1FF;font-display:swap}
-.flag{font-family:"Apple Color Emoji","Pumpwise Flags","Noto Color Emoji",sans-serif;font-weight:400}
+@font-face{font-family:"Octane Almanac Flags";src:url("https://pumpwiseapp.com/flags.woff2") format("woff2");unicode-range:U+1F1E6-1F1FF;font-display:swap}
+.flag{font-family:"Apple Color Emoji","Octane Almanac Flags","Noto Color Emoji",sans-serif;font-weight:400}
 .rank .rk{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sign);color:var(--green);font-weight:800;font-size:14px;display:grid;place-items:center}
 .nm{flex:1;min-width:0;font-weight:700;line-height:1.25}
 .nm small{display:block;font-weight:500;font-size:13px}
@@ -2720,6 +2722,18 @@ a:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible{
 .faq details p + p{margin-top:-4px}
 .faq details a,.contact .note a{display:inline-block;padding:12px 0;margin:-12px 0}
 .brand[aria-current=page]{cursor:default}
+.top,.hero{background:#142e42}.top{border-bottom:4px solid #ff6a48}
+.hero,.hero .field,.nearres,.region,.chip,.btn,.appcard,.panel,.list,.faq details{border-radius:5px}
+.brand{font-family:Georgia,serif;font-size:clamp(17px,2vw,22px);font-style:italic;letter-spacing:-.65px;white-space:nowrap}
+.edition{font:700 14px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.065em;margin:0 0 15px;color:#ffb38f}
+.edition span{font-weight:400;text-transform:none;letter-spacing:0;color:#d0dfe9;margin-left:7px}
+.hero h1{font:700 clamp(34px,4.6vw,60px)/1 Georgia,serif;letter-spacing:-.04em;max-width:17ch}
+.hero .lead{max-width:52ch;color:#e6edf1}
+.today{background:#0d2030;border-radius:4px;border:1px solid #547184;border-top:6px solid #ff7956;box-shadow:0 6px 0 #091d29}
+.today h2{color:#ffbd96;font-family:Consolas,monospace}.today .digits,.board .digits{font-family:Consolas,monospace;letter-spacing:-.03em}
+.today .digits{color:#fff0c8}.today a{border-color:#375265}
+.hero .chip{border-radius:4px}.regions .region{border-radius:3px;box-shadow:none;border-left:4px solid #d85935}
+@media(max-width:430px){.top .brand span{display:none}.hero h1{font-size:2.45rem}.edition{font-size:13px}}
 `;
 
 /**
@@ -2762,7 +2776,7 @@ export function buildSite(meta, byRegion, opts = {}) {
     const collected = Number.isFinite(Date.parse(status.updatedAt)) ? new Date(status.updatedAt) : now;
     const delayed = now - collected > Math.max(60, 2 * CHECK_MINUTES[id]) * 60000;
     if (delayed) {
-      t.regionTitle = (p) => say(cfg.lang, 'lastPrices', { p }) + ' | Pumpwise';
+      t.regionTitle = (p) => say(cfg.lang, 'lastPrices', { p }) + ' | Octane Almanac';
       t.regionDesc = () => say(cfg.lang, 'delayed');
     }
     const ctx = { cfg, t, licence, delayed, now: collected, buildTime: now, regionUrl, dataBase };

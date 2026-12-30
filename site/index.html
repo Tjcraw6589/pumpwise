@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pumpwise | Compare petrol and diesel prices near you</title>
-<meta name="description" content="Today's cheapest petrol and diesel near you, from official and fuel company prices in 16 countries and states. Free, no sign up. Plus the Pumpwise iPhone app.">
+<title>Octane Almanac | Compare petrol and diesel prices near you</title>
+<meta name="description" content="Today's cheapest petrol and diesel near you, from official and fuel company prices in 16 countries and states. Free, no sign up. Plus the Octane Almanac iPhone app.">
 <link rel="canonical" href="https://pumpwiseapp.com/">
-<meta property="og:title" content="Pumpwise | Compare petrol and diesel prices near you">
-<meta property="og:description" content="Today's cheapest petrol and diesel near you, from official and fuel company prices in 16 countries and states. Free, no sign up. Plus the Pumpwise iPhone app.">
+<meta property="og:title" content="Octane Almanac | Compare petrol and diesel prices near you">
+<meta property="og:description" content="Today's cheapest petrol and diesel near you, from official and fuel company prices in 16 countries and states. Free, no sign up. Plus the Octane Almanac iPhone app.">
 <meta property="og:url" content="https://pumpwiseapp.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Pumpwise">
+<meta property="og:site_name" content="Octane Almanac">
 <meta name="theme-color" content="#101820">
 <link rel="icon" type="image/png" sizes="192x192" href="https://pumpwiseapp.com/favicon.png">
 <link rel="apple-touch-icon" href="https://pumpwiseapp.com/apple-touch-icon.png">
@@ -194,8 +194,8 @@ a.who strong{color:var(--link);text-decoration:underline;text-underline-offset:2
 .rank{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
 .rank a{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;background:var(--card);border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--fg)}
 .rank a:hover,.rows a:hover{border-color:var(--amber)}
-@font-face{font-family:"Pumpwise Flags";src:url("https://pumpwiseapp.com/flags.woff2") format("woff2");unicode-range:U+1F1E6-1F1FF;font-display:swap}
-.flag{font-family:"Apple Color Emoji","Pumpwise Flags","Noto Color Emoji",sans-serif;font-weight:400}
+@font-face{font-family:"Octane Almanac Flags";src:url("https://pumpwiseapp.com/flags.woff2") format("woff2");unicode-range:U+1F1E6-1F1FF;font-display:swap}
+.flag{font-family:"Apple Color Emoji","Octane Almanac Flags","Noto Color Emoji",sans-serif;font-weight:400}
 .rank .rk{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sign);color:var(--green);font-weight:800;font-size:14px;display:grid;place-items:center}
 .nm{flex:1;min-width:0;font-weight:700;line-height:1.25}
 .nm small{display:block;font-weight:500;font-size:13px}
@@ -215,6 +215,8 @@ a.who strong{color:var(--link);text-decoration:underline;text-underline-offset:2
 .panel,.app{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin-top:24px}
 .panel h2{margin-top:4px}
 .nearby{margin-top:8px}
+.fill-compare dl>div{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px solid var(--border)}
+.fill-compare dt{overflow-wrap:anywhere}.fill-compare dd{margin:0;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
 .credit{margin-top:36px;padding:14px 16px;border-radius:14px;background:var(--card2);color:var(--muted);font-size:14px}
 .credit p{margin:4px 0}
 .credit a{color:inherit;text-decoration:underline}
@@ -283,18 +285,31 @@ a:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible{
 .faq details p + p{margin-top:-4px}
 .faq details a,.contact .note a{display:inline-block;padding:12px 0;margin:-12px 0}
 .brand[aria-current=page]{cursor:default}
+.top,.hero{background:#142e42}.top{border-bottom:4px solid #ff6a48}
+.hero,.hero .field,.nearres,.region,.chip,.btn,.appcard,.panel,.list,.faq details{border-radius:5px}
+.brand{font-family:Georgia,serif;font-size:clamp(17px,2vw,22px);font-style:italic;letter-spacing:-.65px;white-space:nowrap}
+.edition{font:700 14px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.065em;margin:0 0 15px;color:#ffb38f}
+.edition span{font-weight:400;text-transform:none;letter-spacing:0;color:#d0dfe9;margin-left:7px}
+.hero h1{font:700 clamp(34px,4.6vw,60px)/1 Georgia,serif;letter-spacing:-.04em;max-width:17ch}
+.hero .lead{max-width:52ch;color:#e6edf1}
+.today{background:#0d2030;border-radius:4px;border:1px solid #547184;border-top:6px solid #ff7956;box-shadow:0 6px 0 #091d29}
+.today h2{color:#ffbd96;font-family:Consolas,monospace}.today .digits,.board .digits{font-family:Consolas,monospace;letter-spacing:-.03em}
+.today .digits{color:#fff0c8}.today a{border-color:#375265}
+.hero .chip{border-radius:4px}.regions .region{border-radius:3px;box-shadow:none;border-left:4px solid #d85935}
+@media(max-width:430px){.top .brand span{display:none}.hero h1{font-size:2.45rem}.edition{font-size:13px}}
 
 </style>
 </head>
 <body>
 <a class="skip" href="#main" data-k="skip">Skip to content</a>
 <header class="top"><div class="bar">
-<a class="brand" href="https://pumpwiseapp.com/" aria-current="page"><svg class="mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#101820"/><path d="M16 4.5c-5.2 0-9.3 4-9.3 9.1 0 6.7 7.9 13.3 8.4 13.7.5.4 1.3.4 1.8 0 .5-.4 8.4-7 8.4-13.7 0-5.1-4.1-9.1-9.3-9.1z" fill="#FFB000"/><path d="M16 8.4c-.2 0-.4.1-.5.3-1.2 1.6-3.6 5-3.6 6.9a4.1 4.1 0 0 0 8.2 0c0-1.9-2.4-5.3-3.6-6.9-.1-.2-.3-.3-.5-.3z" fill="#101820"/><path d="M14.3 15.3l1.3 1.3 2.2-2.4" fill="none" stroke="#FFB000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pumpwise</span></a>
+<a class="brand" href="https://pumpwiseapp.com/" aria-current="page"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 100 100"><rect width="100" height="100" fill="#142e42"/><circle cx="50" cy="50" r="36" fill="#fa6040"/><path d="M17 52A33 33 0 0 1 83 52Z" fill="#fff0c8"/><path d="M16 58H84M22 66H78M32 74H68" stroke="#142e42" stroke-width="4"/><path d="M36 87L48 44L52 44L65 87Z" fill="#142e42"/><path d="M50 49V56M50 61V71M50 77V84" stroke="#fff0c8" stroke-width="2.7"/><path d="M50 24V31M30 31L35 36M70 31L65 36" stroke="#fa6040" stroke-width="4"/></svg><span>Octane Almanac</span></a>
 <nav class="menu"><a class="home" href="https://pumpwiseapp.com/prices/"><span data-k="home">Fuel prices</span></a><a class="statlink" href="https://pumpwiseapp.com/prices/stats/"><span data-k="statsNav">Stats</span></a></nav>
 </div></header>
 <main id="main" tabindex="-1">
 <section class="hero">
-<h1 data-k="rootH1">Find the cheapest fuel near you</h1>
+<p class="edition">Octane Almanac <span>formerly Pumpwise</span></p>
+<h1 data-k="rootH1">Where’s fuel cheapest today?</h1>
 <p class="lead">Prices from tens of thousands of stations in 16 countries and states, from governments and the fuel companies themselves, updated through the day.</p>
 <p><a class="btn" href="https://pumpwiseapp.com/prices/">See fuel prices by town<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 <p class="poplabel" data-k="regions">Countries and states</p>
@@ -303,10 +318,10 @@ a:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible{
 <ul class="trust"><li data-k="trust1">Official and company published prices</li><li data-k="trust2">Updated through the day</li><li data-k="trust3">Free to use, no sign up</li></ul>
 <section class="appcard" id="app" aria-labelledby="app-h">
 <div class="apptext">
-<h2 id="app-h" data-k="appH">Pumpwise for iPhone</h2>
+<h2 id="app-h" data-k="appH">Octane Almanac for iPhone</h2>
 <p class="lead" data-k="appLead">Open the app and see the nearest station and the cheapest one around you. Directions take one tap.</p>
 <ul class="ticks"><li data-k="appB1">In Western Australia, check tomorrow’s prices from 2:30 pm Perth time.</li><li data-k="appB2">Shows if a cheaper station is worth the drive, counting the fuel you use to get there.</li><li data-k="appB3">Free with a small banner ad. No account required.</li></ul>
-<a class="btn" href="https://apps.apple.com/app/id6828174153"><span data-k="appLink">Get Pumpwise on the App Store</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="btn" href="https://apps.apple.com/app/id6828174153"><span data-k="appLink">Get Octane Almanac on the App Store</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <p class="note" data-k="appWhere" data-v="{&quot;a&quot;:{&quot;k&quot;:&quot;appList&quot;},&quot;k&quot;:16}">The app covers Western Australia, New South Wales and the ACT, Tasmania, Spain, France, Mexico, Portugal, Slovenia, Croatia, Denmark and Iceland for now. This website covers all 16 countries and states.</p>
 </div>
 </section>
@@ -314,21 +329,21 @@ a:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible{
 <div class="contact">
 <h2 id="support-h" data-k="supportH">Help and support</h2>
 <p data-k="supportLead">Questions, ideas or a problem with the app or this website? Send an email.</p>
-<a class="btn" href="mailto:pumpwiseapp@gmail.com?subject=Pumpwise"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7.5l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>pumpwiseapp@gmail.com</span></a>
-<p class="note"><span data-k="independent">Pumpwise is independent. It is not linked to any government, station or fuel brand.</span> <a href="https://pumpwiseapp.com/data-licences.html"><span data-k="sourcesLink">Where the prices come from</span></a></p>
+<a class="btn" href="mailto:pumpwiseapp@gmail.com?subject=Octane Almanac"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7.5l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>pumpwiseapp@gmail.com</span></a>
+<p class="note"><span data-k="independent">Octane Almanac is independent. It is not linked to any government, station or fuel brand.</span> <a href="https://pumpwiseapp.com/data-licences.html"><span data-k="sourcesLink">Where the prices come from</span></a></p>
 </div>
 <div class="faq">
 <h3 data-k="faqH">Common questions</h3>
-<details open><summary><span data-k="faq1q">Where does Pumpwise work?</span></summary><p data-k="faq1a" data-v="{&quot;r&quot;:{&quot;k&quot;:&quot;regionList&quot;},&quot;a&quot;:{&quot;k&quot;:&quot;appList&quot;}}">The website covers Western Australia, New South Wales and the ACT, Tasmania, Spain, France, Mexico, Portugal, Slovenia, Croatia, United Kingdom, Denmark, Quebec, Italy, Lithuania, Taiwan and Iceland. The iPhone app covers Western Australia, New South Wales and the ACT, Tasmania, Spain, France, Mexico, Portugal, Slovenia, Croatia, Denmark and Iceland for now.</p></details>
+<details open><summary><span data-k="faq1q">Where does Octane Almanac work?</span></summary><p data-k="faq1a" data-v="{&quot;r&quot;:{&quot;k&quot;:&quot;regionList&quot;},&quot;a&quot;:{&quot;k&quot;:&quot;appList&quot;}}">The website covers Western Australia, New South Wales and the ACT, Tasmania, Spain, France, Mexico, Portugal, Slovenia, Croatia, United Kingdom, Denmark, Quebec, Italy, Lithuania, Taiwan and Iceland. The iPhone app covers Western Australia, New South Wales and the ACT, Tasmania, Spain, France, Mexico, Portugal, Slovenia, Croatia, Denmark and Iceland for now.</p></details>
 <details><summary><span data-k="faq2q">A price looks wrong. What can I do?</span></summary><p data-k="faq2a">Check the price at the pump before filling up. Each page lists its data source. If a station in Western Australia charges a different price, contact FuelWatch.</p><p><a href="https://www.fuelwatch.wa.gov.au/contact"><span data-k="faq2link">Contact FuelWatch</span></a></p></details>
-<details><summary><span data-k="faq3q">Does Pumpwise track me?</span></summary><p data-k="faq3a">No account is required. Pumpwise uses your location on your device to find nearby stations. The app has a small banner ad. Google ads on the website may use cookies.</p><p><a href="https://pumpwiseapp.com/privacy.html"><span data-k="faq3link">Read the privacy policy</span></a></p></details>
-<details><summary><span data-k="faq4q">Why is my country or state missing?</span></summary><p data-k="faq4a">Pumpwise adds a place when its government publishes station prices that anyone may use for free. If you know of one, send an email.</p></details>
+<details><summary><span data-k="faq3q">Does Octane Almanac track me?</span></summary><p data-k="faq3a">No account is required. Octane Almanac uses your location on your device to find nearby stations. The app has a small banner ad. Google ads on the website may use cookies.</p><p><a href="https://pumpwiseapp.com/privacy.html"><span data-k="faq3link">Read the privacy policy</span></a></p></details>
+<details><summary><span data-k="faq4q">Why is my country or state missing?</span></summary><p data-k="faq4a">Octane Almanac adds a place when its government publishes station prices that anyone may use for free. If you know of one, send an email.</p></details>
 </div>
 </section>
 <section class="credit"><p data-k="disclaimer">Prices are the ones stations report to the official service. The price at the pump is what you pay.</p></section>
 </main>
 <footer class="site"><div class="bar">
-<a class="brand" href="https://pumpwiseapp.com/"><svg class="mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#101820"/><path d="M16 4.5c-5.2 0-9.3 4-9.3 9.1 0 6.7 7.9 13.3 8.4 13.7.5.4 1.3.4 1.8 0 .5-.4 8.4-7 8.4-13.7 0-5.1-4.1-9.1-9.3-9.1z" fill="#FFB000"/><path d="M16 8.4c-.2 0-.4.1-.5.3-1.2 1.6-3.6 5-3.6 6.9a4.1 4.1 0 0 0 8.2 0c0-1.9-2.4-5.3-3.6-6.9-.1-.2-.3-.3-.5-.3z" fill="#101820"/><path d="M14.3 15.3l1.3 1.3 2.2-2.4" fill="none" stroke="#FFB000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pumpwise</span></a>
+<a class="brand" href="https://pumpwiseapp.com/"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 100 100"><rect width="100" height="100" fill="#142e42"/><circle cx="50" cy="50" r="36" fill="#fa6040"/><path d="M17 52A33 33 0 0 1 83 52Z" fill="#fff0c8"/><path d="M16 58H84M22 66H78M32 74H68" stroke="#142e42" stroke-width="4"/><path d="M36 87L48 44L52 44L65 87Z" fill="#142e42"/><path d="M50 49V56M50 61V71M50 77V84" stroke="#fff0c8" stroke-width="2.7"/><path d="M50 24V31M30 31L35 36M70 31L65 36" stroke="#fa6040" stroke-width="4"/></svg><span>Octane Almanac</span></a>
 <nav aria-label="Footer"><a href="https://pumpwiseapp.com/prices/"><span data-k="home">Fuel prices</span></a><a href="https://pumpwiseapp.com/#app"><span data-k="appShort">iPhone app</span></a><a href="https://pumpwiseapp.com/#support"><span data-k="support">Support</span></a><a href="https://pumpwiseapp.com/privacy.html"><span data-k="privacy">Privacy</span></a><a href="https://pumpwiseapp.com/terms.html"><span data-k="terms">Terms</span></a><a href="https://pumpwiseapp.com/data-licences.html"><span data-k="licences">Data licences</span></a></nav>
 </div></footer>
 </body>

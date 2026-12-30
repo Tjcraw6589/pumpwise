@@ -21,7 +21,7 @@ p{margin:14px 0 0;font-size:30px;color:#C9D1DB}
 .row span{font-size:26px;color:#C9D1DB;font-weight:600}
 .row b{font:700 46px/1 "Arial Narrow","Roboto Condensed",sans-serif;color:#3BE38C;letter-spacing:1px}
 </style></head><body><div class="wrap">
-<div class="brand">${pin}<span>Pumpwise</span></div>
+<div class="brand">${pin}<span>Octane Almanac</span></div>
 <div><h1>Today's cheapest fuel near you</h1><p>Official prices by town and city, updated through the day</p></div>
 </div>
 <div class="sign"><div class="row"><span>Official prices</span><b>✓</b></div><div class="row"><span>Nearest station</span><b>✓</b></div><div class="row"><span>Cheapest station</span><b>✓</b></div></div>
